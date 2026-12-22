@@ -172,13 +172,9 @@
   .wings {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 28px;
+    column-gap: 28px;
+    row-gap: 16px;
     align-items: stretch;
-  }
-  .wing {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
   }
   .wing-head {
     display: flex;
@@ -186,6 +182,7 @@
     justify-content: space-between;
     padding-bottom: 8px;
     border-bottom: 2px solid var(--ink);
+    align-self: end;
   }
   .wing-head.terra { border-bottom-color: var(--terra); }
   .wing-head.emerald { border-bottom-color: var(--emerald); }
@@ -210,7 +207,8 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    flex: 1;
+    height: 100%;
+    box-sizing: border-box;
   }
   .card:hover {
     transform: translateY(-2px);
@@ -238,9 +236,10 @@
   }
   .card-stat-row {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: 12px;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
+    min-height: 44px;
   }
   .card-big {
     font-family: var(--serif);
@@ -265,12 +264,23 @@
   .mb-val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink); white-space: nowrap; }
 
   .pain-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 14px;
-    font-size: 12.5px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 10px;
+    font-size: 12px;
     color: var(--ink-2);
     margin: 4px 0 14px;
+  }
+  .pain-chips span {
+    background: #FCF7F5;
+    border: 1px solid #EBDAD3;
+    border-radius: 5px;
+    padding: 6px 10px;
+    font-weight: 500;
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .pain-chips span::before {
     content: "× ";
@@ -469,6 +479,7 @@
     border-radius: 7px;
     padding: 18px 20px;
     margin-bottom: 16px;
+    overflow-x: auto;
   }
 
   /* Clean Data Tables */
@@ -773,16 +784,21 @@
     display: flex;
     flex-direction: column;
     gap: 9px;
+    min-width: 0;
+    max-width: 100%;
   }
   .pipe-step {
     display: grid;
-    grid-template-columns: 36px 1fr auto;
-    gap: 12px;
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    gap: 10px;
     align-items: center;
     background: #fff;
     border: 1px solid var(--rule);
     border-radius: 7px;
-    padding: 12px 15px;
+    padding: 12px 14px;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
   }
   .pipe-num {
     width: 30px; height: 30px; border-radius: 50%;
@@ -790,12 +806,13 @@
     font-family: var(--serif); font-weight: 700; font-size: 13.5px;
     display: flex; align-items: center; justify-content: center;
   }
-  .pipe-body > strong { display: block; font-size: 13.5px; color: var(--ink); margin-bottom: 2px; }
-  .pipe-body p { margin: 0; font-size: 12.3px; color: var(--ink-2); line-height: 1.48; }
+  .pipe-body > strong { display: block; font-size: 13.5px; color: var(--ink); margin-bottom: 3px; }
+  .pipe-body p { margin: 0; font-size: 12.2px; color: var(--ink-2); line-height: 1.5; word-break: break-word; }
   .pipe-badge {
-    font-size: 11.5px; font-weight: 700; color: var(--emerald);
+    font-size: 11px; font-weight: 700; color: var(--emerald);
     background: var(--emerald-soft); border-radius: 4px;
-    padding: 5px 9px; white-space: nowrap; text-align: center;
+    padding: 5px 8px; white-space: nowrap; text-align: center;
+    flex-shrink: 0;
   }
   .pipe-badge.terra { color: var(--terra); background: var(--terra-soft); }
   .mini-jump {
@@ -990,7 +1007,7 @@
   .tech-note { display: block; font-size: 11px; color: var(--ink-3); margin-top: 3px; }
 
   /* Strict Drawer Overflow Guard (Laptop / Scaled Viewports) */
-  .audio-case, .ac-head, .ac-notes, .ac-notes > div, .tracks, .play-btn, .panel-box, .cw-card, .pipe-step, .pipe-body, .loc-card, .loc-row, .hsb-card {
+  .dpane, .drawer-body, .audio-case, .ac-head, .ac-notes, .ac-notes > div, .tracks, .play-btn, .panel-box, .cw-card, .pipe-grid, .pipe-step, .pipe-body, .loc-card, .loc-row, .hsb-card, .reason-row, .reason-row > div {
     min-width: 0;
     max-width: 100%;
     box-sizing: border-box;
@@ -1040,6 +1057,12 @@
     .analogy { grid-template-columns: 1fr; gap: 10px; }
     .ana-arrow { display: none; }
     .wings { grid-template-columns: 1fr; }
+    .wh-left { order: 1; }
+    .c-rsi { order: 2; }
+    .c-ipa { order: 3; }
+    .wh-right { order: 4; margin-top: 10px; }
+    .c-msmy { order: 5; }
+    .c-zhmy { order: 6; }
     .bottom-grid { grid-template-columns: 1fr; }
     .timeline { grid-template-columns: repeat(2, 1fr); }
     .accounts { grid-template-columns: 1fr; }
@@ -1056,9 +1079,9 @@
   <!-- Masthead -->
   <header class="masthead">
     <div>
-      <div class="kicker">TTS 2026 年度汇报 · 面向销售管理层</div>
+      <div class="kicker">TTS 2026 年度成果汇报</div>
       <h1 class="hero-title">打造高表现、高真人感的本地金牌主播声音</h1>
-      <p class="hero-sub">TTS 团队正在建设公司自有的<strong>「海外本地主播声音产线」</strong>：既能半天快修 7 国车型错音，又能自研训练出<strong>口音地道、情绪饱满、单次直出</strong>的高表现力主播——直接帮业务<strong>提转化、降成本、不再被第三方卡脖子</strong>。</p>
+      <p class="hero-sub">TTS 团队正在建设公司自有的<strong>「海外本地主播声音产线」</strong>：既能半天快修 7 国车型错音，又能自研训练出<strong>混说不出错、方言地道、情绪饱满、单次直出</strong>的高表现力主播——直接帮业务<strong>提转化、降成本、不再被第三方卡脖子</strong>。</p>
     </div>
     <div class="masthead-right">
       <button class="cta-listen" type="button" onclick="openDrawer('zhmy', true)">
@@ -1297,152 +1320,150 @@
     <span>点击下方任意卡片，在右侧展开详情与真音试听 →</span>
   </div>
 
-  <!-- Double-Wing Dashboard -->
+  <!-- Double-Wing Dashboard (True 2x3 Aligned Grid) -->
   <main class="wings">
-    <!-- Left Wing -->
-    <section class="wing">
-      <div class="wing-head terra">
-        <h2 class="wing-title">左翼 · RSI 用于「后处理修音」</h2>
-        <span class="wing-tag">快响应 · 救急 · 有边界</span>
+    <div class="wing-head terra wh-left">
+      <h2 class="wing-title">左翼 · RSI 用于「后处理修音」</h2>
+      <span class="wing-tag">快响应 · 救急 · 有边界</span>
+    </div>
+
+    <div class="wing-head emerald wh-right">
+      <h2 class="wing-title">右翼 · RSI 用于「自研模型训练」</h2>
+      <span class="wing-tag">破天花板 · 自主可控 · 高表现力</span>
+    </div>
+
+    <!-- Row 1 Left -->
+    <article class="card c-rsi" tabindex="0" role="button" onclick="openDrawer('rsi')">
+      <div>
+        <div class="card-eyebrow">
+          <span>西语 · 马来 · 马来中文 后处理战绩</span>
+          <span class="card-owner">7 大市场实盘</span>
+        </div>
+        <h3 class="card-title">坏音半天修通，马中可直发率从 21% 跃升至 91%</h3>
+        <div class="card-stat-row">
+          <div class="card-big terra">21%→91%</div>
+          <div class="card-big-desc">马来中文男声 P2 可直发率（VV 人工评测）<br>女声 27%→83% ｜ 停顿卡顿报错彻底清零</div>
+        </div>
+        <div class="mini-bars">
+          <div class="mb-row">
+            <span class="mb-lbl">马来中文 男 P2</span>
+            <div class="mb-track"><div class="mb-fill terra" style="width:91%"></div></div>
+            <span class="mb-val">91%</span>
+          </div>
+          <div class="mb-row">
+            <span class="mb-lbl">马来中文 女 P2</span>
+            <div class="mb-track"><div class="mb-fill terra" style="width:83%"></div></div>
+            <span class="mb-val">83%</span>
+          </div>
+          <div class="mb-row">
+            <span class="mb-lbl">西语 RSI 修音</span>
+            <div class="mb-track"><div class="mb-fill emerald" style="width:97.9%"></div></div>
+            <span class="mb-val">60%→97.9%</span>
+          </div>
+        </div>
       </div>
-
-      <article class="card" tabindex="0" role="button" onclick="openDrawer('rsi')">
-        <div>
-          <div class="card-eyebrow">
-            <span>西语 · 马来 · 马来中文 后处理战绩</span>
-            <span class="card-owner">7 大市场实盘</span>
-          </div>
-          <h3 class="card-title">坏音修复从 1–2 天缩至半天，马中可直发率从 21% 跃升至 91%</h3>
-          <div class="card-stat-row">
-            <div class="card-big terra">21%→91%</div>
-            <div class="card-big-desc">马来中文男声 P2 可直发率（VV 人工评测）<br>女声 27%→83% ｜ 停顿卡顿报错彻底清零</div>
-          </div>
-          <div class="mini-bars">
-            <div class="mb-row">
-              <span class="mb-lbl">马来中文 男 P2</span>
-              <div class="mb-track"><div class="mb-fill terra" style="width:91%"></div></div>
-              <span class="mb-val">91%</span>
-            </div>
-            <div class="mb-row">
-              <span class="mb-lbl">马来中文 女 P2</span>
-              <div class="mb-track"><div class="mb-fill terra" style="width:83%"></div></div>
-              <span class="mb-val">83%</span>
-            </div>
-            <div class="mb-row">
-              <span class="mb-lbl">西语 RSI 修音</span>
-              <div class="mb-track"><div class="mb-fill emerald" style="width:97.9%"></div></div>
-              <span class="mb-val">60%→97.9%</span>
-            </div>
-          </div>
-        </div>
-        <div class="card-foot terra">
-          <span>查看马中 10 组 + 西语 9 组修音前后试听</span>
-          <span class="arrow">→</span>
-        </div>
-      </article>
-
-      <article class="card" tabindex="0" role="button" onclick="openDrawer('ipa')">
-        <div>
-          <div class="card-eyebrow">
-            <span>各语种真实难点 × 为什么三方解不了</span>
-            <span class="card-owner">自研必要性</span>
-          </div>
-          <h3 class="card-title">混说与方言三方做不到，垂类定制大厂也不愿接</h3>
-          <div class="card-stat-row">
-            <div class="card-big emerald">89%</div>
-            <div class="card-big-desc">自研国际音标生词一次命中（马英 <strong>98%</strong>）<br>Gemini / ElevenLabs 等闭源接口 <strong>全部不支持</strong></div>
-          </div>
-          <div class="pain-chips">
-            <span>大厂不接垂类定制</span>
-            <span>混说与方言锁不住</span>
-            <span>抽 3 选 1 账单 ×3</span>
-            <span>升级下线规则作废</span>
-          </div>
-        </div>
-        <div class="card-foot">
-          <span>展开 7 语种难点拆解 &amp; 听国际音标实效</span>
-          <span class="arrow">→</span>
-        </div>
-      </article>
-    </section>
-
-    <!-- Right Wing -->
-    <section class="wing">
-      <div class="wing-head emerald">
-        <h2 class="wing-title">右翼 · RSI 用于「自研模型训练」</h2>
-        <span class="wing-tag">破天花板 · 自主可控 · 高表现力</span>
+      <div class="card-foot terra">
+        <span>查看马中 10 组 + 西语 9 组修音前后试听</span>
+        <span class="arrow">→</span>
       </div>
+    </article>
 
-      <article class="card" tabindex="0" role="button" onclick="openDrawer('msmy')">
-        <div>
-          <div class="card-eyebrow">
-            <span>马来语（已上线生产 · 初步验证）</span>
-            <span class="card-owner">已上线生产</span>
+    <!-- Row 1 Right -->
+    <article class="card c-msmy" tabindex="0" role="button" onclick="openDrawer('msmy')">
+      <div>
+        <div class="card-eyebrow">
+          <span>马来语（已上线生产 · 初步验证）</span>
+          <span class="card-owner">已上线生产</span>
+        </div>
+        <h3 class="card-title">马来自研新版已上线，人工盲测全维度反超 Gemini 3.8</h3>
+        <div class="card-stat-row">
+          <div class="card-big emerald">85%</div>
+          <div class="card-big-desc">P0+P1 合格率 85% vs Gemini 3.8 的 <strong>67%</strong>（领先 18 个点）<br>字词错读率 <strong>1.80%</strong>（五款最低）· 核心业务词 74%→95%</div>
+        </div>
+        <div class="mini-bars">
+          <div class="mb-row">
+            <span class="mb-lbl">马来自研新版</span>
+            <div class="mb-track"><div class="mb-fill emerald" style="width:85%"></div></div>
+            <span class="mb-val">93/85/55</span>
           </div>
-          <h3 class="card-title">马来自研新版已上线，人工盲测全维度反超 Gemini 3.8</h3>
-          <div class="card-stat-row">
-            <div class="card-big emerald">85%</div>
-            <div class="card-big-desc">P0+P1 合格率 85% vs Gemini 3.8 的 <strong>67%</strong>（领先 18 个点）<br>字词错读率 <strong>1.80%</strong>（五款最低）· 核心业务词 74%→95%</div>
+          <div class="mb-row">
+            <span class="mb-lbl">Gemini 3.8</span>
+            <div class="mb-track"><div class="mb-fill muted" style="width:67%"></div></div>
+            <span class="mb-val">91/67/54</span>
           </div>
-          <div class="mini-bars">
-            <div class="mb-row">
-              <span class="mb-lbl">马来自研新版</span>
-              <div class="mb-track"><div class="mb-fill emerald" style="width:85%"></div></div>
-              <span class="mb-val">93/85/55</span>
-            </div>
-            <div class="mb-row">
-              <span class="mb-lbl">Gemini 3.8</span>
-              <div class="mb-track"><div class="mb-fill muted" style="width:67%"></div></div>
-              <span class="mb-val">91/67/54</span>
-            </div>
-            <div class="mb-row">
-              <span class="mb-lbl">Higgs v3</span>
-              <div class="mb-track"><div class="mb-fill terra" style="width:53%"></div></div>
-              <span class="mb-val">87/53/20</span>
-            </div>
+          <div class="mb-row">
+            <span class="mb-lbl">Higgs v3</span>
+            <div class="mb-track"><div class="mb-fill terra" style="width:53%"></div></div>
+            <span class="mb-val">87/53/20</span>
           </div>
         </div>
-        <div class="card-foot">
-          <span>查看 5 款模型盲测表 &amp; 升级前后直听</span>
-          <span class="arrow">→</span>
-        </div>
-      </article>
+      </div>
+      <div class="card-foot">
+        <span>查看 5 款模型盲测表 &amp; 升级前后直听</span>
+        <span class="arrow">→</span>
+      </div>
+    </article>
 
-      <article class="card" tabindex="0" role="button" onclick="openDrawer('zhmy')">
-        <div>
-          <div class="card-eyebrow">
-            <span>马来中文（再次验证 · 即将破局）</span>
-            <span class="card-owner">自研验证中</span>
+    <!-- Row 2 Left -->
+    <article class="card c-ipa" tabindex="0" role="button" onclick="openDrawer('ipa')">
+      <div>
+        <div class="card-eyebrow">
+          <span>各语种真实难点 × 为什么三方解不了</span>
+          <span class="card-owner">自研必要性</span>
+        </div>
+        <h3 class="card-title">混说不出错、方言更地道，三方做不到也不愿接</h3>
+        <div class="card-stat-row">
+          <div class="card-big emerald">89%</div>
+          <div class="card-big-desc">自研音标生词一次命中（马英 <strong>98%</strong>），做到<strong>混说不出错、方言更地道</strong><br>Gemini / ElevenLabs 等通用接口 <strong>全部不支持</strong></div>
+        </div>
+        <div class="pain-chips">
+          <span>大厂不接垂类定制</span>
+          <span>混说与方言锁不住</span>
+          <span>抽 3 选 1 账单 ×3</span>
+          <span>升级下线规则作废</span>
+        </div>
+      </div>
+      <div class="card-foot">
+        <span>展开 7 语种难点拆解 &amp; 听国际音标实效</span>
+        <span class="arrow">→</span>
+      </div>
+    </article>
+
+    <!-- Row 2 Right -->
+    <article class="card c-zhmy" tabindex="0" role="button" onclick="openDrawer('zhmy')">
+      <div>
+        <div class="card-eyebrow">
+          <span>马来中文（再次验证 · 即将破局）</span>
+          <span class="card-owner">自研验证中</span>
+        </div>
+        <h3 class="card-title">自研马来中文打造高真人感主播，砍掉 3 倍重刷成本</h3>
+        <div class="card-stat-row">
+          <div class="card-big emerald">98.5%</div>
+          <div class="card-big-desc">66 款在售车型单次直出准度（听感可用 <strong>100%</strong>）<br>260.6 小时纯大马语料 · 6 位本地精品音色</div>
+        </div>
+        <div class="mini-bars">
+          <div class="mb-row">
+            <span class="mb-lbl">自研单次直出</span>
+            <div class="mb-track"><div class="mb-fill emerald" style="width:98.5%"></div></div>
+            <span class="mb-val">98.5%</span>
           </div>
-          <h3 class="card-title">自研马来中文打造高真人感主播，砍掉 3 倍重刷成本</h3>
-          <div class="card-stat-row">
-            <div class="card-big emerald">98.5%</div>
-            <div class="card-big-desc">66 款在售车型单次直出准度（听感可用 <strong>100%</strong>）<br>260.6 小时纯大马语料 · 6 位本地精品音色</div>
+          <div class="mb-row">
+            <span class="mb-lbl">Gemini 男/女*</span>
+            <div class="mb-track"><div class="mb-fill muted" style="width:93%"></div></div>
+            <span class="mb-val">95 / 91</span>
           </div>
-          <div class="mini-bars">
-            <div class="mb-row">
-              <span class="mb-lbl">自研单次直出</span>
-              <div class="mb-track"><div class="mb-fill emerald" style="width:98.5%"></div></div>
-              <span class="mb-val">98.5%</span>
-            </div>
-            <div class="mb-row">
-              <span class="mb-lbl">Gemini 男/女*</span>
-              <div class="mb-track"><div class="mb-fill muted" style="width:93%"></div></div>
-              <span class="mb-val">95 / 91</span>
-            </div>
-            <div class="mb-row">
-              <span class="mb-lbl">三方 Higgs v5</span>
-              <div class="mb-track"><div class="mb-fill terra" style="width:33%"></div></div>
-              <span class="mb-val">33.3%</span>
-            </div>
+          <div class="mb-row">
+            <span class="mb-lbl">三方 Higgs v5</span>
+            <div class="mb-track"><div class="mb-fill terra" style="width:33%"></div></div>
+            <span class="mb-val">33.3%</span>
           </div>
         </div>
-        <div class="card-foot">
-          <span>直听 6 音色 16 组对比 + 11Labs 实测</span>
-          <span class="arrow">→</span>
-        </div>
-      </article>
-    </section>
+      </div>
+      <div class="card-foot">
+        <span>直听 6 音色 16 组对比 + 11Labs 实测</span>
+        <span class="arrow">→</span>
+      </div>
+    </article>
   </main>
 
   <!-- Data Foundation Strip (Progressive Disclosure Entry) -->
@@ -1455,7 +1476,7 @@
       <span class="ds-cta">展开 5 关实现与避坑实证 →</span>
     </div>
     <div class="ds-flow">
-      <div class="ds-node"><strong>① 高清原声采集</strong><span>真人棚录与车商原声 · 淘汰发闷旧包</span></div>
+      <div class="ds-node"><strong>① 多源高清采录</strong><span>开源本地库 + 棚录 KOL + 车商/自采干声</span></div>
       <div class="ds-node"><strong>② 声纹口音去污</strong><span>剔 251 位粤语人 · 封 7 个假大马号</span></div>
       <div class="ds-node"><strong>③ 切段降噪稳音量</strong><span>拦双人插话 · 拉齐洪亮直播音量</span></div>
       <div class="ds-node"><strong>④ 多轮转写核对</strong><span>防写错车名 · 灰区盲判 + 亲耳把关</span></div>
@@ -1868,10 +1889,10 @@
         <div class="pipe-step">
           <div class="pipe-num">1</div>
           <div class="pipe-body">
-            <strong>多源高清真人原声采集（淘汰发闷旧包）</strong>
-            <p>汇总大马本土车商原声与 30 位棚录主播（260.6 小时），叠加 41 位本地新主播精剪录音（24.2 小时）；<strong>彻底淘汰发闷、音量偏轻的旧数据包</strong>。</p>
+            <strong>多源高清真人原声采集（4 类明确来源 · 淘汰发闷旧包）</strong>
+            <p>① <strong>开源大马本地语料提纯</strong>（Malaysian-Emilia 清洗得 <strong>233.7h</strong>）；② <strong>大马 30 位棚录 KOL 与合作主播高清原声</strong>（<strong>16.6h</strong>）+ <strong>本土车商实战视频原声</strong>（<strong>8.2h</strong>）+ 独立验证集（<strong>2.1h</strong>），合计 <strong>260.6h</strong> 纯大马华语库；③ <strong>公开车评/直播采集 + 自有棚录</strong>（构成 <strong>66.7h</strong> 马来高净度库，八成以上为真人原声）；④ <strong>内部精剪 41 位本地新主播无 BGM 干声</strong>（原始 24.5h 提纯 <strong>24.2h</strong>，马来 18 人 + 马英 23 人）。同步淘汰发闷、低音量旧包。</p>
           </div>
-          <div class="pipe-badge">源头保真</div>
+          <div class="pipe-badge">4 源可追溯</div>
         </div>
         <div class="pipe-step">
           <div class="pipe-num">2</div>
@@ -1907,16 +1928,16 @@
         </div>
       </div>
 
-      <h3 class="sub-h">三座核心语料库实测成果</h3>
+      <h3 class="sub-h">三座核心语料库来源与实测成果</h3>
       <div class="panel-box">
         <table class="clean">
           <thead>
-            <tr><th>语料资产</th><th class="num">净规模</th><th class="num">关键提纯结果</th><th class="num">当前用途</th></tr>
+            <tr><th>语料资产</th><th class="num">净规模</th><th>核心数据来源</th><th class="num">提纯与落地结果</th></tr>
           </thead>
           <tbody>
-            <tr class="highlight"><td><strong>马来中文纯大马华语库</strong></td><td class="num"><strong>260.6 小时</strong></td><td class="num">剔 251 位粤语人 · 考题 0 重合</td><td class="num">已驱动自研马中（98.5% 直出）</td></tr>
-            <tr><td><strong>马来语高净度训练集</strong></td><td class="num"><strong>66.7 小时</strong></td><td class="num">较旧严筛 5.4h 扩 <strong>12 倍</strong> · 抽检 90% 过</td><td class="num">已驱动马来新版上线</td></tr>
-            <tr><td><strong>41 位本地新主播精剪批</strong></td><td class="num"><strong>24.2 小时</strong></td><td class="num">时长保留 <strong>97.1%</strong> · 自动仅耗 50 分钟</td><td class="num">已送标注，用于下一代升级</td></tr>
+            <tr class="highlight"><td><strong>马来中文纯大马华语库</strong></td><td class="num"><strong>260.6h</strong></td><td>开源大马语料提纯 233.7h + 30 位棚录 KOL/合作主播 16.6h + 本土车商原声 8.2h + 独立验证 2.1h</td><td class="num">剔 251 粤语人 · 考题 0 重合<br>驱动自研马中（98.5% 直出）</td></tr>
+            <tr><td><strong>马来语高净度训练集</strong></td><td class="num"><strong>66.7h</strong></td><td>大马公开车评/直播/播客原声 + 自有棚录（>80% 真人）+ 线上坏例定向补齐</td><td class="num">较旧严筛扩 <strong>12 倍</strong> · 抽检 90%<br>已驱动马来新版上线</td></tr>
+            <tr><td><strong>41 位新主播精剪批</strong></td><td class="num"><strong>24.2h</strong></td><td>内部精剪 41 位本地主播无 BGM 干声（原始 24.5h，含马来 18 人 + 马英 23 人）</td><td class="num">时长保留 <strong>97.1%</strong> · 仅耗 50 分钟<br>已送标注，用于下一代升级</td></tr>
           </tbody>
         </table>
       </div>
