@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 390" width="100%" text-rendering="geometricPrecision" shape-rendering="geometricPrecision" style="display:block;font-family:'PingFang SC','Microsoft YaHei','HarmonyOS Sans SC',-apple-system,sans-serif;">
+  <defs>
+    <marker id="arrTerra" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 8 5 L 1 9 z" fill="#B8422C"/>
+    </marker>
+    <marker id="arrEmerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 8 5 L 1 9 z" fill="#145A4A"/>
+    </marker>
+    <marker id="arrBrass" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1 L 8.5 5 L 1 9 z" fill="#9C7840"/>
+    </marker>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1A1610" flood-opacity="0.08"/>
+    </filter>
+    <filter id="hubShadow" x="-20%" y="-20%" width="140%" height="145%">
+      <feDropShadow dx="0" dy="5" stdDeviation="9" flood-color="#145A4A" flood-opacity="0.16"/>
+    </filter>
+    <linearGradient id="brassGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF9EE"/>
+      <stop offset="100%" stop-color="#F2E2C2"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5FBF8"/>
+      <stop offset="100%" stop-color="#EAF5F1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Card Canvas -->
+  <rect x="0.5" y="0.5" width="1179" height="389" rx="10" fill="#FFFFFF" stroke="#DDD4C3" stroke-width="1"/>
+
+  <!-- Exact Bilateral Symmetry: Left x=18..494 (w=476, cx=256) | Center x=494..686 (w=192, cx=590) | Right x=686..1162 (w=476, cx=924) -->
+  <rect x="18" y="18" width="476" height="354" rx="8" fill="#FCF8F6" stroke="#E9CEC6" stroke-width="1.2"/>
+  <rect x="686" y="18" width="476" height="354" rx="8" fill="url(#emeraldGrad)" stroke="#BFDCD2" stroke-width="1.3"/>
+
+  <!-- Bold High-Contrast Headers -->
+  <text x="256" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#A6341F">第一引擎 · RSI 用于「后处理修音」</text>
+  <text x="256" y="69" text-anchor="middle" font-size="12.5" font-weight="500" fill="#524A42">7 大市场 · 7,691 条规则 · 救急快但撞上限</text>
+
+  <text x="924" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#0F4D3F">第二引擎 · RSI 用于「自研模型训练」</text>
+  <text x="924" y="69" text-anchor="middle" font-size="12.5" font-weight="500" fill="#315249">5 关数据精筛 · 音标精准控音 · 打造本地金牌主播</text>
+
+  <!-- ==================== LEFT LOOP (cx=256, cy=206) ==================== -->
+  <path d="M 290 120 A 90 90 0 0 1 344 174" fill="none" stroke="#B8422C" stroke-width="2.4" marker-end="url(#arrTerra)"/>
+  <path d="M 344 238 A 90 90 0 0 1 290 292" fill="none" stroke="#B8422C" stroke-width="2.4" marker-end="url(#arrTerra)"/>
+  <path d="M 222 292 A 90 90 0 0 1 168 238" fill="none" stroke="#B8422C" stroke-width="2.4" marker-end="url(#arrTerra)"/>
+  <path d="M 168 174 A 90 90 0 0 1 222 120" fill="none" stroke="#B8422C" stroke-width="2.4" marker-end="url(#arrTerra)"/>
+
+  <!-- Left Center Medallion -->
+  <circle cx="256" cy="206" r="54" fill="#FFFFFF" stroke="#DFB1A4" stroke-width="2.2" filter="url(#softShadow)"/>
+  <circle cx="256" cy="206" r="47" fill="none" stroke="#F3DDD7" stroke-width="1"/>
+  <text x="256" y="202" text-anchor="middle" font-family="Georgia,'Noto Serif SC',serif" font-size="22" font-weight="700" fill="#A6341F">T+0.5</text>
+  <text x="256" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="#593F37">7,691 条规则</text>
+
+  <!-- Left 4 Crisp Nodes -->
+  <g transform="translate(256, 114)">
+    <rect x="-66" y="-23" width="132" height="46" rx="7" fill="#FFFFFF" stroke="#E0C3BA" stroke-width="1.3" filter="url(#softShadow)"/>
+    <circle cx="-44" cy="0" r="12" fill="#FAEAE5"/>
+    <path d="M-48 -3 h8 M-48 1 h5 M-48 5 h7" stroke="#A6341F" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="-24" y="-3" font-size="13" font-weight="700" fill="#111316">1. 日志快筛</text>
+    <text x="-24" y="14" font-size="11" font-weight="500" fill="#4E4842">抓真实错例</text>
+  </g>
+  <g transform="translate(390, 206)">
+    <rect x="-66" y="-23" width="132" height="46" rx="7" fill="#FFFFFF" stroke="#E0C3BA" stroke-width="1.3" filter="url(#softShadow)"/>
+    <circle cx="-44" cy="0" r="12" fill="#FAEAE5"/>
+    <path d="M-48 4 l7 -7 l3 3 l-7 7 h-3 z" fill="none" stroke="#A6341F" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="-24" y="-3" font-size="13" font-weight="700" fill="#111316">2. 文本改写</text>
+    <text x="-24" y="14" font-size="11" font-weight="500" fill="#4E4842">谐音 / 停顿规则</text>
+  </g>
+  <g transform="translate(256, 298)">
+    <rect x="-66" y="-23" width="132" height="46" rx="7" fill="#FFFFFF" stroke="#E0C3BA" stroke-width="1.3" filter="url(#softShadow)"/>
+    <circle cx="-44" cy="0" r="12" fill="#FAEAE5"/>
+    <path d="M-48 -5 h8 v6 l-4 4 l-4 -4 z" fill="none" stroke="#A6341F" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="-24" y="-3" font-size="13" font-weight="700" fill="#111316">3. 判审回归</text>
+    <text x="-24" y="14" font-size="11" font-weight="500" fill="#4E4842">1,600 项防改坏</text>
+  </g>
+  <g transform="translate(122, 206)">
+    <rect x="-66" y="-23" width="132" height="46" rx="7" fill="#FFFFFF" stroke="#E0C3BA" stroke-width="1.3" filter="url(#softShadow)"/>
+    <circle cx="-44" cy="0" r="12" fill="#FAEAE5"/>
+    <path d="M-46 -5 l6 5 l-6 5 z" fill="#A6341F"/>
+    <text x="-24" y="-3" font-size="13" font-weight="700" fill="#111316">4. 上线回填</text>
+    <text x="-24" y="14" font-size="11" font-weight="500" fill="#4E4842">半天极速闭环</text>
+  </g>
+
+  <!-- Left Bottom Strip -->
+  <rect x="38" y="336" width="436" height="24" rx="5" fill="#F8E6E0" stroke="#E7C9BF" stroke-width="1"/>
+  <text x="256" y="352.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7D3224">马来 · 马英 · 西语 · 葡语 · 马来中文 · 新加坡 · 澳洲（7 市场）</text>
+
+  <!-- ==================== DEAD-CENTER FOCAL BRIDGE (cx=590, Exact 50% Axis) ==================== -->
+  <line x1="590" y1="70" x2="590" y2="156" stroke="#B8422C" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.6"/>
+  <line x1="590" y1="226" x2="590" y2="250" stroke="#B8422C" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.6"/>
+
+  <!-- Centered Top Badge -->
+  <rect x="536" y="34" width="108" height="28" rx="5" fill="#FAEAE5" stroke="#E2B6A9" stroke-width="1.2"/>
+  <text x="590" y="52.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#A6341F">撞上 4 道上限</text>
+
+  <!-- Strong Center Focal Upgrade Bridge -->
+  <path d="M 502 206 L 674 206" fill="none" stroke="#9C7840" stroke-width="3.6" stroke-linecap="round" marker-end="url(#arrBrass)"/>
+  <rect x="524" y="162" width="132" height="32" rx="6" fill="url(#brassGrad)" stroke="#C9A462" stroke-width="1.5" filter="url(#softShadow)"/>
+  <text x="590" y="183" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6E4E1B" letter-spacing="0.5">突破天花板</text>
+
+  <!-- Centered 4-Ceiling Card (x=504..676, w=172, cx=590) -->
+  <rect x="504" y="252" width="172" height="108" rx="6" fill="#FCF8F6" stroke="#E6C7BD" stroke-width="1.2"/>
+  <text x="590" y="274" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7D3224">① zero-shot 口音难地道</text>
+  <text x="590" y="297" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7D3224">② 大厂不接垂类定制</text>
+  <text x="590" y="320" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7D3224">③ 抽 3 选 1 账单 ×3</text>
+  <text x="590" y="343" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7D3224">④ 升级下线规则作废</text>
+
+  <!-- ==================== RIGHT LOOP (cx=924, cy=206 — Exact Mirror of Left) ==================== -->
+  <path d="M 958 120 A 90 90 0 0 1 1012 174" fill="none" stroke="#145A4A" stroke-width="2.6" marker-end="url(#arrEmerald)"/>
+  <path d="M 1012 238 A 90 90 0 0 1 958 292" fill="none" stroke="#145A4A" stroke-width="2.6" marker-end="url(#arrEmerald)"/>
+  <path d="M 890 292 A 90 90 0 0 1 836 238" fill="none" stroke="#145A4A" stroke-width="2.6" marker-end="url(#arrEmerald)"/>
+  <path d="M 836 174 A 90 90 0 0 1 890 120" fill="none" stroke="#145A4A" stroke-width="2.6" marker-end="url(#arrEmerald)"/>
+
+  <!-- Right Center Medallion (Hero Visual Anchor) -->
+  <circle cx="924" cy="206" r="56" fill="#145A4A" filter="url(#hubShadow)"/>
+  <circle cx="924" cy="206" r="49" fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1.3"/>
+  <text x="924" y="202" text-anchor="middle" font-family="Georgia,'Noto Serif SC',serif" font-size="23" font-weight="700" fill="#FFFFFF">98.5%</text>
+  <text x="924" y="224" text-anchor="middle" font-size="11.8" font-weight="700" fill="#DCF2EA">单次直出 · 免重刷</text>
+
+  <!-- Right 4 Crisp Nodes -->
+  <g transform="translate(924, 114)">
+    <rect x="-66" y="-23" width="132" height="46" rx="7" fill="#FFFFFF" stroke="#BBD8CE" stroke-width="1.3" filter="url(#softShadow)"/>
+    <circle cx="-44" cy="0" r="12" fill="#E6F3EE"/>
+    <path d="M-48 -3 v6 M-44 -6 v12 M-40 -2 v4" stroke="#0F4D3F" stroke-width="1.9" stroke-linecap="round"/>
+    <text x="-24" y="-3" font-size="13" font-weight="700" fill="#111316">1. 错例挖矿</text>
+    <text x="-24" y="14" font-size="11" font-weight="500" fill="#35524A">真错例回流数据</text>
+  </g>
+  <g transform="translate(1058, 206)">
+    <rect x="-66" y="-23" width="132" height="46" rx="7" fill="#FFFFFF" stroke="#BBD8CE" stroke-width="1.3" filter="url(#softShadow)"/>
+    <circle cx="-44" cy="0" r="12" fill="#E6F3EE"/>
+    <circle cx="-47" cy="-1" r="3.6" fill="none" stroke="#0F4D3F" stroke-width="1.7"/>
+    <path d="M-43.4 -1 h5.8 v2.6" fill="none" stroke="#0F4D3F" stroke-width="1.7" stroke-linecap="round"/>
+    <text x="-24" y="-3" font-size="13" font-weight="700" fill="#111316">2. 音标 + 精调</text>
+    <text x="-24" y="14" font-size="11" font-weight="500" fill="#35524A">全音色通用锁音</text>
+  </g>
+  <g transform="translate(924, 298)">
+    <rect x="-66" y="-23" width="132" height="46" rx="7" fill="#FFFFFF" stroke="#BBD8CE" stroke-width="1.3" filter="url(#softShadow)"/>
+    <circle cx="-44" cy="0" r="12" fill="#E6F3EE"/>
+    <path d="M-50 0 q6 -6 12 0 q-6 6 -12 0 z" fill="none" stroke="#0F4D3F" stroke-width="1.6"/>
+    <circle cx="-44" cy="0" r="2.2" fill="#0F4D3F"/>
+    <text x="-24" y="-3" font-size="13" font-weight="700" fill="#111316">3. 红队审计</text>
+    <text x="-24" y="14" font-size="11" font-weight="500" fill="#35524A">防泄题 · 独立校验</text>
+  </g>
+  <g transform="translate(790, 206)">
+    <rect x="-66" y="-23" width="132" height="46" rx="7" fill="#FFFFFF" stroke="#BBD8CE" stroke-width="1.3" filter="url(#softShadow)"/>
+    <circle cx="-44" cy="0" r="12" fill="#E6F3EE"/>
+    <path d="M-48 -1 l3 3.2 l6.5 -6.5" fill="none" stroke="#0F4D3F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="-24" y="-3" font-size="13" font-weight="700" fill="#111316">4. 红线守门</text>
+    <text x="-24" y="14" font-size="11" font-weight="500" fill="#35524A">退步自动拦下</text>
+  </g>
+
+  <!-- Right Bottom Anchor Strip (Bold Symmetrical Counterweight) -->
+  <rect x="706" y="336" width="436" height="24" rx="5" fill="#145A4A"/>
+  <text x="924" y="352.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">产出：高表现、高真人感本地金牌主播 · 资产自有 · 全球可复制</text>
+</svg>

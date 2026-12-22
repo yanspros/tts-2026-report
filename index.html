@@ -1,0 +1,2263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 TTS 算法年度成绩单 · 自研必要性与智能体化实战</title>
+<style>
+  :root {
+    --paper: #F5F1EA;
+    --paper-deep: #EDE7DC;
+    --card: #FFFFFF;
+    --ink: #17191C;
+    --ink-2: #544F48;
+    --ink-3: #837C72;
+    --rule: #E2DACB;
+    --emerald: #145A4A;
+    --emerald-soft: #E9F3F0;
+    --emerald-mid: #247864;
+    --terra: #B8422C;
+    --terra-soft: #FAECE8;
+    --brass: #9C7840;
+    --brass-soft: #F7F1E3;
+    --slate: #5D6670;
+    --slate-soft: #EFF1F3;
+    --shadow-sm: 0 1px 0 rgba(23,25,28,.05), 0 8px 24px rgba(34,29,22,.045);
+    --shadow-lg: 0 24px 64px rgba(23,25,28,.16);
+    --serif: Georgia, "Noto Serif SC", "Songti SC", "STSong", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  body {
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    background:
+      radial-gradient(ellipse 90% 55% at 12% 0%, rgba(255,252,245,.95), transparent 65%),
+      radial-gradient(ellipse 70% 50% at 92% 10%, rgba(20,90,74,.055), transparent 60%),
+      var(--paper);
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: .028;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 36px 36px 48px;
+  }
+
+  /* Masthead */
+  .masthead {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .kicker {
+    font-size: 12px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--brass);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .hero-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(27px, 2.75vw, 37px);
+    line-height: 1.16;
+    letter-spacing: -.015em;
+    font-weight: 700;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .hero-sub {
+    margin: 10px 0 0;
+    font-size: 15px;
+    color: var(--ink-2);
+    max-width: 680px;
+    line-height: 1.55;
+  }
+  .masthead-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .meta-line { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .cta-listen {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 6px;
+    background: var(--emerald);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .15s ease, background .15s ease;
+    box-shadow: 0 6px 18px rgba(20,90,74,.22);
+  }
+  .cta-listen:hover { background: #0E473A; transform: translateY(-1px); }
+
+  /* KPI Strip - open hairline layout (zero box soup) */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    padding: 26px 0 24px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .kpi-item {
+    padding: 0 24px;
+    border-left: 1px solid var(--rule);
+  }
+  .kpi-item:first-child { padding-left: 0; border-left: none; }
+  .kpi-num {
+    font-family: var(--serif);
+    font-size: clamp(34px, 3.6vw, 48px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .kpi-num.emerald { color: var(--emerald); }
+  .kpi-num.brass { color: var(--brass); }
+  .kpi-unit { font-family: var(--sans); font-size: 16px; font-weight: 600; margin-left: 3px; }
+  .kpi-label { font-size: 13.5px; font-weight: 600; margin-top: 8px; color: var(--ink); }
+  .kpi-note { font-size: 12px; color: var(--ink-3); margin-top: 3px; line-height: 1.4; }
+
+  /* 3-Second Analogy */
+  .analogy {
+    margin: 22px 0 28px;
+    padding: 16px 22px;
+    background: var(--brass-soft);
+    border-radius: 6px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid rgba(156,120,64,.22);
+  }
+  .ana-col strong { display: block; font-size: 13.5px; color: var(--ink); margin-bottom: 3px; }
+  .ana-col span { font-size: 13px; color: var(--ink-2); line-height: 1.45; }
+  .ana-col.left strong { color: var(--terra); }
+  .ana-col.right strong { color: var(--emerald); }
+  .ana-arrow {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--brass);
+    font-weight: 700;
+    padding: 0 4px;
+  }
+
+  /* Two-Wing Section Grid */
+  .wings {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+  .wing {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .wing-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .wing-head.terra { border-bottom-color: var(--terra); }
+  .wing-head.emerald { border-bottom-color: var(--emerald); }
+  .wing-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .wing-tag { font-size: 12px; color: var(--ink-3); font-weight: 500; }
+
+  /* Interactive Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 22px 24px 18px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    position: relative;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(34,29,22,.10);
+    border-color: #C7BCA9;
+  }
+  .card:focus-visible { outline: 2px solid var(--emerald); outline-offset: 2px; }
+  .card-eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--ink-3);
+    font-weight: 600;
+    letter-spacing: .04em;
+    margin-bottom: 8px;
+  }
+  .card-owner { color: var(--ink-3); font-weight: 500; }
+  .card-title {
+    margin: 0 0 12px;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .card-stat-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .card-big {
+    font-family: var(--serif);
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .card-big.terra { color: var(--terra); }
+  .card-big.emerald { color: var(--emerald); }
+  .card-big-desc { font-size: 13px; color: var(--ink-2); line-height: 1.4; }
+
+  /* Mini comparison bars inside cards */
+  .mini-bars { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 14px; }
+  .mb-row { display: grid; grid-template-columns: 98px 1fr 68px; align-items: center; gap: 10px; font-size: 12px; }
+  .mb-lbl { color: var(--ink-2); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mb-track { height: 7px; background: var(--paper-deep); border-radius: 4px; overflow: hidden; position: relative; }
+  .mb-fill { height: 100%; border-radius: 4px; transition: width .6s ease; }
+  .mb-fill.emerald { background: var(--emerald); }
+  .mb-fill.terra { background: var(--terra); }
+  .mb-fill.muted { background: #B8B1A5; }
+  .mb-val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink); white-space: nowrap; }
+
+  .pain-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    margin: 4px 0 14px;
+  }
+  .pain-chips span::before {
+    content: "× ";
+    color: var(--terra);
+    font-weight: 700;
+  }
+
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--paper-deep);
+    font-size: 12.5px;
+    color: var(--emerald);
+    font-weight: 600;
+  }
+  .card-foot.terra { color: var(--terra); }
+  .card-foot .arrow { transition: transform .15s ease; }
+  .card:hover .card-foot .arrow { transform: translateX(4px); }
+
+  /* Bottom strip: PMO milestones + 3 business accounts */
+  .bottom-grid {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 24px;
+    padding-top: 22px;
+    border-top: 1px solid var(--rule);
+  }
+  .sec-label {
+    font-size: 11.5px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+  .tl-step {
+    padding-top: 10px;
+    border-top: 2px solid var(--emerald);
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+  .tl-step.pending { border-top-color: var(--brass); }
+  .tl-step strong { display: block; color: var(--ink); font-size: 12.5px; margin-bottom: 2px; }
+
+  .accounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .acc-item { padding-left: 12px; border-left: 2px solid var(--rule); }
+  .acc-item strong { display: block; font-size: 13px; color: var(--ink); margin-bottom: 3px; }
+  .acc-item span { font-size: 12px; color: var(--ink-2); line-height: 1.4; }
+
+  .site-foot {
+    margin-top: 24px;
+    font-size: 11.5px;
+    color: var(--ink-3);
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  /* Slide-out Drawer */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(23,25,28,.38);
+    backdrop-filter: blur(3px);
+    z-index: 90;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .22s ease;
+  }
+  .backdrop.open { opacity: 1; pointer-events: auto; }
+  .drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(820px, 95vw);
+    height: 100vh;
+    background: #FAF8F4;
+    z-index: 100;
+    box-shadow: var(--shadow-lg);
+    transform: translateX(100%);
+    transition: transform .26s cubic-bezier(.22,.85,.32,1);
+    display: flex;
+    flex-direction: column;
+  }
+  .drawer.open { transform: translateX(0); }
+
+  .drawer-top {
+    padding: 16px 26px 0;
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--rule);
+    flex-shrink: 0;
+  }
+  .drawer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .drawer-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .close-btn {
+    border: 1px solid var(--rule);
+    background: #fff;
+    color: var(--ink-2);
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    font-size: 18px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .close-btn:hover { background: var(--paper-deep); color: var(--ink); }
+
+  .drawer-tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+  }
+  .dtab {
+    border: none;
+    background: transparent;
+    padding: 10px 14px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-3);
+    cursor: pointer;
+    border-bottom: 2.5px solid transparent;
+    white-space: nowrap;
+  }
+  .dtab:hover { color: var(--ink); }
+  .dtab.active { color: var(--emerald); border-bottom-color: var(--emerald); }
+
+  .drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 24px 26px 40px;
+    min-width: 0;
+  }
+  .dpane { display: none; min-width: 0; max-width: 100%; }
+  .dpane.active { display: block; }
+
+  /* Narrative blocks inside drawer */
+  .p-s-e {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .pse-col {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+  .pse-col .lbl { font-size: 11px; letter-spacing: .1em; font-weight: 700; color: var(--ink-3); margin-bottom: 6px; }
+  .pse-col.prob .lbl { color: var(--terra); }
+  .pse-col.win .lbl { color: var(--emerald); }
+  .pse-col p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink); }
+
+  .sub-h {
+    font-family: var(--serif);
+    font-size: 16.5px;
+    font-weight: 700;
+    margin: 22px 0 10px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+  .sub-h small { font-family: var(--sans); font-size: 12px; color: var(--ink-3); font-weight: 400; }
+
+  .panel-box {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 7px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+
+  /* Clean Data Tables */
+  table.clean {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  table.clean th {
+    text-align: left;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-3);
+    padding: 8px 10px;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  table.clean td {
+    padding: 10px 10px;
+    border-bottom: 1px solid var(--paper-deep);
+    vertical-align: middle;
+    color: var(--ink-2);
+  }
+  table.clean tr.highlight td { background: var(--emerald-soft); color: var(--ink); font-weight: 600; }
+  table.clean tr.bad td { color: var(--ink-3); }
+  table.clean td.num, table.clean th.num { text-align: center; }
+
+  /* 5 dead-ends / reasons list */
+  .reason-list { display: flex; flex-direction: column; gap: 10px; }
+  .reason-row {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 12px;
+    align-items: start;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 13px 16px;
+  }
+  .r-idx {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--terra-soft); color: var(--terra);
+    font-family: var(--serif); font-weight: 700; font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .r-idx.emerald { background: var(--emerald-soft); color: var(--emerald); }
+  .reason-row > div > strong { display: block; font-size: 13.5px; color: var(--ink); margin-bottom: 3px; }
+  .reason-row p { margin: 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+  .reason-row p strong { display: inline; font-weight: 700; color: var(--ink); }
+
+  /* Gender switch & filters */
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .seg {
+    display: inline-flex;
+    background: var(--paper-deep);
+    border-radius: 6px;
+    padding: 3px;
+  }
+  .seg button {
+    border: none;
+    background: transparent;
+    padding: 6px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .seg button.active { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .tag-filter {
+    display: inline-flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tf-btn {
+    border: 1px solid var(--rule);
+    background: #fff;
+    padding: 5px 11px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  .tf-btn.active { border-color: var(--emerald); color: var(--emerald); background: var(--emerald-soft); font-weight: 600; }
+
+  /* Audio Case Row */
+  .audio-case {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 7px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .ac-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+  .ac-model { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .ac-tag { font-size: 11px; font-weight: 700; color: var(--terra); background: var(--terra-soft); padding: 2px 8px; border-radius: 3px; white-space: nowrap; }
+  .ac-tag.good { color: var(--emerald); background: var(--emerald-soft); }
+  .ac-text { font-size: 12.5px; color: var(--ink-2); margin-bottom: 8px; line-height: 1.4; }
+  .ac-notes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 11.5px;
+    margin-bottom: 10px;
+  }
+  .ac-n-bad { color: var(--terra); background: #FCF6F5; padding: 5px 8px; border-radius: 4px; }
+  .ac-n-ok { color: var(--emerald); background: #F2F8F6; padding: 5px 8px; border-radius: 4px; }
+
+  .tracks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+  }
+  .play-btn {
+    border: 1px solid var(--rule);
+    background: #FAF8F4;
+    border-radius: 5px;
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color .15s, background .15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .play-btn:hover { border-color: #B9AE9A; }
+  .play-btn.winner { border-color: rgba(20,90,74,.45); background: var(--emerald-soft); }
+  .play-btn.playing { border-color: var(--emerald); box-shadow: inset 0 0 0 1px var(--emerald); }
+  .pb-top { display: flex; align-items: center; gap: 6px; width: 100%; font-size: 12px; font-weight: 700; color: var(--ink); }
+  .pb-sub { font-size: 11px; color: var(--ink-3); }
+  .pb-prog { width: 100%; height: 3px; background: rgba(23,25,28,.08); border-radius: 2px; overflow: hidden; margin-top: 2px; }
+  .pb-prog > i { display: block; height: 100%; width: 0%; background: var(--emerald); }
+  .play-btn.old .pb-prog > i { background: var(--terra); }
+  .pb-ico { width: 14px; height: 14px; flex-shrink: 0; }
+
+  .slot-box {
+    border: 1.5px dashed #C7BCA9;
+    background: #F9F7F3;
+    border-radius: 6px;
+    padding: 14px 16px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+  .slot-box strong { color: var(--ink); }
+
+  .ext-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 13px;
+    border: 1px solid var(--rule);
+    background: #fff;
+    color: var(--emerald);
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .ext-link:hover { border-color: var(--emerald); background: var(--emerald-soft); }
+
+  .footnote {
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+    font-size: 11.5px;
+    color: var(--ink-3);
+    line-height: 1.55;
+  }
+
+  /* Agent Loop strip */
+  .loop-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 10px 0 6px;
+  }
+  .loop-box {
+    background: #FAF8F4;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 11px 12px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .loop-box strong { display: block; color: var(--emerald); font-size: 12.5px; margin-bottom: 3px; }
+  .loop-box.guard strong { color: var(--terra); }
+
+  .value-grid {
+    margin-top: 24px;
+    padding: 20px 0 0;
+    border-top: 1.5px solid var(--ink);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .vg-item .vg-num {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--brass);
+    font-weight: 700;
+    letter-spacing: .1em;
+    margin-bottom: 5px;
+  }
+  .vg-item > strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .vg-item p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+
+  /* Data Foundation Strip (Main Dashboard) */
+  .data-strip {
+    margin-top: 22px;
+    background: #FFFFFF;
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--emerald);
+    border-radius: 8px;
+    padding: 18px 22px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    cursor: pointer;
+    transition: border-color .18s, transform .18s, box-shadow .18s;
+  }
+  .data-strip:hover {
+    border-color: var(--emerald);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(20,90,74,.09);
+  }
+  .ds-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .ds-title-wrap { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .ds-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    color: var(--emerald);
+    background: var(--emerald-soft);
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+  .ds-title { font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--ink); margin: 0; }
+  .ds-cta { font-size: 12.5px; font-weight: 700; color: var(--emerald); white-space: nowrap; }
+  .ds-flow {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .ds-node {
+    background: #F8F6F1;
+    border: 1px solid var(--paper-deep);
+    border-radius: 6px;
+    padding: 9px 11px;
+    position: relative;
+  }
+  .ds-node strong { display: block; font-size: 12.5px; color: var(--ink); margin-bottom: 2px; }
+  .ds-node span { display: block; font-size: 11.5px; color: var(--ink-3); line-height: 1.35; }
+  .ds-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    padding-top: 8px;
+    border-top: 1px dashed var(--rule);
+  }
+  .ds-stats strong { color: var(--emerald); font-variant-numeric: tabular-nums; }
+
+  /* Drawer Data Pipeline Details */
+  .pipe-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .pipe-step {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    gap: 12px;
+    align-items: center;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 7px;
+    padding: 12px 15px;
+  }
+  .pipe-num {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--emerald-soft); color: var(--emerald);
+    font-family: var(--serif); font-weight: 700; font-size: 13.5px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pipe-body > strong { display: block; font-size: 13.5px; color: var(--ink); margin-bottom: 2px; }
+  .pipe-body p { margin: 0; font-size: 12.3px; color: var(--ink-2); line-height: 1.48; }
+  .pipe-badge {
+    font-size: 11.5px; font-weight: 700; color: var(--emerald);
+    background: var(--emerald-soft); border-radius: 4px;
+    padding: 5px 9px; white-space: nowrap; text-align: center;
+  }
+  .pipe-badge.terra { color: var(--terra); background: var(--terra-soft); }
+  .mini-jump {
+    display: inline-flex; align-items: center; gap: 4px;
+    border: 1px solid rgba(20,90,74,.32); background: var(--emerald-soft);
+    color: var(--emerald); font-size: 12px; font-weight: 700;
+    padding: 4px 10px; border-radius: 4px; cursor: pointer;
+    margin-top: 8px;
+  }
+  .mini-jump:hover { border-color: var(--emerald); }
+
+  /* Hero Scoreboard & Neon Pills */
+  .hero-sb {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .hsb-card {
+    background: linear-gradient(135deg, #F2F8F6 0%, #FFFFFF 100%);
+    border: 1.5px solid #B7D4CA;
+    border-radius: 8px;
+    padding: 15px 18px;
+  }
+  .hsb-lbl { font-size: 12px; color: var(--ink-2); font-weight: 600; margin-bottom: 4px; }
+  .hsb-num {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--emerald);
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+  }
+  .hsb-num .old-n { color: var(--ink-3); font-size: 20px; font-weight: 600; }
+  .hsb-num .arr-n { color: var(--brass); font-size: 19px; margin: 0 6px; }
+  .hsb-delta {
+    display: inline-block;
+    margin-left: 8px;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--emerald);
+    padding: 2px 8px;
+    border-radius: 999px;
+    vertical-align: middle;
+  }
+  .hsb-sub { font-size: 11.5px; color: var(--ink-3); margin-top: 5px; }
+  .neon-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 4px 0 9px;
+    font-variant-numeric: tabular-nums;
+  }
+  .np {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--emerald-soft);
+    color: var(--emerald);
+  }
+  .np.tie { background: var(--paper-deep); color: var(--ink-2); }
+  .es-slot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+  .es-slot {
+    border: 1.5px dashed #C7BCA9;
+    background: #FAF8F4;
+    border-radius: 6px;
+    padding: 11px 13px;
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+  .es-slot strong { display: block; color: var(--ink-2); font-size: 12.5px; margin-bottom: 2px; }
+
+  /* 4-Step Executive Story Spine (Background -> Status -> Problems -> Solution) */
+  .story-spine {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 0 0 22px;
+  }
+  .ss-card {
+    background: #FFFFFF;
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--ink-3);
+    border-radius: 7px;
+    padding: 13px 15px 14px;
+    position: relative;
+    box-shadow: var(--shadow-sm);
+  }
+  .ss-card.prob { border-top-color: var(--terra); background: #FCF9F8; }
+  .ss-card.sol { border-top-color: var(--emerald); background: #F6FAF8; }
+  .ss-card:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    right: -11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--brass);
+    font-weight: 700;
+    font-size: 13px;
+    z-index: 2;
+    background: var(--paper);
+    width: 12px;
+    text-align: center;
+  }
+  .ss-step {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    color: var(--ink-3);
+    margin-bottom: 4px;
+  }
+  .ss-card.prob .ss-step { color: var(--terra); }
+  .ss-card.sol .ss-step { color: var(--emerald); }
+  .ss-card h3 {
+    margin: 0 0 5px;
+    font-family: var(--serif);
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .ss-card p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+  .ss-card p strong { color: var(--ink); }
+
+  .metric-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 16px;
+    background: #F4EFE6;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 8px 14px;
+    margin: 0 0 18px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .metric-legend strong { color: var(--ink); }
+  .cw-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .cw-card {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--terra);
+    border-radius: 7px;
+    padding: 14px 16px;
+  }
+  .cw-card.biz { border-top-color: var(--brass); background: #FCFBF7; }
+  .cw-card h4 { margin: 0 0 8px; font-family: var(--serif); font-size: 15px; color: var(--ink); }
+  .cw-card ul { margin: 0; padding-left: 16px; font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
+  .cw-card li { margin-bottom: 4px; }
+  .cw-card li strong { color: var(--ink); }
+  .loc-card {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 7px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .loc-row {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 10px;
+    align-items: baseline;
+    font-size: 12.5px;
+    line-height: 1.55;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--paper-deep);
+  }
+  .loc-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .loc-tag { font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+  .loc-row.prob .loc-tag { color: var(--terra); }
+  .loc-row.sol .loc-tag { color: var(--emerald); }
+  .tech-note { display: block; font-size: 11px; color: var(--ink-3); margin-top: 3px; }
+
+  /* Strict Drawer Overflow Guard (Laptop / Scaled Viewports) */
+  .audio-case, .ac-head, .ac-notes, .ac-notes > div, .tracks, .play-btn, .panel-box, .cw-card, .pipe-step, .pipe-body, .loc-card, .loc-row, .hsb-card {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .ac-head { flex-wrap: wrap; }
+  .ac-notes > div { word-break: break-word; overflow-wrap: anywhere; }
+  .play-btn { width: 100%; }
+  .pb-top, .pb-sub { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .voice-roster {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .vr-chip {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--emerald);
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 11.5px;
+    line-height: 1.35;
+    min-width: 0;
+  }
+  .vr-chip.m { border-left-color: var(--ink); }
+  .vr-chip strong { display: block; font-size: 12.5px; color: var(--ink); }
+  .vr-chip span { color: var(--ink-3); }
+
+  /* Responsive */
+  @media (max-width: 980px) {
+    .ds-flow { grid-template-columns: repeat(2, 1fr); }
+    .story-spine { grid-template-columns: repeat(2, 1fr); }
+    .ss-card::after { display: none; }
+    .hero-sb { grid-template-columns: 1fr; }
+    .cw-grid { grid-template-columns: 1fr; }
+    .voice-roster { grid-template-columns: repeat(2, 1fr); }
+    .loc-row { grid-template-columns: 1fr; gap: 2px; }
+    .es-slot-grid { grid-template-columns: 1fr; }
+    .pipe-step { grid-template-columns: 32px 1fr; }
+    .pipe-badge { grid-column: 2 / 3; justify-self: start; }
+    .value-grid { grid-template-columns: 1fr; gap: 16px; }
+    .wrap { padding: 22px 18px 36px; }
+    .masthead { flex-direction: column; align-items: flex-start; }
+    .masthead-right { align-items: flex-start; }
+    .kpi-strip { grid-template-columns: repeat(2, 1fr); gap: 18px 0; }
+    .kpi-item:nth-child(3) { padding-left: 0; border-left: none; }
+    .analogy { grid-template-columns: 1fr; gap: 10px; }
+    .ana-arrow { display: none; }
+    .wings { grid-template-columns: 1fr; }
+    .bottom-grid { grid-template-columns: 1fr; }
+    .timeline { grid-template-columns: repeat(2, 1fr); }
+    .accounts { grid-template-columns: 1fr; }
+    .p-s-e { grid-template-columns: 1fr; }
+    .ac-notes { grid-template-columns: 1fr; }
+    .loop-row { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<audio id="globalAudio" preload="none"></audio>
+
+<div class="wrap">
+  <!-- Masthead -->
+  <header class="masthead">
+    <div>
+      <div class="kicker">TTS 2026 年度汇报 · 面向销售管理层</div>
+      <h1 class="hero-title">打造高表现、高真人感的本地金牌主播声音</h1>
+      <p class="hero-sub">TTS 团队正在建设公司自有的<strong>「海外本地主播声音产线」</strong>：既能半天快修 7 国车型错音，又能自研训练出<strong>口音地道、情绪饱满、单次直出</strong>的高表现力主播——直接帮业务<strong>提转化、降成本、不再被第三方卡脖子</strong>。</p>
+    </div>
+    <div class="masthead-right">
+      <button class="cta-listen" type="button" onclick="openDrawer('zhmy', true)">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5l9 5.5-9 5.5V2.5z"/></svg>
+        一键直听：自研本地真人感 vs 第三方
+      </button>
+      <div class="meta-line">统计截至 2026-12-22 ｜ 点击任意板块在右侧展开详情</div>
+    </div>
+  </header>
+
+  <!-- Top KPI Strip -->
+  <section class="kpi-strip" aria-label="核心年度指标">
+    <div class="kpi-item">
+      <div class="kpi-num">7,691<span class="kpi-unit">条</span></div>
+      <div class="kpi-label">7 大海外市场发音规则库</div>
+      <div class="kpi-note">覆盖马来/西语/葡语/马中等 7 语种</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num emerald">T+0.5</div>
+      <div class="kpi-label">线上坏音修复响应速度</div>
+      <div class="kpi-note">从 1–2 天提速至半天上线</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num emerald">97.9<span class="kpi-unit">%</span></div>
+      <div class="kpi-label">西语 RSI 修音后通过率</div>
+      <div class="kpi-note">96 条实测 60.4%→97.9% · 硬错 16→0 条</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num brass">98.5<span class="kpi-unit">%</span></div>
+      <div class="kpi-label">马来中文自研直出准度</div>
+      <div class="kpi-note">66 车型 × 6 音色免重刷 · 马来卡顿 67→0</div>
+    </div>
+  </section>
+
+  <!-- 4-Step Executive Story Spine (Background -> Problems -> Solution -> Status & Results) -->
+  <section class="story-spine" aria-label="业务背景、面临的问题、解决方案与当前现状">
+    <div class="ss-card">
+      <div class="ss-step">01 · 业务背景</div>
+      <h3>7 大海外市场要本地化开口</h3>
+      <p>海外汽车短视频与直播快速铺开（<strong>马来 / 马英 / 西语 / 葡语 / 马中 / 新 / 澳</strong>）。本地客户只信「像当地金牌主播的声音」，直接影响<strong>完播信任与留资转化</strong>。</p>
+    </div>
+    <div class="ss-card prob">
+      <div class="ss-step">02 · 面临的问题</div>
+      <h3>多语混说 · 地域方言 · 大厂不接定制</h3>
+      <p><strong>多语混说</strong>（中英/马英/西英/葡英 + 外来车名）；<strong>方言差异</strong>（如东马 vs 西马 <code>saya</code> 尾音、大马华语腔）；<strong>通用 zero-shot 接口有上限且大厂不愿为垂类改模型</strong>，抽 3 选 1 账单 ×3、升级规则易作废。</p>
+    </div>
+    <div class="ss-card">
+      <div class="ss-step">03 · 2026 解决方案</div>
+      <h3>双引擎：半天快修 + 自研本地资产</h3>
+      <p><strong>左环智能体快修</strong>（半天止血保当下业务）；<strong>右环 5 关数据精筛</strong>（提纯真本地语料）+ <strong>国际音标控音</strong> + <strong>自研模型</strong>，把可控声音资产沉淀在公司自己手里。</p>
+    </div>
+    <div class="ss-card sol">
+      <div class="ss-step">04 · 当前现状与战果</div>
+      <h3>马来已上线反超，马中自研成型</h3>
+      <p>已建 <strong>7,691 条规则</strong>（西语修音 <strong>60.4%→97.9%</strong>、马中 P2 <strong>21%→91%</strong>）；<strong>马来新版已上线</strong>且人评全超 Gemini 3.8；自研马中口音实测 <strong>4.50→7.25</strong>。</p>
+    </div>
+  </section>
+
+  <!-- 3-Second Analogy -->
+  <section class="analogy">
+    <div class="ana-col left">
+      <strong>后处理修音 = 给外国播音员手写「谐音小抄」</strong>
+      <span>救急极快（半天上线），能修通绝大部分错读；但换个音色就可能念歪、改一词伤一片，始终念不出地道本地腔与真实情绪。</span>
+    </div>
+    <div class="ana-arrow">→</div>
+    <div class="ana-col right">
+      <strong>自研训练 + 国际音标 = 培养「本地金牌主播」+ 配「精准音标字典」</strong>
+      <span>高表现、高真人感、口音天生地道、单次直出免反复重刷，一个音标全音色通用，不再受第三方大厂版本升级牵制。</span>
+    </div>
+  </section>
+
+  <!-- Editable Vector Dual-Loop RSI Architecture Diagram -->
+  <section style="margin:0 0 28px;" aria-label="RSI 双引擎架构图">
+    <div style="border-radius:10px;overflow:hidden;box-shadow:var(--shadow-sm);background:#fff;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 390" width="100%" text-rendering="geometricPrecision" shape-rendering="geometricPrecision" style="display:block;font-family:'PingFang SC','Microsoft YaHei','HarmonyOS Sans SC',-apple-system,sans-serif;">
+  <defs>
+    <marker id="arrTerra" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 8 5 L 1 9 z" fill="#B8422C"/>
+    </marker>
+    <marker id="arrEmerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 8 5 L 1 9 z" fill="#145A4A"/>
+    </marker>
+    <marker id="arrBrass" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1 L 8.5 5 L 1 9 z" fill="#9C7840"/>
+    </marker>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1A1610" flood-opacity="0.08"/>
+    </filter>
+    <filter id="hubShadow" x="-20%" y="-20%" width="140%" height="145%">
+      <feDropShadow dx="0" dy="5" stdDeviation="9" flood-color="#145A4A" flood-opacity="0.16"/>
+    </filter>
+    <linearGradient id="brassGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF9EE"/>
+      <stop offset="100%" stop-color="#F2E2C2"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5FBF8"/>
+      <stop offset="100%" stop-color="#EAF5F1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Card Canvas -->
+  <rect x="0.5" y="0.5" width="1179" height="389" rx="10" fill="#FFFFFF" stroke="#DDD4C3" stroke-width="1"/>
+
+  <!-- Exact Bilateral Symmetry: Left x=18..494 (w=476, cx=256) | Center x=494..686 (w=192, cx=590) | Right x=686..1162 (w=476, cx=924) -->
+  <rect x="18" y="18" width="476" height="354" rx="8" fill="#FCF8F6" stroke="#E9CEC6" stroke-width="1.2"/>
+  <rect x="686" y="18" width="476" height="354" rx="8" fill="url(#emeraldGrad)" stroke="#BFDCD2" stroke-width="1.3"/>
+
+  <!-- Bold High-Contrast Headers -->
+  <text x="256" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#A6341F">第一引擎 · RSI 用于「后处理修音」</text>
+  <text x="256" y="69" text-anchor="middle" font-size="12.5" font-weight="500" fill="#524A42">7 大市场 · 7,691 条规则 · 救急快但撞上限</text>
+
+  <text x="924" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#0F4D3F">第二引擎 · RSI 用于「自研模型训练」</text>
+  <text x="924" y="69" text-anchor="middle" font-size="12.5" font-weight="500" fill="#315249">5 关数据精筛 · 音标精准控音 · 打造本地金牌主播</text>
+
+  <!-- ==================== LEFT LOOP (cx=256, cy=206) ==================== -->
+  <path d="M 290 120 A 90 90 0 0 1 344 174" fill="none" stroke="#B8422C" stroke-width="2.4" marker-end="url(#arrTerra)"/>
+  <path d="M 344 238 A 90 90 0 0 1 290 292" fill="none" stroke="#B8422C" stroke-width="2.4" marker-end="url(#arrTerra)"/>
+  <path d="M 222 292 A 90 90 0 0 1 168 238" fill="none" stroke="#B8422C" stroke-width="2.4" marker-end="url(#arrTerra)"/>
+  <path d="M 168 174 A 90 90 0 0 1 222 120" fill="none" stroke="#B8422C" stroke-width="2.4" marker-end="url(#arrTerra)"/>
+
+  <!-- Left Center Medallion -->
+  <circle cx="256" cy="206" r="54" fill="#FFFFFF" stroke="#DFB1A4" stroke-width="2.2" filter="url(#softShadow)"/>
+  <circle cx="256" cy="206" r="47" fill="none" stroke="#F3DDD7" stroke-width="1"/>
+  <text x="256" y="202" text-anchor="middle" font-family="Georgia,'Noto Serif SC',serif" font-size="22" font-weight="700" fill="#A6341F">T+0.5</text>
+  <text x="256" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="#593F37">7,691 条规则</text>
+
+  <!-- Left 4 Crisp Nodes -->
+  <g transform="translate(256, 114)">
+    <rect x="-66" y="-23" width="132" height="46" rx="7" fill="#FFFFFF" stroke="#E0C3BA" stroke-width="1.3" filter="url(#softShadow)"/>
+    <circle cx="-44" cy="0" r="12" fill="#FAEAE5"/>
+    <path d="M-48 -3 h8 M-48 1 h5 M-48 5 h7" stroke="#A6341F" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="-24" y="-3" font-size="13" font-weight="700" fill="#111316">1. 日志快筛</text>
+    <text x="-24" y="14" font-size="11" font-weight="500" fill="#4E4842">抓真实错例</text>
+  </g>
+  <g transform="translate(390, 206)">
+    <rect x="-66" y="-23" width="132" height="46" rx="7" fill="#FFFFFF" stroke="#E0C3BA" stroke-width="1.3" filter="url(#softShadow)"/>
+    <circle cx="-44" cy="0" r="12" fill="#FAEAE5"/>
+    <path d="M-48 4 l7 -7 l3 3 l-7 7 h-3 z" fill="none" stroke="#A6341F" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="-24" y="-3" font-size="13" font-weight="700" fill="#111316">2. 文本改写</text>
+    <text x="-24" y="14" font-size="11" font-weight="500" fill="#4E4842">谐音 / 停顿规则</text>
+  </g>
+  <g transform="translate(256, 298)">
+    <rect x="-66" y="-23" width="132" height="46" rx="7" fill="#FFFFFF" stroke="#E0C3BA" stroke-width="1.3" filter="url(#softShadow)"/>
+    <circle cx="-44" cy="0" r="12" fill="#FAEAE5"/>
+    <path d="M-48 -5 h8 v6 l-4 4 l-4 -4 z" fill="none" stroke="#A6341F" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="-24" y="-3" font-size="13" font-weight="700" fill="#111316">3. 判审回归</text>
+    <text x="-24" y="14" font-size="11" font-weight="500" fill="#4E4842">1,600 项防改坏</text>
+  </g>
+  <g transform="translate(122, 206)">
+    <rect x="-66" y="-23" width="132" height="46" rx="7" fill="#FFFFFF" stroke="#E0C3BA" stroke-width="1.3" filter="url(#softShadow)"/>
+    <circle cx="-44" cy="0" r="12" fill="#FAEAE5"/>
+    <path d="M-46 -5 l6 5 l-6 5 z" fill="#A6341F"/>
+    <text x="-24" y="-3" font-size="13" font-weight="700" fill="#111316">4. 上线回填</text>
+    <text x="-24" y="14" font-size="11" font-weight="500" fill="#4E4842">半天极速闭环</text>
+  </g>
+
+  <!-- Left Bottom Strip -->
+  <rect x="38" y="336" width="436" height="24" rx="5" fill="#F8E6E0" stroke="#E7C9BF" stroke-width="1"/>
+  <text x="256" y="352.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7D3224">马来 · 马英 · 西语 · 葡语 · 马来中文 · 新加坡 · 澳洲（7 市场）</text>
+
+  <!-- ==================== DEAD-CENTER FOCAL BRIDGE (cx=590, Exact 50% Axis) ==================== -->
+  <line x1="590" y1="70" x2="590" y2="156" stroke="#B8422C" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.6"/>
+  <line x1="590" y1="226" x2="590" y2="250" stroke="#B8422C" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.6"/>
+
+  <!-- Centered Top Badge -->
+  <rect x="536" y="34" width="108" height="28" rx="5" fill="#FAEAE5" stroke="#E2B6A9" stroke-width="1.2"/>
+  <text x="590" y="52.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#A6341F">撞上 4 道上限</text>
+
+  <!-- Strong Center Focal Upgrade Bridge -->
+  <path d="M 502 206 L 674 206" fill="none" stroke="#9C7840" stroke-width="3.6" stroke-linecap="round" marker-end="url(#arrBrass)"/>
+  <rect x="524" y="162" width="132" height="32" rx="6" fill="url(#brassGrad)" stroke="#C9A462" stroke-width="1.5" filter="url(#softShadow)"/>
+  <text x="590" y="183" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6E4E1B" letter-spacing="0.5">突破天花板</text>
+
+  <!-- Centered 4-Ceiling Card (x=504..676, w=172, cx=590) -->
+  <rect x="504" y="252" width="172" height="108" rx="6" fill="#FCF8F6" stroke="#E6C7BD" stroke-width="1.2"/>
+  <text x="590" y="274" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7D3224">① zero-shot 口音难地道</text>
+  <text x="590" y="297" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7D3224">② 大厂不接垂类定制</text>
+  <text x="590" y="320" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7D3224">③ 抽 3 选 1 账单 ×3</text>
+  <text x="590" y="343" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7D3224">④ 升级下线规则作废</text>
+
+  <!-- ==================== RIGHT LOOP (cx=924, cy=206 — Exact Mirror of Left) ==================== -->
+  <path d="M 958 120 A 90 90 0 0 1 1012 174" fill="none" stroke="#145A4A" stroke-width="2.6" marker-end="url(#arrEmerald)"/>
+  <path d="M 1012 238 A 90 90 0 0 1 958 292" fill="none" stroke="#145A4A" stroke-width="2.6" marker-end="url(#arrEmerald)"/>
+  <path d="M 890 292 A 90 90 0 0 1 836 238" fill="none" stroke="#145A4A" stroke-width="2.6" marker-end="url(#arrEmerald)"/>
+  <path d="M 836 174 A 90 90 0 0 1 890 120" fill="none" stroke="#145A4A" stroke-width="2.6" marker-end="url(#arrEmerald)"/>
+
+  <!-- Right Center Medallion (Hero Visual Anchor) -->
+  <circle cx="924" cy="206" r="56" fill="#145A4A" filter="url(#hubShadow)"/>
+  <circle cx="924" cy="206" r="49" fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1.3"/>
+  <text x="924" y="202" text-anchor="middle" font-family="Georgia,'Noto Serif SC',serif" font-size="23" font-weight="700" fill="#FFFFFF">98.5%</text>
+  <text x="924" y="224" text-anchor="middle" font-size="11.8" font-weight="700" fill="#DCF2EA">单次直出 · 免重刷</text>
+
+  <!-- Right 4 Crisp Nodes -->
+  <g transform="translate(924, 114)">
+    <rect x="-66" y="-23" width="132" height="46" rx="7" fill="#FFFFFF" stroke="#BBD8CE" stroke-width="1.3" filter="url(#softShadow)"/>
+    <circle cx="-44" cy="0" r="12" fill="#E6F3EE"/>
+    <path d="M-48 -3 v6 M-44 -6 v12 M-40 -2 v4" stroke="#0F4D3F" stroke-width="1.9" stroke-linecap="round"/>
+    <text x="-24" y="-3" font-size="13" font-weight="700" fill="#111316">1. 错例挖矿</text>
+    <text x="-24" y="14" font-size="11" font-weight="500" fill="#35524A">真错例回流数据</text>
+  </g>
+  <g transform="translate(1058, 206)">
+    <rect x="-66" y="-23" width="132" height="46" rx="7" fill="#FFFFFF" stroke="#BBD8CE" stroke-width="1.3" filter="url(#softShadow)"/>
+    <circle cx="-44" cy="0" r="12" fill="#E6F3EE"/>
+    <circle cx="-47" cy="-1" r="3.6" fill="none" stroke="#0F4D3F" stroke-width="1.7"/>
+    <path d="M-43.4 -1 h5.8 v2.6" fill="none" stroke="#0F4D3F" stroke-width="1.7" stroke-linecap="round"/>
+    <text x="-24" y="-3" font-size="13" font-weight="700" fill="#111316">2. 音标 + 精调</text>
+    <text x="-24" y="14" font-size="11" font-weight="500" fill="#35524A">全音色通用锁音</text>
+  </g>
+  <g transform="translate(924, 298)">
+    <rect x="-66" y="-23" width="132" height="46" rx="7" fill="#FFFFFF" stroke="#BBD8CE" stroke-width="1.3" filter="url(#softShadow)"/>
+    <circle cx="-44" cy="0" r="12" fill="#E6F3EE"/>
+    <path d="M-50 0 q6 -6 12 0 q-6 6 -12 0 z" fill="none" stroke="#0F4D3F" stroke-width="1.6"/>
+    <circle cx="-44" cy="0" r="2.2" fill="#0F4D3F"/>
+    <text x="-24" y="-3" font-size="13" font-weight="700" fill="#111316">3. 红队审计</text>
+    <text x="-24" y="14" font-size="11" font-weight="500" fill="#35524A">防泄题 · 独立校验</text>
+  </g>
+  <g transform="translate(790, 206)">
+    <rect x="-66" y="-23" width="132" height="46" rx="7" fill="#FFFFFF" stroke="#BBD8CE" stroke-width="1.3" filter="url(#softShadow)"/>
+    <circle cx="-44" cy="0" r="12" fill="#E6F3EE"/>
+    <path d="M-48 -1 l3 3.2 l6.5 -6.5" fill="none" stroke="#0F4D3F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="-24" y="-3" font-size="13" font-weight="700" fill="#111316">4. 红线守门</text>
+    <text x="-24" y="14" font-size="11" font-weight="500" fill="#35524A">退步自动拦下</text>
+  </g>
+
+  <!-- Right Bottom Anchor Strip (Bold Symmetrical Counterweight) -->
+  <rect x="706" y="336" width="436" height="24" rx="5" fill="#145A4A"/>
+  <text x="924" y="352.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">产出：高表现、高真人感本地金牌主播 · 资产自有 · 全球可复制</text>
+</svg>
+</div>
+  </section>
+
+  <!-- Global Plain-Language Metric Legend -->
+  <div class="metric-legend" role="note">
+    <span><strong>3 秒看懂下文指标：</strong><strong>P0</strong> = 车名与数字零错读 ｜ <strong>P1</strong> = 整句词准且停顿自然 ｜ <strong>P2</strong> = 含语气语调在内，整条可直接发布</span>
+    <span>点击下方任意卡片，在右侧展开详情与真音试听 →</span>
+  </div>
+
+  <!-- Double-Wing Dashboard -->
+  <main class="wings">
+    <!-- Left Wing -->
+    <section class="wing">
+      <div class="wing-head terra">
+        <h2 class="wing-title">左翼 · RSI 用于「后处理修音」</h2>
+        <span class="wing-tag">快响应 · 救急 · 有边界</span>
+      </div>
+
+      <article class="card" tabindex="0" role="button" onclick="openDrawer('rsi')">
+        <div>
+          <div class="card-eyebrow">
+            <span>西语 · 马来 · 马来中文 后处理战绩</span>
+            <span class="card-owner">7 大市场实盘</span>
+          </div>
+          <h3 class="card-title">坏音修复从 1–2 天缩至半天，马中可直发率从 21% 跃升至 91%</h3>
+          <div class="card-stat-row">
+            <div class="card-big terra">21%→91%</div>
+            <div class="card-big-desc">马来中文男声 P2 可直发率（VV 人工评测）<br>女声 27%→83% ｜ 停顿卡顿报错彻底清零</div>
+          </div>
+          <div class="mini-bars">
+            <div class="mb-row">
+              <span class="mb-lbl">马来中文 男 P2</span>
+              <div class="mb-track"><div class="mb-fill terra" style="width:91%"></div></div>
+              <span class="mb-val">91%</span>
+            </div>
+            <div class="mb-row">
+              <span class="mb-lbl">马来中文 女 P2</span>
+              <div class="mb-track"><div class="mb-fill terra" style="width:83%"></div></div>
+              <span class="mb-val">83%</span>
+            </div>
+            <div class="mb-row">
+              <span class="mb-lbl">西语 RSI 修音</span>
+              <div class="mb-track"><div class="mb-fill emerald" style="width:97.9%"></div></div>
+              <span class="mb-val">60%→97.9%</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-foot terra">
+          <span>查看马中 10 组 + 西语 9 组修音前后试听</span>
+          <span class="arrow">→</span>
+        </div>
+      </article>
+
+      <article class="card" tabindex="0" role="button" onclick="openDrawer('ipa')">
+        <div>
+          <div class="card-eyebrow">
+            <span>各语种真实难点 × 为什么三方解不了</span>
+            <span class="card-owner">自研必要性</span>
+          </div>
+          <h3 class="card-title">混说与方言三方做不到，垂类定制大厂也不愿接</h3>
+          <div class="card-stat-row">
+            <div class="card-big emerald">89%</div>
+            <div class="card-big-desc">自研国际音标生词一次命中（马英 <strong>98%</strong>）<br>Gemini / ElevenLabs 等闭源接口 <strong>全部不支持</strong></div>
+          </div>
+          <div class="pain-chips">
+            <span>大厂不接垂类定制</span>
+            <span>混说与方言锁不住</span>
+            <span>抽 3 选 1 账单 ×3</span>
+            <span>升级下线规则作废</span>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span>展开 7 语种难点拆解 &amp; 听国际音标实效</span>
+          <span class="arrow">→</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Right Wing -->
+    <section class="wing">
+      <div class="wing-head emerald">
+        <h2 class="wing-title">右翼 · RSI 用于「自研模型训练」</h2>
+        <span class="wing-tag">破天花板 · 自主可控 · 高表现力</span>
+      </div>
+
+      <article class="card" tabindex="0" role="button" onclick="openDrawer('msmy')">
+        <div>
+          <div class="card-eyebrow">
+            <span>马来语（已上线生产 · 初步验证）</span>
+            <span class="card-owner">已上线生产</span>
+          </div>
+          <h3 class="card-title">马来自研新版已上线，人工盲测全维度反超 Gemini 3.8</h3>
+          <div class="card-stat-row">
+            <div class="card-big emerald">85%</div>
+            <div class="card-big-desc">P0+P1 合格率 85% vs Gemini 3.8 的 <strong>67%</strong>（领先 18 个点）<br>字词错读率 <strong>1.80%</strong>（五款最低）· 核心业务词 74%→95%</div>
+          </div>
+          <div class="mini-bars">
+            <div class="mb-row">
+              <span class="mb-lbl">马来自研新版</span>
+              <div class="mb-track"><div class="mb-fill emerald" style="width:85%"></div></div>
+              <span class="mb-val">93/85/55</span>
+            </div>
+            <div class="mb-row">
+              <span class="mb-lbl">Gemini 3.8</span>
+              <div class="mb-track"><div class="mb-fill muted" style="width:67%"></div></div>
+              <span class="mb-val">91/67/54</span>
+            </div>
+            <div class="mb-row">
+              <span class="mb-lbl">Higgs v3</span>
+              <div class="mb-track"><div class="mb-fill terra" style="width:53%"></div></div>
+              <span class="mb-val">87/53/20</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span>查看 5 款模型盲测表 &amp; 升级前后直听</span>
+          <span class="arrow">→</span>
+        </div>
+      </article>
+
+      <article class="card" tabindex="0" role="button" onclick="openDrawer('zhmy')">
+        <div>
+          <div class="card-eyebrow">
+            <span>马来中文（再次验证 · 即将破局）</span>
+            <span class="card-owner">自研验证中</span>
+          </div>
+          <h3 class="card-title">自研马来中文打造高真人感主播，砍掉 3 倍重刷成本</h3>
+          <div class="card-stat-row">
+            <div class="card-big emerald">98.5%</div>
+            <div class="card-big-desc">66 款在售车型单次直出准度（听感可用 <strong>100%</strong>）<br>260.6 小时纯大马语料 · 6 位本地精品音色</div>
+          </div>
+          <div class="mini-bars">
+            <div class="mb-row">
+              <span class="mb-lbl">自研单次直出</span>
+              <div class="mb-track"><div class="mb-fill emerald" style="width:98.5%"></div></div>
+              <span class="mb-val">98.5%</span>
+            </div>
+            <div class="mb-row">
+              <span class="mb-lbl">Gemini 男/女*</span>
+              <div class="mb-track"><div class="mb-fill muted" style="width:93%"></div></div>
+              <span class="mb-val">95 / 91</span>
+            </div>
+            <div class="mb-row">
+              <span class="mb-lbl">三方 Higgs v5</span>
+              <div class="mb-track"><div class="mb-fill terra" style="width:33%"></div></div>
+              <span class="mb-val">33.3%</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span>直听 6 音色 16 组对比 + 11Labs 实测</span>
+          <span class="arrow">→</span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Data Foundation Strip (Progressive Disclosure Entry) -->
+  <section class="data-strip" tabindex="0" role="button" onclick="openDrawer('data')" aria-label="高质量数据管道实现">
+    <div class="ds-top">
+      <div class="ds-title-wrap">
+        <span class="ds-kicker">自研训练底座 · 5 关工业级清洗</span>
+        <h2 class="ds-title">高质量数据管道：好模型不是「炼」出来的，先是「筛」出来的</h2>
+      </div>
+      <span class="ds-cta">展开 5 关实现与避坑实证 →</span>
+    </div>
+    <div class="ds-flow">
+      <div class="ds-node"><strong>① 高清原声采集</strong><span>真人棚录与车商原声 · 淘汰发闷旧包</span></div>
+      <div class="ds-node"><strong>② 声纹口音去污</strong><span>剔 251 位粤语人 · 封 7 个假大马号</span></div>
+      <div class="ds-node"><strong>③ 切段降噪稳音量</strong><span>拦双人插话 · 拉齐洪亮直播音量</span></div>
+      <div class="ds-node"><strong>④ 多轮转写核对</strong><span>防写错车名 · 灰区盲判 + 亲耳把关</span></div>
+      <div class="ds-node"><strong>⑤ 零泄题极速入训</strong><span>训练与考题 0 重合 · 适配多套底座</span></div>
+    </div>
+    <div class="ds-stats">
+      <span>马来中文纯大马库：<strong>260.6 小时</strong>（考题重合 0）</span>
+      <span>马来高净度训练集：<strong>5.4h → 66.7h（产能扩 12 倍）</strong></span>
+      <span>41 位新主播精剪批（50 分钟跑完）：<strong>24.2 小时送标（时长保留 97.1%）</strong></span>
+    </div>
+  </section>
+
+  <!-- Strategic Value: Why TTS Matters & Huge Future Potential -->
+  <section class="value-grid" aria-label="为什么值得公司持续投入">
+    <div class="vg-item">
+      <div class="vg-num">01 / 算账：买房 vs 永远交房租</div>
+      <strong>提转化 · 砍掉 3 倍重刷账单</strong>
+      <p>用三方要靠<strong>抽 3 选 1</strong>才稳住，账单与耗时直接 <strong>×3</strong> 且放量线性涨价；自研轻量模型<strong>单次直出</strong>，视频产量翻 10 倍时边际成本趋近于零，直接转化为销售利润率。</p>
+    </div>
+    <div class="vg-item">
+      <div class="vg-num">02 / 可复制飞轮</div>
+      <strong>一套方法，点亮全球新市场</strong>
+      <p>已在西语、马来语、马来中文跑通<strong>「半天快修 → 5 关数据精筛 → 音标锁音 → 自研训练」</strong>闭环。未来拓展印尼、泰国、中东，复用整套产线，新市场上线从数月缩至数周。</p>
+    </div>
+    <div class="vg-item">
+      <div class="vg-num">03 / 长期护城河</div>
+      <strong>核心声音资产归公司所有</strong>
+      <p>大厂不会为车商定制方言，旧版一旦下线规则就会报废。自研模型、<strong>7,691 条车型规则</strong>与本地语料全部沉淀在公司手里，未来可无缝撑起 <strong>AI 直播与数字人实时卖车</strong>。</p>
+    </div>
+  </section>
+
+  <!-- Bottom Compact Strip -->
+  <section class="bottom-grid" style="grid-template-columns:1fr;">
+    <div>
+      <div class="sec-label">2026 年度五步落地脉络（已验证执行力）</div>
+      <div class="timeline">
+        <div class="tl-step"><strong>1. 统一快修</strong>7 市场规则底座上线（1,600 项体检）</div>
+        <div class="tl-step"><strong>2. 上线红线</strong>5 道自动化质检门禁全面落地</div>
+        <div class="tl-step"><strong>3. 马来已上线</strong>自研新版生产验收 4/4 全部通过</div>
+        <div class="tl-step"><strong>4. 马中再突破</strong>4 路线淘汰横评 + 自研 5 代成型</div>
+        <div class="tl-step pending"><strong>5. 持续蓄水</strong>24.2h 本地新主播语料已送标</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    <span>说明：本页为 TTS 2026 年度汇报成绩单；后续路线规划单另册呈报。</span>
+    <span>* 口径透明提示：各模块具体测试集与人工/机判口径已在对应右侧详情栏底部完整标注。</span>
+  </footer>
+</div>
+
+<!-- Drawer Backdrop + Right Panel -->
+<div class="backdrop" id="backdrop" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-top">
+    <div class="drawer-bar">
+      <h2 class="drawer-title" id="drawerTitle">详情</h2>
+      <button class="close-btn" type="button" onclick="closeDrawer()" aria-label="关闭">×</button>
+    </div>
+    <nav class="drawer-tabs" role="tablist">
+      <button class="dtab" data-tab="rsi" onclick="switchTab('rsi')">1. 快修战绩</button>
+      <button class="dtab" data-tab="ipa" onclick="switchTab('ipa')">2. 语种难点与天花板</button>
+      <button class="dtab" data-tab="data" onclick="switchTab('data')">3. 数据底座</button>
+      <button class="dtab" data-tab="msmy" onclick="switchTab('msmy')">4. 马来已验证</button>
+      <button class="dtab" data-tab="zhmy" onclick="switchTab('zhmy')">5. 马中再突破</button>
+    </nav>
+  </div>
+
+  <div class="drawer-body" id="drawerBody">
+    <!-- TAB 1: RSI Post-processing -->
+    <div class="dpane" id="pane-rsi">
+      <div class="p-s-e">
+        <div class="pse-col prob"><div class="lbl">面对的问题</div><p>早期车名、缩写和数字频发错读，靠人工听测+逐条改表，修一条往往要等 1–2 天才能上线。</p></div>
+        <div class="pse-col"><div class="lbl">采取的解法</div><p>搭建 7 语种统一发音规则服务 + 智能体半自动快修（自动抓错例 → 规则锁定 → 1,600 项防改坏体检 → 半天上线）。</p></div>
+        <div class="pse-col win"><div class="lbl">取得的效果</div><p>沉淀 <strong>7,691 条规则</strong>、响应缩至 <strong>半天（T+0.5）</strong>；西语通过率 <strong>60.4%→97.9%</strong>（硬错清零），马来中文 P2 可直发率 <strong>21%→91%</strong>。</p></div>
+      </div>
+
+      <h3 class="sub-h">马来中文修音前后对比（1215 → 1218，66 条人工终评） <small>数据来源：运营 VV 人工评测</small></h3>
+      <div class="panel-box">
+        <svg viewBox="0 0 660 220" width="100%" style="display:block;font-family:inherit;">
+          <!-- Grid -->
+          <g stroke="#EDE7DC" stroke-width="1">
+            <line x1="56" y1="30" x2="640" y2="30"/><line x1="56" y1="70" x2="640" y2="70"/>
+            <line x1="56" y1="110" x2="640" y2="110"/><line x1="56" y1="150" x2="640" y2="150"/>
+            <line x1="56" y1="190" x2="640" y2="190"/>
+          </g>
+          <g fill="#837C72" font-size="11" text-anchor="end">
+            <text x="48" y="34">100%</text><text x="48" y="74">75%</text><text x="48" y="114">50%</text><text x="48" y="154">25%</text><text x="48" y="194">0%</text>
+          </g>
+          <!-- Legend -->
+          <g font-size="11" fill="#544F48">
+            <rect x="440" y="6" width="12" height="10" rx="2" fill="#D4CBC0"/><text x="456" y="15">v3-261215（修前）</text>
+            <rect x="556" y="6" width="12" height="10" rx="2" fill="#145A4A"/><text x="572" y="15">v3-261218（修后）</text>
+          </g>
+          <!-- Male P0: 77->95 | Male P1: 70->95 | Male P2: 21->91 | Female P0: 76->91 | Female P1: 67->88 | Female P2: 27->83 -->
+          <g>
+            <!-- M P0 -->
+            <rect x="82" y="66.8" width="24" height="123.2" rx="3" fill="#D4CBC0"/>
+            <rect x="109" y="38" width="24" height="152" rx="3" fill="#145A4A"/>
+            <text x="94" y="62" font-size="10.5" fill="#837C72" text-anchor="middle">77</text>
+            <text x="121" y="33" font-size="11" font-weight="700" fill="#145A4A" text-anchor="middle">95%</text>
+            <text x="107" y="210" font-size="11.5" fill="#17191C" text-anchor="middle">男 P0</text>
+            <!-- M P1 -->
+            <rect x="172" y="78" width="24" height="112" rx="3" fill="#D4CBC0"/>
+            <rect x="199" y="38" width="24" height="152" rx="3" fill="#145A4A"/>
+            <text x="184" y="73" font-size="10.5" fill="#837C72" text-anchor="middle">70</text>
+            <text x="211" y="33" font-size="11" font-weight="700" fill="#145A4A" text-anchor="middle">95%</text>
+            <text x="197" y="210" font-size="11.5" fill="#17191C" text-anchor="middle">男 P1</text>
+            <!-- M P2 -->
+            <rect x="262" y="156.4" width="24" height="33.6" rx="3" fill="#B8422C" opacity=".45"/>
+            <rect x="289" y="44.4" width="24" height="145.6" rx="3" fill="#145A4A"/>
+            <text x="274" y="151" font-size="10.5" fill="#B8422C" text-anchor="middle">21</text>
+            <text x="301" y="39" font-size="11" font-weight="700" fill="#145A4A" text-anchor="middle">91%</text>
+            <text x="287" y="210" font-size="11.5" font-weight="700" fill="#17191C" text-anchor="middle">男 P2 (+70pp)</text>
+
+            <line x1="346" y1="30" x2="346" y2="195" stroke="#E2DACB" stroke-dasharray="4 3"/>
+
+            <!-- F P0 -->
+            <rect x="374" y="68.4" width="24" height="121.6" rx="3" fill="#D4CBC0"/>
+            <rect x="401" y="44.4" width="24" height="145.6" rx="3" fill="#247864"/>
+            <text x="386" y="63" font-size="10.5" fill="#837C72" text-anchor="middle">76</text>
+            <text x="413" y="39" font-size="11" font-weight="700" fill="#145A4A" text-anchor="middle">91%</text>
+            <text x="399" y="210" font-size="11.5" fill="#17191C" text-anchor="middle">女 P0</text>
+            <!-- F P1 -->
+            <rect x="464" y="82.8" width="24" height="107.2" rx="3" fill="#D4CBC0"/>
+            <rect x="491" y="49.2" width="24" height="140.8" rx="3" fill="#247864"/>
+            <text x="476" y="78" font-size="10.5" fill="#837C72" text-anchor="middle">67</text>
+            <text x="503" y="44" font-size="11" font-weight="700" fill="#145A4A" text-anchor="middle">88%</text>
+            <text x="489" y="210" font-size="11.5" fill="#17191C" text-anchor="middle">女 P1</text>
+            <!-- F P2 -->
+            <rect x="554" y="146.8" width="24" height="43.2" rx="3" fill="#B8422C" opacity=".45"/>
+            <rect x="581" y="57.2" width="24" height="132.8" rx="3" fill="#247864"/>
+            <text x="566" y="142" font-size="10.5" fill="#B8422C" text-anchor="middle">27</text>
+            <text x="593" y="52" font-size="11" font-weight="700" fill="#145A4A" text-anchor="middle">83%</text>
+            <text x="579" y="210" font-size="11.5" font-weight="700" fill="#17191C" text-anchor="middle">女 P2 (+56pp)</text>
+          </g>
+        </svg>
+        <div style="font-size:12px;color:var(--ink-2);margin-top:8px;">
+          重点修复项：去除车型内部硬插逗号（停顿/一粒粒报错男 <strong>13→0</strong>、女 <strong>6→0</strong>）、<code>1800→一千八</code>、<code>1.5L/2.0L→litre</code>、<code>Jetour</code> 连读与锁音词典。
+        </div>
+        <div style="margin-top:14px;overflow-x:auto;">
+          <table class="clean" style="min-width:520px;">
+            <thead>
+              <tr><th>【马来中文】测试版本</th><th class="num">样本数</th><th class="num">P0 合格率</th><th class="num">P1 合格率</th><th class="num">P2 合格率</th><th class="num">P3 打分</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>v3-261215 男声</td><td class="num">66</td><td class="num">77%</td><td class="num">70%</td><td class="num">21%</td><td class="num">—</td></tr>
+              <tr><td>v3-261215 女声</td><td class="num">66</td><td class="num">76%</td><td class="num">67%</td><td class="num">27%</td><td class="num">—</td></tr>
+              <tr class="highlight"><td><strong>v3-261218 男声</strong></td><td class="num">66</td><td class="num"><strong>95%</strong></td><td class="num"><strong>95%</strong></td><td class="num"><strong>91%</strong></td><td class="num">—</td></tr>
+              <tr class="highlight"><td><strong>v3-261218 女声</strong></td><td class="num">66</td><td class="num"><strong>91%</strong></td><td class="num"><strong>88%</strong></td><td class="num"><strong>83%</strong></td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+          <div style="font-size:11.5px;color:var(--ink-3);margin-top:6px;">数据来源：<strong>运营 VV 人工评测</strong>（66 条同口径累计合格率，与团队总表实时对齐）。</div>
+        </div>
+      </div>
+
+      <h3 class="sub-h">7 大海外市场发音规则沉淀（合计 7,691 条 · 线上实时生效）</h3>
+      <div class="panel-box">
+        <div class="mini-bars" style="margin:0;">
+          <div class="mb-row" style="grid-template-columns:126px 1fr 82px;"><span class="mb-lbl">马来中文</span><div class="mb-track"><div class="mb-fill emerald" style="width:100%"></div></div><span class="mb-val">4,148 条</span></div>
+          <div class="mb-row" style="grid-template-columns:126px 1fr 82px;"><span class="mb-lbl">新加坡英语</span><div class="mb-track"><div class="mb-fill muted" style="width:22.2%"></div></div><span class="mb-val">921 条</span></div>
+          <div class="mb-row" style="grid-template-columns:126px 1fr 82px;"><span class="mb-lbl">马来英语</span><div class="mb-track"><div class="mb-fill emerald" style="width:20.7%"></div></div><span class="mb-val">859 条</span></div>
+          <div class="mb-row" style="grid-template-columns:126px 1fr 82px;"><span class="mb-lbl">马来语</span><div class="mb-track"><div class="mb-fill emerald" style="width:20.2%"></div></div><span class="mb-val">839 条</span></div>
+          <div class="mb-row" style="grid-template-columns:126px 1fr 82px;"><span class="mb-lbl">墨西哥西语</span><div class="mb-track"><div class="mb-fill emerald" style="width:13.2%"></div></div><span class="mb-val">547 条</span></div>
+          <div class="mb-row" style="grid-template-columns:126px 1fr 82px;"><span class="mb-lbl">澳洲 / 巴西葡语</span><div class="mb-track"><div class="mb-fill muted" style="width:9.1%"></div></div><span class="mb-val">377 条</span></div>
+        </div>
+        <div style="font-size:12px;color:var(--ink-2);margin-top:10px;padding:10px 12px;border-radius:6px;background:#FCF6F5;border:1px solid #EED6CF;line-height:1.55;">
+          <strong style="color:var(--terra);">为什么快修只是第一步？第三方接口 + 纯改写有 4 道上限：</strong>① <strong>通用 zero-shot 接口口音/混说有上限</strong>；② <strong>定制需求大厂不愿接</strong>；③ 须配合 <strong>抽 3 选 1</strong> 才勉强稳住，账单耗时 <strong>×3</strong>；④ <strong>旧版下线/静默升级</strong>会让上千条规则一夜作废。→ 下一章看各语种实证。
+        </div>
+      </div>
+
+      <h3 class="sub-h">修音前后真实直听（马来中文 10 组 + 西语 9 组） <small>点击按钮直接听效果</small></h3>
+      <div class="toolbar">
+        <div class="seg" id="rsiLocale">
+          <button type="button" class="active" onclick="setRsiLocale('zhmy', this)">马来中文（10 组 · 1215→1218）</button>
+          <button type="button" onclick="setRsiLocale('esmx', this)">墨西哥西语（9 组 · 60.4%→97.9%）</button>
+        </div>
+        <div class="seg" id="rsiGender">
+          <button type="button" class="active" onclick="setRsiGender('f', this)">女声</button>
+          <button type="button" onclick="setRsiGender('m', this)">男声</button>
+        </div>
+      </div>
+      <div id="rsiZhmyList"></div>
+      <div id="rsiEsmxList" style="display:none;">
+        <div class="hero-sb" style="margin-bottom:12px;">
+          <div class="hsb-card">
+            <div class="hsb-lbl">西语 Gemini 3.8 · RSI 修音闭环通过率（96 条实测）</div>
+            <div class="hsb-num"><span class="old-n">60.4%</span><span class="arr-n">→</span>97.9%<span class="hsb-delta">+37.5 点</span></div>
+            <div class="hsb-sub">94/96 通过 ｜ 领先现网 9.4 个点，3 轮即破 95.8%</div>
+          </div>
+          <div class="hsb-card">
+            <div class="hsb-lbl">西语明确硬错数 &amp; 三大主力车系修后通过率</div>
+            <div class="hsb-num"><span class="old-n">16 条</span><span class="arr-n">→</span>0 条<span class="hsb-delta">清零</span></div>
+            <div class="hsb-sub">Changan 100% ｜ Geely 98% ｜ GWM 91.7%（+50 点）</div>
+          </div>
+        </div>
+        <div id="rsiEsSlots"></div>
+      </div>
+
+      <div class="ext-links">
+        <a class="ext-link" href="https://yanspros.github.io/zh-my-tts-demo/" target="_blank" rel="noopener">打开马来中文 66 条全量对比演示页 ↗</a>
+      </div>
+      <div class="footnote">口径说明：西语数据覆盖 Geely / Changan / GWM 共 96 条 Gemini 3.8 实测（修后 8 条全对 + 1 条边界样例）；马来中文 1215/1218 来自 66 条运营 VV 人工终评。</div>
+      <div style="margin-top:12px;text-align:right;"><button class="mini-jump" type="button" onclick="switchTab('ipa')">下一章 · 2. 语种难点与三方天花板 →</button></div>
+    </div>
+
+    <!-- TAB 2: Multilingual Pain Points & 3rd-Party Ceiling -->
+    <div class="dpane" id="pane-ipa">
+      <div class="cw-grid">
+        <div class="cw-card">
+          <h4>① 技术做不到（通用 zero-shot 接口天花板）</h4>
+          <ul>
+            <li><strong>多语混说切不顺：</strong>一句话里中英 / 马英 / 西英高频切换，车型与数字极易错读；</li>
+            <li><strong>地域方言锁不住：</strong>东马 vs 西马尾音不同、大马华语松弛平舌，通用模型总滑回普通话或美式腔；</li>
+            <li><strong>无词级音标控音：</strong>纯改拼写换个音色就歪、改一词伤一片，且闭源接口<strong>全部不支持国际音标 <code>[IPA]</code></strong>。</li>
+          </ul>
+        </div>
+        <div class="cw-card biz">
+          <h4>② 商业不愿做（大厂与供应链死结）</h4>
+          <ul>
+            <li><strong>定制需求大厂不愿接：</strong>Google / ElevenLabs 做全球通用底座，绝不会为汽车垂类的东马口音或 7,691 条车型词表改权重；</li>
+            <li><strong>账单与耗时直接 ×3：</strong>闭源要靠「抽 3 选 1」才勉强稳住，视频放量时成本线性暴涨；</li>
+            <li><strong>永远交房租 + 升级作废：</strong>旧版一旦下线（如模型跨代升级），上千条修音规则可能一夜失效。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sub-h">各海外市场真实业务难点拆解 <small>点击切换语种，全部摘自线上真实坏例</small></h3>
+      <div class="toolbar">
+        <div class="seg" id="locPainSeg">
+          <button type="button" class="active" onclick="setLocPain('ms', this)">马来 / 马英（东马 vs 西马）</button>
+          <button type="button" onclick="setLocPain('zhmy', this)">马来中文（中英混说）</button>
+          <button type="button" onclick="setLocPain('espt', this)">墨西哥西语 / 巴西葡语</button>
+          <button type="button" onclick="setLocPain('sgau', this)">新加坡 / 澳洲英语</button>
+        </div>
+      </div>
+      <div id="locPainBox"></div>
+
+      <h3 class="sub-h"><span>自研独占武器：国际音标 <code>[IPA]</code> 一键锁音（<code>bila</code> 实听对比）</span></h3>
+      <div class="audio-case">
+        <div class="ac-head">
+          <span class="ac-model">真实坏例：<code>bila</code>（西马弱读成 bi-le） → 注入 <code>[b iː l ɑ]</code> 一次锁准</span>
+          <span class="ac-tag good">实测 39/40（97.5%）</span>
+        </div>
+        <div class="ac-text">只锁定独立词 <code>bila</code>，同句里的 <code>apabila</code> 零误伤——全音色通用，不再靠猜谐音。</div>
+        <div class="tracks" style="grid-template-columns:repeat(2,1fr);">
+          <button class="play-btn old" type="button" onclick="playAudio(this, 'audio/msmy/bila_orig_m.mp3')">
+            <span class="pb-top"><svg class="pb-ico" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5l9 5.5-9 5.5V2.5z"/></svg>男声 · 未用音标</span>
+            <span class="pb-sub">词尾弱化发飘</span>
+            <span class="pb-prog"><i></i></span>
+          </button>
+          <button class="play-btn winner" type="button" onclick="playAudio(this, 'audio/msmy/bila_ipa_m.mp3')">
+            <span class="pb-top"><svg class="pb-ico" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5l9 5.5-9 5.5V2.5z"/></svg>男声 · 自研音标</span>
+            <span class="pb-sub">清晰饱满一次准</span>
+            <span class="pb-prog"><i></i></span>
+          </button>
+          <button class="play-btn old" type="button" onclick="playAudio(this, 'audio/msmy/bila_orig_f.mp3')">
+            <span class="pb-top"><svg class="pb-ico" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5l9 5.5-9 5.5V2.5z"/></svg>女声 · 未用音标</span>
+            <span class="pb-sub">词尾弱化发飘</span>
+            <span class="pb-prog"><i></i></span>
+          </button>
+          <button class="play-btn winner" type="button" onclick="playAudio(this, 'audio/msmy/bila_ipa_f.mp3')">
+            <span class="pb-top"><svg class="pb-ico" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5l9 5.5-9 5.5V2.5z"/></svg>女声 · 自研音标</span>
+            <span class="pb-sub">清晰饱满一次准</span>
+            <span class="pb-prog"><i></i></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-box" style="padding:14px 16px;">
+        <table class="clean">
+          <thead><tr><th>自研音标能力实测项</th><th class="num">命中 / 提升</th><th class="num">第三方闭源接口</th></tr></thead>
+          <tbody>
+            <tr class="highlight"><td>20 个全新未见生词（纯音标直出）</td><td class="num"><strong>89%</strong>（马英 <strong>98%</strong>）</td><td class="num" style="color:var(--terra);">✕ 不支持</td></tr>
+            <tr><td>58 个历史顽固错词专项攻克</td><td class="num"><strong>91%</strong> 一次修通</td><td class="num" style="color:var(--terra);">✕ 只能猜谐音</td></tr>
+            <tr><td>158 个核心业务词整体读对率</td><td class="num"><strong>74% → 95%</strong></td><td class="num" style="color:var(--terra);">✕ 换音色易失效</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="footnote">说明：以上 7 大海外市场坏例均直接摘自团队生产词库与业务验收记录；<code>bila</code> 音频取自线上生产验证实录。</div>
+      <div style="margin-top:12px;text-align:right;"><button class="mini-jump" type="button" onclick="switchTab('data')">下一章 · 3. 自建 5 关数据底座 →</button></div>
+    </div>
+
+    <!-- TAB 4 (Display): Malay Self-trained Validation -->
+    <div class="dpane" id="pane-msmy">
+      <div class="p-s-e">
+        <div class="pse-col prob"><div class="lbl">面对的问题</div><p>旧版线上长停顿多（明显卡顿 67 次）、业务词错读率高；三方 Higgs 人工综合合格率仅 20%。</p></div>
+        <div class="pse-col"><div class="lbl">采取的解法</div><p>上线<strong>马来自研新版</strong>（内置国际音标控音 + 精修 6 条本地主播参考音 + 30 秒秒级回滚），过 5 道上线质量红线。</p></div>
+        <div class="pse-col win"><div class="lbl">取得的效果</div><p><strong>已全量上线生产，业务 Eva 4/4 验收通过</strong>：盲测全维度反超 <strong>Gemini 3.8</strong> 与 Higgs，线上死静音清零。</p></div>
+      </div>
+
+      <h3 class="sub-h">5 款模型同口径人工盲测对照（100 条真实汽车脚本） <small>均已叠加同套后处理规则</small></h3>
+      <div class="panel-box">
+        <table class="clean">
+          <thead>
+            <tr><th>参评方案</th><th class="num">P0 车名/数字</th><th class="num">P0+P1 合格率</th><th class="num">P0–P2 可直发</th><th class="num">字词错读率 ↓</th><th class="num">支持音标锁音</th></tr>
+          </thead>
+          <tbody>
+            <tr class="highlight"><td><strong>马来自研新版（已上线生产）</strong></td><td class="num"><strong>93%</strong></td><td class="num"><strong>85%</strong></td><td class="num"><strong>55%</strong></td><td class="num"><strong>1.80%</strong>*</td><td class="num" style="color:var(--emerald);font-weight:700;">✓ 独占支持</td></tr>
+            <tr><td>马来自研上一版</td><td class="num">93%</td><td class="num">80%</td><td class="num">55%</td><td class="num">1.97%</td><td class="num" style="color:var(--emerald);font-weight:700;">✓ 独占支持</td></tr>
+            <tr><td>早期线上旧版</td><td class="num">90%</td><td class="num">74%</td><td class="num">43%</td><td class="num">2.29%</td><td class="num" style="color:var(--terra);">✕ 不支持</td></tr>
+            <tr><td>三方 Gemini 3.8 Flash</td><td class="num">91%</td><td class="num">67%</td><td class="num">54%</td><td class="num">2.11%</td><td class="num" style="color:var(--terra);">✕ 不支持</td></tr>
+            <tr class="bad"><td>三方 Higgs v3</td><td class="num">87%</td><td class="num">53%</td><td class="num">20%</td><td class="num">2.69%</td><td class="num" style="color:var(--terra);">✕ 不支持</td></tr>
+          </tbody>
+        </table>
+        <div style="font-size:12px;color:var(--ink-2);margin-top:10px;">
+          <strong>核心结论：</strong>自研新版对比 <code>Gemini 3.8</code>：<strong>车名准度领先 2 个点 / 停顿流畅领先 18 个点 / 整条可直发领先</strong>，字词错读率五款最低（<code>1.80%</code>），还独占国际音标精准修音能力。
+          <br><button class="mini-jump" type="button" onclick="switchTab('data')">回顾背后的 5 关数据底座 →</button>
+        </div>
+      </div>
+
+      <h3 class="sub-h">线上实测体验改善（自研新版 vs 早期旧版 · 100 句实测）</h3>
+      <div class="panel-box">
+        <div class="mini-bars" style="margin:0;">
+          <div class="mb-row" style="grid-template-columns:156px 1fr 118px;"><span class="mb-lbl">明显长停顿（≥0.7秒）</span><div class="mb-track"><div class="mb-fill emerald" style="width:100%"></div></div><span class="mb-val">67 → 0 次 (-100%)</span></div>
+          <div class="mb-row" style="grid-template-columns:156px 1fr 118px;"><span class="mb-lbl">异常死静音（≥0.6秒）</span><div class="mb-track"><div class="mb-fill emerald" style="width:95.6%"></div></div><span class="mb-val">113 → 5 (-96%)</span></div>
+          <div class="mb-row" style="grid-template-columns:156px 1fr 118px;"><span class="mb-lbl">成片终版卡顿停顿</span><div class="mb-track"><div class="mb-fill emerald" style="width:100%"></div></div><span class="mb-val">151 → 0 次 (-100%)</span></div>
+          <div class="mb-row" style="grid-template-columns:156px 1fr 118px;"><span class="mb-lbl">158 个核心业务词准度</span><div class="mb-track"><div class="mb-fill emerald" style="width:95%"></div></div><span class="mb-val">73.6% → 95.0%</span></div>
+        </div>
+      </div>
+
+      <h3 class="sub-h">真实卖车整句升级前后对比（Proton e.MAS 5 / LED / FHD / 360°）</h3>
+      <div class="toolbar">
+        <div class="seg" id="msGender">
+          <button type="button" class="active" onclick="setMsGender('f', this)">女声对比</button>
+          <button type="button" onclick="setMsGender('m', this)">男声对比</button>
+        </div>
+      </div>
+      <div class="audio-case">
+        <div class="ac-text"><em>"Korang selalu risau EV tak cukup jauh? Tengok dulu kereta ni. 2026 Proton e.MAS 5 Premium, lampu LED nampak kemas... Skrin sentuh FHD... kamera 360°..."</em></div>
+        <div class="tracks" id="msTracks"></div>
+      </div>
+
+      <div class="footnote">* 口径说明：字词错读率按 5 款模型同一套剧本的终版成片对比测算；马来自研新版上线生产后，业务 Eva 4/4 验收全部通过，所有试听音频已本地打包永不失效。</div>
+      <div style="margin-top:12px;text-align:right;"><button class="mini-jump" type="button" onclick="switchTab('zhmy')">下一章 · 5. 马来中文再突破（16 组直听）→</button></div>
+    </div>
+
+    <!-- TAB 5 (Display): Malay-ZH Simplified One-Story View -->
+    <div class="dpane" id="pane-zhmy">
+      <div style="font-size:13.5px;color:var(--ink-2);margin-bottom:14px;line-height:1.55;">
+        <strong>一页结论：</strong>同样 66 条大马汽车口播，闭源 <strong>Gemini 3.8</strong> 仍带标准普通话腔、且必须抽 3 选 1；<strong>自研 VoxCPM2</strong> 用真大马语料微调，<strong>单次直出就听得出本地真人感。</strong>
+      </div>
+
+      <div class="hero-sb">
+        <div class="hsb-card">
+          <div class="hsb-lbl">大马口音地道度（Gemini 4 Neon 盲评 · 女声同 4 句）</div>
+          <div class="hsb-num"><span class="old-n">4.50</span><span class="arr-n">→</span>7.25<span class="hsb-delta">+2.75</span></div>
+          <div class="hsb-sub">满分 10 分 ｜ 自研 Zenda vs Gemini 3.8（4/4 全胜）</div>
+        </div>
+        <div class="hsb-card">
+          <div class="hsb-lbl">真人感与自然度（Gemini 4 Neon 盲评 · 女声同 4 句）</div>
+          <div class="hsb-num"><span class="old-n">5.75</span><span class="arr-n">→</span>6.75<span class="hsb-delta">+1.00</span></div>
+          <div class="hsb-sub">满分 10 分 ｜ 单次直出免重刷（66 车型准度 98.5% / 听感 100%）</div>
+        </div>
+      </div>
+
+      <h3 class="sub-h">自研 6 位本地精品音色矩阵（对比第三方仅 2 模板声线） <small>覆盖商务 / 亲和 / 展厅 / 直播全场景</small></h3>
+      <div class="voice-roster">
+        <div class="vr-chip m"><strong>Vincent · 稳重男</strong><span>中高端车型 / 专业讲解</span></div>
+        <div class="vr-chip m"><strong>Tai · 亲和男</strong><span>展厅导购 / 轻松口播</span></div>
+        <div class="vr-chip m"><strong>Sidon · 车评男</strong><span>汽车参数 / 沉稳叙事</span></div>
+        <div class="vr-chip"><strong>Zenda · 销售女</strong><span>地道本地腔 / 极强感染力</span></div>
+        <div class="vr-chip"><strong>Evelyn · 展厅女</strong><span>清亮干练 / 66 车型全对</span></div>
+        <div class="vr-chip"><strong>Janessa · 短视频女</strong><span>轻快节奏 / 信息流种草</span></div>
+      </div>
+
+      <h3 class="sub-h">精选 16 组 6 音色 A/B 对比 + ElevenLabs v4 实测 <small>盲评打分：Gemini 4 Neon（隐藏来源）</small></h3>
+      <div class="toolbar">
+        <div class="seg" id="zhRoleFilter">
+          <button type="button" class="active" onclick="setZhRole('ALL', this)">全部 16 组（6 音色）</button>
+          <button type="button" onclick="setZhRole('m', this)">3 位男声（8 组）</button>
+          <button type="button" onclick="setZhRole('f', this)">3 位女声（8 组）</button>
+          <button type="button" onclick="setZhRole('el', this)">11Labs v4 实测（4 组）</button>
+        </div>
+      </div>
+      <div id="zhCases"></div>
+
+      <h3 class="sub-h">为什么不直接用第三方？ <small>3 行看懂自研必要性</small></h3>
+      <div class="panel-box" style="padding:14px 16px;">
+        <table class="clean">
+          <thead><tr><th>方案</th><th class="num">大马口音</th><th class="num">车型准确率</th><th class="num">风险与成本</th></tr></thead>
+          <tbody>
+            <tr class="highlight"><td><strong>自研马中新版（VoxCPM2）</strong></td><td class="num"><strong>7.25 / 10</strong>（Zenda）</td><td class="num"><strong>98.5%</strong>（听感 100%）</td><td class="num">单次直出 · 资产自有</td></tr>
+            <tr><td>三方 Gemini 3.8（修音版）</td><td class="num">女 4.50 / 男 7.10*</td><td class="num">男 95% / 女 91%*</td><td class="num">抽 3 选 1 · 升级易作废</td></tr>
+            <tr class="bad"><td>ElevenLabs v4 / Higgs v5</td><td class="num">3.0–4.2（大陆腔）</td><td class="num">无微调 / 仅 33% 无错</td><td class="num">已淘汰</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ext-links">
+        <a class="ext-link" href="https://yanspros.github.io/zh-my-tts-demo/" target="_blank" rel="noopener">查看 Gemini 1215→1218 全量 66 条对比 ↗</a>
+        <button class="mini-jump" type="button" style="margin:0;padding:7px 12px;" onclick="switchTab('data')">回顾背后的 260.6h 数据底座 →</button>
+      </div>
+      <div class="footnote">
+        * 透明口径说明：以上分数由 <code>Gemini 4 Neon</code> 在隐藏模型身份下独立盲听打出。男声 <code>Vincent</code>（质感与自然度获人工优选）口音均分 <code>6.90</code> 与 Gemini 男声 <code>7.10</code> 基本持平，且 <code>ZEEKR X</code> 反超至 <code>7.5</code>、<code>e.MAS 5</code> 真人感反超至 <code>7.0</code>。另：Gemini 为 2 音色抽 3 选 1 人工终评，自研目前为 6 音色单次直出机评验证阶段（待业务盲听终审上线）。
+      </div>
+    </div>
+
+    <!-- TAB 3 (Display): High-Quality Data Pipeline -->
+    <div class="dpane" id="pane-data">
+      <div class="p-s-e">
+        <div class="pse-col prob"><div class="lbl">行业通病</div><p>通用语料混满大陆腔、AI 配音与错标；早期过严筛查又把 <strong>70 小时真人误杀到只剩 5.4 小时</strong>。</p></div>
+        <div class="pse-col"><div class="lbl">自研 5 关管道</div><p>打通「高清采集 → 去假口音/粤语 → 降噪稳音量 → 多轮防错重标 → 零泄题入训」全自动产线。</p></div>
+        <div class="pse-col win"><div class="lbl">沉淀的资产</div><p>沉淀 <strong>260.6h</strong> 纯大马华语 + <strong>66.7h</strong> 马来高净度库（扩 <strong>12 倍</strong>）+ <strong>24.2h</strong> 新主播精剪批（保留 <strong>97.1%</strong>）。</p></div>
+      </div>
+
+      <h3 class="sub-h">端到端 5 关工业级清洗（一套产线，全海外市场复用） <small>多卡并行全自动运行</small></h3>
+      <div class="pipe-grid">
+        <div class="pipe-step">
+          <div class="pipe-num">1</div>
+          <div class="pipe-body">
+            <strong>多源高清真人原声采集（淘汰发闷旧包）</strong>
+            <p>汇总大马本土车商原声与 30 位棚录主播（260.6 小时），叠加 41 位本地新主播精剪录音（24.2 小时）；<strong>彻底淘汰发闷、音量偏轻的旧数据包</strong>。</p>
+          </div>
+          <div class="pipe-badge">源头保真</div>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-num">2</div>
+          <div class="pipe-body">
+            <strong>声纹聚类 + 方言/伪音硬去污</strong>
+            <p>自动踢掉客串插话和背景歌曲；人工抽听整号封杀 <strong>7 个混入的大陆 AI 配音 / 吵架剧场 / 北方腔账号</strong>；自动剔除 <strong>251 位粤语说话人</strong>，死守纯正大马口音。</p>
+          </div>
+          <div class="pipe-badge terra">剔 251 粤语人</div>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-num">3</div>
+          <div class="pipe-body">
+            <strong>切段降噪 + 拉齐广播级洪亮音量</strong>
+            <p>精准拦下双人插话重叠，按自然呼吸切出 3–20 秒黄金片段；拉齐洪亮饱满的直播音量（救回偏轻录音且不起底噪），自动标记音乐与混响。</p>
+          </div>
+          <div class="pipe-badge">音质拉齐</div>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-num">4</div>
+          <div class="pipe-body">
+            <strong>多模型共识重标 + 亲耳终审（防写错车名）</strong>
+            <p>弃用会把 <code>Hilux</code> 识别成「黑略」的大陆转写工具，改用多模型交叉核对车名与数字，拿不准的灰区走大模型盲判 + 人工抽听把关，严防脏数据入库。</p>
+          </div>
+          <div class="pipe-badge">90% 抽检 PASS</div>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-num">5</div>
+          <div class="pipe-body">
+            <strong>零泄题切分 + 一源多底座极速入训</strong>
+            <p>训练集与评测考题严格 <strong>0 重合</strong>，杜绝「背题刷高分」；同一份洁净语料可一键喂给多套自研模型训练，整条产线可直接复制到下一个海外市场。</p>
+          </div>
+          <div class="pipe-badge">零泄题可复现</div>
+        </div>
+      </div>
+
+      <h3 class="sub-h">三座核心语料库实测成果</h3>
+      <div class="panel-box">
+        <table class="clean">
+          <thead>
+            <tr><th>语料资产</th><th class="num">净规模</th><th class="num">关键提纯结果</th><th class="num">当前用途</th></tr>
+          </thead>
+          <tbody>
+            <tr class="highlight"><td><strong>马来中文纯大马华语库</strong></td><td class="num"><strong>260.6 小时</strong></td><td class="num">剔 251 位粤语人 · 考题 0 重合</td><td class="num">已驱动自研马中（98.5% 直出）</td></tr>
+            <tr><td><strong>马来语高净度训练集</strong></td><td class="num"><strong>66.7 小时</strong></td><td class="num">较旧严筛 5.4h 扩 <strong>12 倍</strong> · 抽检 90% 过</td><td class="num">已驱动马来新版上线</td></tr>
+            <tr><td><strong>41 位本地新主播精剪批</strong></td><td class="num"><strong>24.2 小时</strong></td><td class="num">时长保留 <strong>97.1%</strong> · 自动仅耗 50 分钟</td><td class="num">已送标注，用于下一代升级</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-h">为什么这是第三方抄不走的护城河：3 个真实排雷案例</h3>
+      <div class="reason-list">
+        <div class="reason-row">
+          <div class="r-idx">1</div>
+          <div>
+            <strong>拦截发闷旧包与「车名毁容」错标</strong>
+            <p>早期旧包音量偏轻发闷，直接把模型声音训软；大陆转写更把 <code>Hilux</code> 识别成「黑略」、<code>CLA180 AMG</code> 识别成「CLAE八零ANG」。重制高清原声 + 双共识核对后从根源断绝脏标签。</p>
+          </div>
+        </div>
+        <div class="reason-row">
+          <div class="r-idx">2</div>
+          <div>
+            <strong>整号清除 7 个“假大马”污染源，死守本地腔</strong>
+            <p>声纹加逐号实听，一次性清掉混入的剪映大陆 AI 配音号、大陆吵架剧场号、北方用词号，宁缺毋滥，保住纯正大马腔调。</p>
+          </div>
+        </div>
+        <div class="reason-row">
+          <div class="r-idx emerald">3</div>
+          <div>
+            <strong>打破「宁错杀 9 成也不漏 1 条」的产能死局</strong>
+            <p>早先严筛把 70 小时真人误杀到只剩 <code>5.4h</code>（浪费 92%）；升级分级质检与共识机制后，新主播批时长保留率升至 <strong>97.1%</strong>，训练库扩大 12 倍，未来拓展印尼/泰国/中东可直接复用整套产线。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footnote">
+        * 说明：马来 <code>66.7h</code> 库中八成以上为大马真人原声；马来中文 <code>260.6h</code> 语料与评测集零重合；41 位新主播精剪批有效时长保留 <strong>97.1%</strong>，已交付标注团队用于下一代迭代。
+      </div>
+      <div style="margin-top:12px;text-align:right;"><button class="mini-jump" type="button" onclick="switchTab('msmy')">下一章 · 4. 马来语线上已验证 →</button></div>
+    </div>
+  </div>
+</aside>
+
+<script>
+const ZH_CASES = [{"role": "m", "title": "ZEEKR X Premium RWD", "badge": "男声 · Vincent 稳重商务", "text": "二零二四 ZEEKR X Premium rear wheel drive 搭载 1.5 涡轮增压引擎，油耗只要 6.8 升。", "accOld": "7.0", "accNew": "7.5", "humOld": "7.0", "humNew": "7.0", "appOld": "6.5", "appNew": "6.5", "tie": true, "gemNote": "需抽 3 选 1 才稳住，且仅 1 个男声模板可选", "voxNote": "Vincent：口音反超 7.5，声线饱满稳重、单次直出", "gemSrc": "audio/zhmy/v3_18/zhmyv-0236_m.mp3", "voxSrc": "audio/zhmy/hero/zhmyv-0236_vincent_m.mp3", "refSrc": "audio/zhmy/hero/ref_vincent_m.mp3", "voxLbl": "自研 Vincent 男", "refLbl": "Vincent 真人原声"}, {"role": "m", "title": "Toyota Fortuner 2.8 VRZ", "badge": "男声 · Vincent 稳重商务", "text": "二零二六 Toyota Fortuner 2.8 VRZ 搭载 1.5 涡轮增压引擎，油耗只要 6.8 升。", "accOld": "7.5", "accNew": "7.5", "humOld": "7.0", "humNew": "7.0", "appOld": "7.0", "appNew": "6.5", "tie": true, "gemNote": "VV 人工实测把 V R Z 的 Z 误读成 Jet", "voxNote": "Vincent：地道大马腔、中英切换自然，Z 读音准确", "gemSrc": "audio/zhmy/v3_18/zhmyv-0092_m.mp3", "voxSrc": "audio/zhmy/hero/zhmyv-0092_vincent_m.mp3", "refSrc": "audio/zhmy/hero/ref_vincent_m.mp3", "voxLbl": "自研 Vincent 男", "refLbl": "Vincent 真人原声"}, {"role": "m", "title": "Toyota Alphard 2.5 Z 7-Seater", "badge": "男声 · Vincent 稳重商务", "text": "二零二四 Toyota Alphard 2.5 Z seven seater，现车到店，欢迎来展厅试驾。", "accOld": "7.5", "accNew": "7.5", "humOld": "7.0", "humNew": "6.5", "appOld": "7.0", "appNew": "6.0", "tie": true, "gemNote": "VV 人工实测把 2.5 Z 误读成 Jet，且需抽 3 选 1", "voxNote": "Vincent：大马口音地道，单次直出稳定饱满", "gemSrc": "audio/zhmy/v3_18/r0323_m.mp3", "voxSrc": "audio/zhmy/hero/r0323_vincent_m.mp3", "refSrc": "audio/zhmy/hero/ref_vincent_m.mp3", "voxLbl": "自研 Vincent 男", "refLbl": "Vincent 真人原声"}, {"role": "m", "title": "Jetour T1 TGDi 2WD 1.5L", "badge": "男声 · Vincent 稳重商务", "text": "二零二六 Jetour T1 TGDi two wheel drive 1.5L，现车到店，欢迎来展厅试驾。", "accOld": "7.0", "accNew": "7.0", "humOld": "6.5", "humNew": "6.5", "appOld": "6.5", "appNew": "6.5", "tie": true, "gemNote": "依赖抽 3 选 1 选优，闭源声线不可私有化", "voxNote": "Vincent：大马腔自然稳重、中英混读顺畅", "gemSrc": "audio/zhmy/v3_18/r0063_m.mp3", "voxSrc": "audio/zhmy/hero/r0063_vincent_m.mp3", "refSrc": "audio/zhmy/hero/ref_vincent_m.mp3", "voxLbl": "自研 Vincent 男", "refLbl": "Vincent 真人原声"}, {"role": "m", "title": "Proton e.MAS 5 Premium", "badge": "男声 · Vincent 真人感 +0.5", "text": "二零二五 Proton e.MAS 5 Premium 月供只要 1800，首付两成就能开回家。", "accOld": "7.0", "accNew": "6.0", "humOld": "6.5", "humNew": "7.0", "appOld": "6.5", "appNew": "6.0", "tie": true, "gemNote": "需抽 3 选 1，月供与车名依赖外部规则兜底", "voxNote": "Vincent：真人感反超至 7.0，且 Proton 66/66 满分", "gemSrc": "audio/zhmy/v3_18/zhmyv-0085_m.mp3", "voxSrc": "audio/zhmy/hero/zhmyv-0085_vincent_m.mp3", "refSrc": "audio/zhmy/hero/ref_vincent_m.mp3", "voxLbl": "自研 Vincent 男", "refLbl": "Vincent 真人原声"}, {"role": "m", "title": "Jetour T1 TGDi 2WD 1.5L", "badge": "男声 · Tai 真人感 +0.5", "text": "二零二六 Jetour T1 TGDi two wheel drive 1.5L，现车到店，欢迎来展厅试驾。", "accOld": "7.0", "accNew": "7.0", "humOld": "6.5", "humNew": "7.0", "appOld": "6.5", "appNew": "6.5", "tie": true, "gemNote": "风格单一偏规整，缺乏本地展厅亲和感", "voxNote": "Tai：真人感反超至 7.0，大马口音流畅像展厅导购", "gemSrc": "audio/zhmy/v3_18/r0063_m.mp3", "voxSrc": "audio/zhmy/hero/r0063_tai_m.mp3", "refSrc": "audio/zhmy/refs/tai_m.mp3", "voxLbl": "自研 Tai 男", "refLbl": "Tai 真人原声"}, {"role": "m", "title": "Toyota Alphard 2.5 Z 7-Seater", "badge": "男声 · Tai 清脆亲和", "text": "二零二四 Toyota Alphard 2.5 Z seven seater，现车到店，欢迎来展厅试驾。", "accOld": "7.5", "accNew": "7.0", "humOld": "7.0", "humNew": "6.5", "appOld": "7.0", "appNew": "6.0", "tie": true, "gemNote": "VV 人工实测把 2.5 Z 误读成 Jet", "voxNote": "Tai：精准读出大马英式 zed，轻快亲和单次直出", "gemSrc": "audio/zhmy/v3_18/r0323_m.mp3", "voxSrc": "audio/zhmy/r9/r0323_m.mp3", "refSrc": "audio/zhmy/refs/tai_m.mp3", "voxLbl": "自研 Tai 男", "refLbl": "Tai 真人原声"}, {"role": "m", "title": "Jetour T1 TGDi 2WD 1.5L", "badge": "男声 · Sidon 专业车评", "text": "二零二六 Jetour T1 TGDi two wheel drive 1.5L，现车到店，欢迎来展厅试驾。", "accOld": "7.0", "accNew": "7.0", "humOld": "6.5", "humNew": "6.5", "appOld": "6.5", "appNew": "6.5", "tie": true, "gemNote": "闭源仅单一声线，难配不同品牌调性", "voxNote": "Sidon：平舌自然、车评感沉稳，66 车型达 98.5%", "gemSrc": "audio/zhmy/v3_18/r0063_m.mp3", "voxSrc": "audio/zhmy/r9/r0063_m.mp3", "refSrc": "audio/zhmy/refs/sidon_m.mp3", "voxLbl": "自研 Sidon 男", "refLbl": "Sidon 真人原声"}, {"role": "f", "title": "Toyota Alphard 2.5 Z 7-Seater", "badge": "女声 · Zenda 口音 +3.5", "text": "二零二四 Toyota Alphard 2.5 Z seven seater，现车到店，欢迎来展厅试驾。", "accOld": "4.0", "accNew": "7.5", "humOld": "5.5", "humNew": "7.0", "appOld": "5.0", "appNew": "6.5", "tie": false, "gemNote": "偏标准普通话、略带 AI 朗读感，且 Z 误读像 Jet", "voxNote": "Zenda：口音 +3.5 差距最大，贴近本地销售且 Z 读 zed", "gemSrc": "audio/zhmy/v3_18/r0323_f.mp3", "voxSrc": "audio/zhmy/hero/r0323_zenda_f.mp3", "refSrc": "audio/zhmy/hero/ref_zenda_f.mp3", "voxLbl": "自研 Zenda 女", "refLbl": "Zenda 真人原声"}, {"role": "f", "title": "Toyota Fortuner 2.8 VRZ", "badge": "女声 · Zenda 口音 +3.0", "text": "二零二六 Toyota Fortuner 2.8 VRZ 搭载 1.5 涡轮增压引擎，油耗只要 6.8 升。", "accOld": "4.5", "accNew": "7.5", "humOld": "5.5", "humNew": "7.0", "appOld": "5.0", "appNew": "7.0", "tie": false, "gemNote": "偏标准普通话，缺乏大马腔，略带 AI 朗读感", "voxNote": "Zenda：大马腔自然、感染力 +2.0，极像本地真人", "gemSrc": "audio/zhmy/v3_18/zhmyv-0092_f.mp3", "voxSrc": "audio/zhmy/hero/zhmyv-0092_zenda_f.mp3", "refSrc": "audio/zhmy/hero/ref_zenda_f.mp3", "voxLbl": "自研 Zenda 女", "refLbl": "Zenda 真人原声"}, {"role": "f", "title": "Zeekr 7X AWD Performance", "badge": "女声 · Zenda 口音 +2.5", "text": "二零二六 Zeekr 7X all wheel drive Performance 空间大、配置齐全，一家五口周末出游够用。", "accOld": "4.5", "accNew": "7.0", "humOld": "6.0", "humNew": "6.5", "appOld": "5.5", "appNew": "6.0", "tie": false, "gemNote": "无大马腔、略带 AI 朗读感，且女声 Zeekr 读音失真", "voxNote": "Zenda：大马口音较自然，中英混读顺畅、车名稳准", "gemSrc": "audio/zhmy/v3_18/zhmyv-0218_f.mp3", "voxSrc": "audio/zhmy/hero/zhmyv-0218_zenda_f.mp3", "refSrc": "audio/zhmy/hero/ref_zenda_f.mp3", "voxLbl": "自研 Zenda 女", "refLbl": "Zenda 真人原声"}, {"role": "f", "title": "ZEEKR X Premium RWD", "badge": "女声 · Zenda 口音 +2.0", "text": "二零二四 ZEEKR X Premium rear wheel drive 搭载 1.5 涡轮增压引擎，油耗只要 6.8 升。", "accOld": "5.0", "accNew": "7.0", "humOld": "6.0", "humNew": "6.5", "appOld": "5.5", "appNew": "6.0", "tie": false, "gemNote": "偏标准普通话，且女声念成 Zeeka（男声对女声错）", "voxNote": "Zenda：大马口音自然顺畅，6 音色一致性稳", "gemSrc": "audio/zhmy/v3_18/zhmyv-0236_f.mp3", "voxSrc": "audio/zhmy/hero/zhmyv-0236_zenda_f.mp3", "refSrc": "audio/zhmy/hero/ref_zenda_f.mp3", "voxLbl": "自研 Zenda 女", "refLbl": "Zenda 真人原声"}, {"role": "f", "title": "Toyota Fortuner 2.8 VRZ", "badge": "女声 · Evelyn 口音 +3.0", "text": "二零二六 Toyota Fortuner 2.8 VRZ 搭载 1.5 涡轮增压引擎，油耗只要 6.8 升。", "accOld": "4.5", "accNew": "7.5", "humOld": "5.5", "humNew": "6.5", "appOld": "5.0", "appNew": "6.5", "tie": false, "gemNote": "偏标准普通话，缺乏大马腔，略带 AI 朗读感", "voxNote": "Evelyn：大马腔自然流畅、66 车型 100% 全对", "gemSrc": "audio/zhmy/v3_18/zhmyv-0092_f.mp3", "voxSrc": "audio/zhmy/r9/zhmyv-0092_f.mp3", "refSrc": "audio/zhmy/refs/evelyn_f.mp3", "voxLbl": "自研 Evelyn 女", "refLbl": "Evelyn 真人原声"}, {"role": "f", "title": "ZEEKR 009 Luxury", "badge": "女声 · Evelyn 清亮展厅", "text": "二零二四 ZEEKR 009 Luxury 搭载 1.5 涡轮增压引擎，油耗只要 6.8 升。", "accOld": "6.5", "accNew": "7.5", "humOld": "6.5", "humNew": "6.5", "appOld": "6.0", "appNew": "6.5", "tie": false, "gemNote": "VV 人工实测女声把 ZEEKR 误读像 seeker", "voxNote": "Evelyn：大马腔地道、高端展厅质感好、零串音", "gemSrc": "audio/zhmy/v3_18/zhmyv-0233_f.mp3", "voxSrc": "audio/zhmy/r9/zhmyv-0233_f.mp3", "refSrc": "audio/zhmy/refs/evelyn_f.mp3", "voxLbl": "自研 Evelyn 女", "refLbl": "Evelyn 真人原声"}, {"role": "f", "title": "Zeekr 7X AWD Performance", "badge": "女声 · Evelyn 口音 +2.5", "text": "二零二六 Zeekr 7X all wheel drive Performance 空间大、配置齐全，一家五口周末出游够用。", "accOld": "4.5", "accNew": "7.0", "humOld": "6.0", "humNew": "6.5", "appOld": "5.5", "appNew": "6.5", "tie": false, "gemNote": "无大马腔、略带 AI 朗读感，且女声 Zeekr 读音失真", "voxNote": "Evelyn：口音 +2.5，中英顺畅且高端新能源车名零错", "gemSrc": "audio/zhmy/v3_18/zhmyv-0218_f.mp3", "voxSrc": "audio/zhmy/r9/zhmyv-0218_f.mp3", "refSrc": "audio/zhmy/refs/evelyn_f.mp3", "voxLbl": "自研 Evelyn 女", "refLbl": "Evelyn 真人原声"}, {"role": "f", "title": "Toyota Alphard 2.5 Z 7-Seater", "badge": "女声 · Janessa 口音 +3.0", "text": "二零二四 Toyota Alphard 2.5 Z seven seater，现车到店，欢迎来展厅试驾。", "accOld": "4.0", "accNew": "7.0", "humOld": "5.5", "humNew": "6.5", "appOld": "5.0", "appNew": "6.0", "tie": false, "gemNote": "偏标准普通话，且 Z 误读成 Jet", "voxNote": "Janessa：口音 +3.0，中英切换自然，适合信息流快节奏", "gemSrc": "audio/zhmy/v3_18/r0323_f.mp3", "voxSrc": "audio/zhmy/hero/r0323_janessa_f.mp3", "refSrc": "audio/zhmy/hero/ref_janessa_f.mp3", "voxLbl": "自研 Janessa 女", "refLbl": "Janessa 真人原声"}];
+const EL_CASES = [{"title": "Proton e.MAS 7 Prime（月供 1800）", "badge": "口音 2/10 · 彻底洗成大陆普通话", "text": "2026 Proton e.MAS 7 Prime 现车到店，月供只要 1800，欢迎来展厅试驾。", "note": "喂满 65 秒大马真人干声做 zero-shot 克隆，男女声均被洗成标准大陆普通话（口音仅 2/10），证明三方克隆只迁音色不迁大马口音。", "fSrc": "audio/zhmy/eleven/f_emas7.mp3", "mSrc": "audio/zhmy/eleven/m_emas7.mp3"}, {"title": "Zeekr 009 Executive", "badge": "口音 3–4/10 · 大陆腔重", "text": "2026 Zeekr 009 Executive 空间大、配置齐全，一家五口周末出游够用。", "note": "女声 3/10、男声 4/10：车名虽能念对，但大陆普通话腔调重、英中切换生硬，不符合本地买家听感。", "fSrc": "audio/zhmy/eleven/f_zeekr.mp3", "mSrc": "audio/zhmy/eleven/m_zeekr.mp3"}, {"title": "MG S5 EV + 马币价格", "badge": "口音 3–4/10 · 缺大马华语腔", "text": "想买 MG S5 EV？先看这波，指导价 RM 115,900 起。", "note": "男女声均呈明显大陆普通话腔调（女 3/10、男 4/10），且不支持深度微调，已正式排除。", "fSrc": "audio/zhmy/eleven/f_mgs5.mp3", "mSrc": "audio/zhmy/eleven/m_mgs5.mp3"}, {"title": "大马口语测试句（带“咯 / highway”）", "badge": "女声 4/10 · 大马味不稳", "text": "讲到十万块以下买代步车，很多大马朋友第一反应还是看空间大不大、跑 highway 稳不稳，买车嘛，最重要划算又省心咯。", "note": "即使句子自带“大马朋友 / highway / 咯”，女声仍偏标准普通话（4/10），口音无法稳定锁定。", "fSrc": "audio/zhmy/eleven/f_accent.mp3", "mSrc": "audio/zhmy/eleven/m_accent.mp3"}];
+const RSI_ZHMY = [{"num": "018", "brand": "GWM", "title": "WEY G9 去断层卡顿", "model": "2026 GWM WEY G9 1.5 Hi4 PHEV", "desc": "消除车型词间异常停顿，连贯读出完整车名并在后半句前自然换气", "script": "二零二六 GWM WEY G9 1.5 Hi4 PHEV 只跑了 80000 公里，车况很新，随时可以看车。", "m15": "audio/rsi_zhmy/018_1215_m.mp3", "m18": "audio/rsi_zhmy/018_1218_m.mp3", "f15": "audio/rsi_zhmy/018_1215_f.mp3", "f18": "audio/rsi_zhmy/018_1218_f.mp3"}, {"num": "020", "brand": "ZEEKR", "title": "Zeekr 009 攻克中文滑音", "model": "2026 Zeekr 009 Ultra-Luxury", "desc": "精准保持英文 Zeeker 读音并丝滑衔接中文「零零九」，去双逗号生硬感", "script": "二零二六 Zeekr 009 Ultra-Luxury 只跑了 80000 公里，车况很新，随时可以看车。", "m15": "audio/rsi_zhmy/020_1215_m.mp3", "m18": "audio/rsi_zhmy/020_1218_m.mp3", "f15": "audio/rsi_zhmy/020_1215_f.mp3", "f18": "audio/rsi_zhmy/020_1218_f.mp3"}, {"num": "007", "brand": "ZEEKR", "title": "Zeekr 7X 全英文驱动连读", "model": "2025 ZEEKR 7X AWD Performance", "desc": "英文 Zeeker + 中文「七」+ all wheel drive 自然连贯无卡顿", "script": "二零二五 ZEEKR 7X all wheel drive Performance，现车到店，欢迎来展厅试驾。", "m15": "audio/rsi_zhmy/007_1215_m.mp3", "m18": "audio/rsi_zhmy/007_1218_m.mp3", "f15": "audio/rsi_zhmy/007_1215_f.mp3", "f18": "audio/rsi_zhmy/007_1218_f.mp3"}, {"num": "022", "brand": "ZEEKR", "title": "Zeekr X + 大马「一千八」", "model": "2026 Zeekr X Flagship AWD", "desc": "修正「一千八百 → 一千八」本地口语习惯，同时稳住 Zeeker 英文尾音", "script": "二零二六 Zeekr X Flagship all wheel drive 月供只要 1800，首付两成就能开回家。", "m15": "audio/rsi_zhmy/022_1215_m.mp3", "m18": "audio/rsi_zhmy/022_1218_m.mp3", "f15": "audio/rsi_zhmy/022_1215_f.mp3", "f18": "audio/rsi_zhmy/022_1218_f.mp3"}, {"num": "013", "brand": "TOYOTA", "title": "Hilux 2.8 Rogue 丝滑连读", "model": "2023 Hilux Double Cab 2.8 Rogue AT 4WD", "desc": "消除「2.8 Rogue AT four wheel drive」逐词卡顿，精准读出 Hilux", "script": "二零二三 Hilux Double Cab 2.8 Rogue AT four wheel drive，现车到店，欢迎来展厅试驾。", "m15": "audio/rsi_zhmy/013_1215_m.mp3", "m18": "audio/rsi_zhmy/013_1218_m.mp3", "f15": "audio/rsi_zhmy/013_1215_f.mp3", "f18": "audio/rsi_zhmy/013_1218_f.mp3"}, {"num": "014", "brand": "TOYOTA", "title": "Hilux 2.4E AT 4WD 去切词", "model": "2023 Toyota Hilux Double Cab 2.4E AT 4WD", "desc": "砍掉原句 4 处车型内逗号，连贯读出 Double Cab 二点四 E", "script": "二零二三 Toyota Hilux Double Cab 2.4E AT four wheel drive，现车到店，欢迎来展厅试驾。", "m15": "audio/rsi_zhmy/014_1215_m.mp3", "m18": "audio/rsi_zhmy/014_1218_m.mp3", "f15": "audio/rsi_zhmy/014_1215_f.mp3", "f18": "audio/rsi_zhmy/014_1218_f.mp3"}, {"num": "012", "brand": "TOYOTA", "title": "Alphard 2.5 Z 尾音修复", "model": "2024 Toyota Alphard 2.5 Z 7-Seater", "desc": "补齐 Alphard 清晰尾音 /d/，精准读出大马/英式字母 Z", "script": "二零二四 Toyota Alphard 2.5 Z seven seater，现车到店，欢迎来展厅试驾。", "m15": "audio/rsi_zhmy/012_1215_m.mp3", "m18": "audio/rsi_zhmy/012_1218_m.mp3", "f15": "audio/rsi_zhmy/012_1215_f.mp3", "f18": "audio/rsi_zhmy/012_1218_f.mp3"}, {"num": "046", "brand": "TOYOTA", "title": "Fortuner 2.8 VRZ 正音", "model": "2026 Toyota Fortuner 2.8 VRZ", "desc": "修正 Fortuner 发音，同时消除「搭载 一点五」数字间生硬空格停顿", "script": "二零二六 Toyota Fortuner 2.8 VRZ 搭载 1.5 涡轮增压引擎，油耗只要 6.8 升。", "m15": "audio/rsi_zhmy/046_1215_m.mp3", "m18": "audio/rsi_zhmy/046_1218_m.mp3", "f15": "audio/rsi_zhmy/046_1215_f.mp3", "f18": "audio/rsi_zhmy/046_1218_f.mp3"}, {"num": "042", "brand": "PROTON", "title": "Proton e.MAS 7 自然气口", "model": "2026 Proton e.MAS 7 PHEV Prime", "desc": "清晰读出 E mas seven 尾音 /s/，并在完整车型后补足自然换气停顿", "script": "二零二六 Proton e.MAS 7 PHEV Prime 现车到店，欢迎来展厅试驾。", "m15": "audio/rsi_zhmy/042_1215_m.mp3", "m18": "audio/rsi_zhmy/042_1218_m.mp3", "f15": "audio/rsi_zhmy/042_1215_f.mp3", "f18": "audio/rsi_zhmy/042_1218_f.mp3"}, {"num": "001", "brand": "JETOUR", "title": "Jetour T1 1.5L → litre", "model": "2026 Jetour T1 TGDi 2WD 1.5L", "desc": "修正 1.5L 按大马习惯读 litre，平滑英文 Jetour 消除生硬重音", "script": "二零二六 Jetour T1 TGDi two wheel drive 1.5L，现车到店，欢迎来展厅试驾。", "m15": "audio/rsi_zhmy/001_1215_m.mp3", "m18": "audio/rsi_zhmy/001_1218_m.mp3", "f15": "audio/rsi_zhmy/001_1215_f.mp3", "f18": "audio/rsi_zhmy/001_1218_f.mp3"}];
+const MS_AUDIO = {
+  f: [
+    { label: '早期线上旧版', sub: '女声 · 停顿多 / 直发 43%', src: 'audio/msmy/g01_online_rsi_f.mp3', cls: 'old' },
+    { label: '马来自研新版', sub: '女声 · 停顿清零 / 错读最低', src: 'audio/msmy/g01_v22_f.mp3', cls: 'winner' }
+  ],
+  m: [
+    { label: '早期线上旧版', sub: '男声 · 停顿多 / 直发 43%', src: 'audio/msmy/g01_online_rsi_m.mp3', cls: 'old' },
+    { label: '马来自研新版', sub: '男声 · 停顿清零 / 错读最低', src: 'audio/msmy/g01_v22_m.mp3', cls: 'winner' }
+  ]
+};
+
+const LOC_PAINS = {
+  ms: {
+    pain: '<strong>东马 vs 西马尾音分歧 + 借词打架：</strong>西马口语习惯把 <code>saya / bila</code> 词尾弱化成扁音 <code>sa-yie / bi-le</code>，东马（沙巴/砂拉越）读开口实音；畅销车 <code>Perodua Axia</code> 常变味，本土 <code>Ativa</code> 被美式底模念出卷舌腔；借词 <code>mesej</code>（消息）错读成 <code>massage</code>（按摩）；同一句话里数字和单位一会儿马来语、一会儿英语，<code>FHD / HEV</code> 缩写极易吞字母。',
+    why3rd: '通用接口按标准书面语或美式英语发音，<strong>根本分不清东马/西马和本地混说习惯</strong>；大厂不会为几百个马来西亚车名改底模，更不提供词级国际音标控音。',
+    ours: '自研 5 关数据管道提纯 66.7h 本地共识语料 + <strong>独占国际音标 <code>[IPA]</code></strong>，一个音标全音色精准命中（马英生词 <strong>98%</strong>），新版已上线全面反超 Gemini 3.8。'
+  },
+  zhmy: {
+    pain: '<strong>中英高频混说 + 大马华人本地习惯：</strong>月供 <code>1800</code> 当地一律读「一千八」、<code>1.5L</code> 读 <code>litre</code>；<code>ZEEKR</code> 严禁读中文「极氪」；同品牌不同命（<code>Jetour VT9</code> 读「捷途」，<code>Dashing</code> 读英文）；<code>Alphard 2.5 Z</code> 必读英式 <code>zed</code>（错读成 Jet）；腔调必须松弛平舌，忌大陆播音腔与粤语串味。',
+    why3rd: 'ElevenLabs 克隆直接洗成大陆普通话（3.0–4.2/10）；Gemini 女声仍偏普通话、同条规则男对女错，且要靠<strong>抽 3 选 1（成本 ×3）</strong>勉强稳住，模型升级还可能全盘失效。',
+    ours: '沉淀 <strong>260.6h 纯大马华语库</strong>（剔除 251 位粤语人 + 7 个假大马号）微调 6 位本地精品音色，<strong>单次直出 98.5%</strong>，大模型盲评女声口音从 <strong>4.50 升至 7.25</strong>。'
+  },
+  espt: {
+    pain: '<strong>西英 / 葡英混说 + 语序倒装：</strong>墨西哥 <code>Honda</code> 首字母 H 静音变 <code>onda</code>、<code>Chery</code> 当地念 <code>Chirey</code>，英文配置词 <code>Pickup / LUXURY / MT</code> 硬按西语拼读；巴西 <code>JAECOO</code> 被念成 <code>jái-co</code>，<code>touchscreen / off-road</code> 须葡式音译，报价 <code>R$ 8 mil</code> 直读竟成「8 雷亚尔千」。',
+    why3rd: '虽然靠 RSI 规则能把 96 条西语修到 97.9%，但每个新品牌/连续专名（如 <code>EX5 / EM-i</code>）都要逐条补洞，且大厂接口不开放定制音素，规则越堆越脆。',
+    ours: '目前用 <strong>703 条西/葡规则</strong>（西 547 + 葡 156）+ 智能体快修保住业务底线，后续直接复用马来已跑通的<strong>「数据管道 + 音标 + 自研」飞轮</strong>完成彻底替代。'
+  },
+  sgau: {
+    pain: '<strong>本土车市专词 + 地域俚语：</strong>新加坡独有拥车证 <code>COE</code>、车价估值 <code>OMV</code>、快速路 <code>PIE</code>、本地车牌拼读及句尾 <code>lah</code>；澳洲独有问候 <code>G’day</code>、安全评测 <code>ANCAP</code>、验车证 <code>RWC</code> 及 <code>100km → hundred kayz</code> 本地习惯读法。',
+    why3rd: '全球通用接口只认标准美音/英音，把本土高频车市黑话念成「外行口吻」，瞬间削弱当地买家的信任感；单靠找大厂提定制需求既贵又慢。',
+    ours: '统一平台已沉淀 <strong>1,142 条新/澳专属规则</strong>（新 921 + 澳 221）与 705 条防改坏体检用例，半天响应新车型与政策词上线。'
+  }
+};
+const ES_CASES = [{"id": "C09", "brand": "GWM", "tag": "GWM H6 HEV + P500 4x4", "spk": "女声", "status": "pass", "raw": "Si buscas una SUV moderna, descubre la nueva GWM H6 HEV 2026 y la imponente GWM P500 4x4 listas para entrega.", "fix": "SUV / GWM（英语字母）、H6（西语 hache seis）、HEV（西语 híbrido）、P500（Poer quinientos）、4x4（cuatro por cuatro）", "before": "audio/rsi_esmx/C09_before.mp3", "after": "audio/rsi_esmx/C09_after.mp3"}, {"id": "C08", "brand": "Changan", "tag": "新能源 S07 BEV / REEV + AWD", "spk": "男声", "status": "pass", "raw": "Estrena tecnología con la 2026 CHANGAN Deepal S07 BEV y su opción REEV con tracción AWD y respuesta inmediata.", "fix": "S07 / BEV（西语字母）、REEV（读 rif）、AWD（英语 All Wheel Drive）、2026（西语年款）", "before": "audio/rsi_esmx/C08_before.mp3", "after": "audio/rsi_esmx/C08_after.mp3"}, {"id": "C04", "brand": "Geely", "tag": "车型版本 GS / MT 组合", "spk": "男声", "status": "pass", "raw": "¿Buscas un sedán con presencia diaria? Mira el frente del 2026 GEELY EMGRAND GS MT con parrilla cromada.", "fix": "GEELY EMGRAND（英语）、GS（西语 ge ese）、MT（英语 manual）、2026（西语年款）", "before": "audio/rsi_esmx/C04_before.mp3", "after": "audio/rsi_esmx/C04_after.mp3"}, {"id": "C06", "brand": "Changan", "tag": "CS55 PLUS + HEV 展开", "spk": "男声", "status": "pass", "raw": "Mira el porte de esta 2026 CHANGAN CS55 PLUS HEV. Su parrilla futurista y gran rendimiento conquistan México.", "fix": "CS55（西语字母+数字）、HEV（西语 híbrido）、2026（西语年款）", "before": "audio/rsi_esmx/C06_before.mp3", "after": "audio/rsi_esmx/C06_after.mp3"}, {"id": "C03", "brand": "Geely", "tag": "字母数字 EX2 + 变速箱 CVT", "spk": "女声", "status": "pass", "raw": "¿Buscas algo práctico para la ciudad? Pon atención al GEELY EX2 CVT 2026, porque aquí hay un dato que pesa.", "fix": "GEELY（英语）、EX2 / CVT（西语字母+数字）、2026（西语年款）", "before": "audio/rsi_esmx/C03_before.mp3", "after": "audio/rsi_esmx/C03_after.mp3"}, {"id": "C07", "brand": "Changan", "tag": "动力标识 iDD + 驱动 2WD", "spk": "女声", "status": "pass", "raw": "¿Llevas familia y te toca tráfico diario? En el 2026 CHANGAN EADO PLUS iDD 2WD, cada trayecto se siente más tranquilo.", "fix": "EADO（修复吞音）、iDD / 2WD（西语字母拼读）、2026（西语年款）", "before": "audio/rsi_esmx/C07_before.mp3", "after": "audio/rsi_esmx/C07_after.mp3"}, {"id": "C02", "brand": "Geely", "tag": "数字比例 60:40 + 版本 GL", "spk": "女声", "status": "pass", "raw": "¿Usas tu coche diario y cargas de todo? En GEELY COOLRAY LITE GL 2026, el asiento 60:40 acomoda todo sin esfuerzo.", "fix": "GEELY COOLRAY LITE（英语）、GL（西语 ge ele）、60:40（西语比例 sesenta cuarenta）", "before": "audio/rsi_esmx/C02_before.mp3", "after": "audio/rsi_esmx/C02_after.mp3"}, {"id": "C05", "brand": "Changan", "tag": "变速箱 5DCT + 版本 TM", "spk": "女声", "status": "pass", "raw": "Si buscas tu primer sedán confiable, prueba el 2026 CHANGAN Alsvin 5DCT y su versión TM con gran rendimiento.", "fix": "5DCT / TM（西语字母+数字拼读）、2026（西语年款）", "before": "audio/rsi_esmx/C05_before.mp3", "after": "audio/rsi_esmx/C05_after.mp3"}, {"id": "C01", "brand": "Geely", "tag": "连续专名 · EX5 / EM-i / GF · 边界样例", "spk": "男声", "status": "almost", "raw": "¿Crees que una SUV familiar aburre? La 2026 GEELY EX5 EM-i GF sorprende desde el primer segundo.", "fix": "SUV / EM-i（英语字母）、GEELY（英语）、GF（西语 ge efe）；边界样例：EX5 首字母 E 略偏英语 i", "before": "audio/rsi_esmx/C01_before.mp3", "after": "audio/rsi_esmx/C01_after.mp3"}];
+
+const TITLES = {
+  rsi: '1. 快修战绩 · 7 大市场半天止血',
+  ipa: '2. 语种难点与三方天花板 · 为何必须自研',
+  data: '3. 数据底座 · 5 关工业级清洗产线',
+  msmy: '4. 马来已验证 · 线上全维度反超 Gemini 3.8',
+  zhmy: '5. 马中再突破 · 6 音色 16 组直听 + 11Labs 实测'
+};
+
+let rsiLocale = 'zhmy', rsiGender = 'f', msGender = 'f', zhRole = 'ALL';
+let activeBtn = null;
+const player = document.getElementById('globalAudio');
+const PLAY_SVG = '<svg class="pb-ico" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5l9 5.5-9 5.5V2.5z"/></svg>';
+const STOP_SVG = '<svg class="pb-ico" viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="3.5" width="9" height="9" rx="1"/></svg>';
+
+function resetBtn(btn) {
+  if (!btn) return;
+  btn.classList.remove('playing');
+  const ico = btn.querySelector('.pb-ico');
+  if (ico) ico.outerHTML = PLAY_SVG;
+  const bar = btn.querySelector('.pb-prog > i');
+  if (bar) bar.style.width = '0%';
+}
+
+function playAudio(btn, src) {
+  if (activeBtn === btn && !player.paused) {
+    player.pause();
+    resetBtn(btn);
+    activeBtn = null;
+    return;
+  }
+  if (activeBtn && activeBtn !== btn) resetBtn(activeBtn);
+  activeBtn = btn;
+  player.src = src;
+  btn.classList.add('playing');
+  const ico = btn.querySelector('.pb-ico');
+  if (ico) ico.outerHTML = STOP_SVG;
+  player.play().catch(() => {});
+}
+
+player.addEventListener('timeupdate', () => {
+  if (!activeBtn || !player.duration) return;
+  const bar = activeBtn.querySelector('.pb-prog > i');
+  if (bar) bar.style.width = (player.currentTime / player.duration * 100).toFixed(1) + '%';
+});
+player.addEventListener('ended', () => { resetBtn(activeBtn); activeBtn = null; });
+
+function renderMsTracks() {
+  const el = document.getElementById('msTracks');
+  el.innerHTML = MS_AUDIO[msGender].map(t =>
+    `<button class="play-btn ${t.cls}" type="button" onclick="playAudio(this, '${t.src}')">
+      <span class="pb-top">${PLAY_SVG}${t.label}</span>
+      <span class="pb-sub">${t.sub}</span>
+      <span class="pb-prog"><i></i></span>
+    </button>`
+  ).join('');
+}
+
+function renderRsiZhmy() {
+  const el = document.getElementById('rsiZhmyList');
+  if (!el) return;
+  const isM = rsiGender === 'm';
+  el.innerHTML = RSI_ZHMY.map((c, i) => `
+    <div class="audio-case" style="padding:11px 14px;margin-bottom:9px;">
+      <div class="ac-head">
+        <span class="ac-model">${String(i+1).padStart(2,'0')}. ${c.title} <span style="font-weight:400;color:var(--ink-3);font-size:12px;">(${c.model})</span></span>
+        <span class="ac-tag good">${c.brand}</span>
+      </div>
+      <div class="ac-text" style="margin-bottom:7px;">${c.desc}</div>
+      <div class="tracks" style="grid-template-columns:1fr 1fr;">
+        <button class="play-btn old" type="button" onclick="playAudio(this, '${isM ? c.m15 : c.f15}')">
+          <span class="pb-top">${PLAY_SVG}修前 v3-261215</span>
+          <span class="pb-sub">${isM ? '男声' : '女声'} · 优化前</span>
+          <span class="pb-prog"><i></i></span>
+        </button>
+        <button class="play-btn winner" type="button" onclick="playAudio(this, '${isM ? c.m18 : c.f18}')">
+          <span class="pb-top">${PLAY_SVG}修后 v3-261218</span>
+          <span class="pb-sub">${isM ? '男声' : '女声'} · RSI 修通</span>
+          <span class="pb-prog"><i></i></span>
+        </button>
+      </div>
+    </div>`
+  ).join('');
+}
+
+function renderLocPain(key) {
+  const el = document.getElementById('locPainBox');
+  const d = LOC_PAINS[key];
+  if (!el || !d) return;
+  el.innerHTML = `<div class="loc-card">
+    <div class="loc-row prob"><span class="loc-tag">业务真实难点</span><div>${d.pain}</div></div>
+    <div class="loc-row"><span class="loc-tag">为何三方解不了</span><div>${d.why3rd}</div></div>
+    <div class="loc-row sol"><span class="loc-tag">我们的解法</span><div>${d.ours}</div></div>
+  </div>`;
+}
+function setLocPain(key, btn) {
+  document.querySelectorAll('#locPainSeg button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderLocPain(key);
+}
+function renderRsiEsSlots() {
+  const el = document.getElementById('rsiEsSlots');
+  if (!el) return;
+  el.innerHTML = ES_CASES.map((c, i) => `
+    <div class="audio-case" style="padding:11px 14px;margin-bottom:9px;">
+      <div class="ac-head">
+        <span class="ac-model">${String(i+1).padStart(2,'0')}. ${c.tag}</span>
+        <span class="ac-tag ${c.status === 'pass' ? 'good' : ''}">${c.brand} · ${c.status === 'pass' ? '修后全对' : '边界样例'}</span>
+      </div>
+      <div class="ac-text" style="margin-bottom:4px;"><strong>修音要点：</strong>${c.fix}</div>
+      <div class="ac-text" style="font-size:11.5px;color:var(--ink-3);margin-bottom:8px;"><em>"${c.raw}"</em></div>
+      <div class="tracks" style="grid-template-columns:1fr 1fr;">
+        <button class="play-btn old" type="button" onclick="playAudio(this, '${c.before}')">
+          <span class="pb-top">${PLAY_SVG}修音前（原版）</span>
+          <span class="pb-sub">Gemini 3.8 ${c.spk}</span>
+          <span class="pb-prog"><i></i></span>
+        </button>
+        <button class="play-btn winner" type="button" onclick="playAudio(this, '${c.after}')">
+          <span class="pb-top">${PLAY_SVG}修音后（RSI 闭环）</span>
+          <span class="pb-sub">Gemini 3.8 ${c.spk} · ${c.status === 'pass' ? '通过' : '基本正确'}</span>
+          <span class="pb-prog"><i></i></span>
+        </button>
+      </div>
+    </div>`).join('');
+}
+
+function setRsiLocale(loc, btn) {
+  rsiLocale = loc;
+  document.querySelectorAll('#rsiLocale button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('rsiZhmyList').style.display = loc === 'zhmy' ? '' : 'none';
+  document.getElementById('rsiEsmxList').style.display = loc === 'esmx' ? '' : 'none';
+  document.getElementById('rsiGender').style.display = loc === 'zhmy' ? '' : 'none';
+}
+
+function setRsiGender(g, btn) {
+  rsiGender = g;
+  document.querySelectorAll('#rsiGender button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderRsiZhmy();
+}
+
+function setZhRole(r, btn) {
+  zhRole = r;
+  document.querySelectorAll('#zhRoleFilter button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderZhCases();
+}
+
+function renderZhCases() {
+  const el = document.getElementById('zhCases');
+  if (zhRole === 'el') {
+    el.innerHTML = EL_CASES.map((c, i) => `
+      <div class="audio-case">
+        <div class="ac-head">
+          <span class="ac-model">${i+1}. ${c.title}</span>
+          <span class="ac-tag">${c.badge}</span>
+        </div>
+        <div class="ac-text">${c.text}</div>
+        <div class="ac-n-bad" style="margin-bottom:9px;font-size:12px;"><strong>实测淘汰原因：</strong>${c.note}</div>
+        <div class="tracks" style="grid-template-columns:1fr 1fr;">
+          <button class="play-btn old" type="button" onclick="playAudio(this, '${c.fSrc}')">
+            <span class="pb-top">${PLAY_SVG}11Labs v4 女声</span>
+            <span class="pb-sub">65s 大马干声克隆</span>
+            <span class="pb-prog"><i></i></span>
+          </button>
+          <button class="play-btn old" type="button" onclick="playAudio(this, '${c.mSrc}')">
+            <span class="pb-top">${PLAY_SVG}11Labs v4 男声</span>
+            <span class="pb-sub">65s 大马干声克隆</span>
+            <span class="pb-prog"><i></i></span>
+          </button>
+        </div>
+      </div>`).join('');
+    return;
+  }
+  const list = ZH_CASES.filter(c => zhRole === 'ALL' || c.role === zhRole);
+  el.innerHTML = list.map((c, i) => `
+    <div class="audio-case">
+      <div class="ac-head">
+        <span class="ac-model">${i+1}. ${c.title}</span>
+        <span class="ac-tag ${c.tie ? 'good' : ''}">${c.badge}</span>
+      </div>
+      <div class="neon-pills">
+        <span class="np">大马口音 ${c.accOld} → ${c.accNew}</span>
+        <span class="np ${c.humOld === c.humNew ? 'tie' : ''}">真人感 ${c.humOld} → ${c.humNew}</span>
+        <span class="np ${c.appOld === c.appNew ? 'tie' : ''}">感染力 ${c.appOld} → ${c.appNew}</span>
+      </div>
+      <div class="ac-text">${c.text}</div>
+      <div class="ac-notes">
+        <div class="ac-n-bad"><strong>Gemini 3.8：</strong>${c.gemNote}</div>
+        <div class="ac-n-ok"><strong>自研 VoxCPM2：</strong>${c.voxNote}</div>
+      </div>
+      <div class="tracks" style="grid-template-columns:repeat(3,1fr);">
+        <button class="play-btn old" type="button" onclick="playAudio(this, '${c.gemSrc}')">
+          <span class="pb-top">${PLAY_SVG}Gemini 3.8</span>
+          <span class="pb-sub">闭源 · 抽 3 选 1</span>
+          <span class="pb-prog"><i></i></span>
+        </button>
+        <button class="play-btn winner" type="button" onclick="playAudio(this, '${c.voxSrc}')">
+          <span class="pb-top">${PLAY_SVG}${c.voxLbl}</span>
+          <span class="pb-sub">自研 · 单次直出</span>
+          <span class="pb-prog"><i></i></span>
+        </button>
+        <button class="play-btn" type="button" onclick="playAudio(this, '${c.refSrc}')">
+          <span class="pb-top">${PLAY_SVG}${c.refLbl}</span>
+          <span class="pb-sub">真人棚录锚点</span>
+          <span class="pb-prog"><i></i></span>
+        </button>
+      </div>
+    </div>`
+  ).join('');
+}
+
+function setMsGender(g, btn) {
+  msGender = g;
+  document.querySelectorAll('#msGender button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMsTracks();
+}
+function stopAudio() {
+  if (player && !player.paused) player.pause();
+  if (activeBtn) { resetBtn(activeBtn); activeBtn = null; }
+}
+
+function switchTab(tab) {
+  stopAudio();
+  document.querySelectorAll('.dtab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.dpane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + tab));
+  document.getElementById('drawerTitle').textContent = TITLES[tab] || '详情';
+  document.getElementById('drawerBody').scrollTop = 0;
+}
+
+function openDrawer(tab, scrollToAudio) {
+  switchTab(tab);
+  document.getElementById('backdrop').classList.add('open');
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('drawer').setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  if (scrollToAudio && tab === 'zhmy') {
+    setTimeout(() => {
+      const target = document.getElementById('zhCases');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 220);
+  }
+}
+
+function closeDrawer() {
+  stopAudio();
+  document.getElementById('backdrop').classList.remove('open');
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('drawer').setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeDrawer();
+  if ((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.getAttribute('role') === 'button') {
+    e.preventDefault();
+    document.activeElement.click();
+  }
+});
+renderLocPain('ms');
+renderRsiZhmy();
+renderRsiEsSlots();
+renderMsTracks();
+renderZhCases();
+</script>
+</body>
+</html>
