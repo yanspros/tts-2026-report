@@ -15,7 +15,7 @@
   </g>
   <circle cx="534" cy="32" r="17" fill="#C27816"/>
   <g transform="translate(534,32) scale(1.2)"><circle cx="0" cy="-3.6" r="3.3" fill="#FFFFFF"/><path d="M -5.8 5.6 C -5.8 1.8 -3.1 0.3 0 0.3 C 3.1 0.3 5.8 1.8 5.8 5.6 Z" fill="#FFFFFF"/></g>
-  <text x="564" y="39" font-size="18" font-weight="800" fill="#784206">人工卡点 B（4 → 1）：人工上线审核合入生产 · 自动挂修复 MP3 回填 Lark 原表</text>
+  <text x="564" y="39" font-size="18" font-weight="800" fill="#784206">人工上线审核：回归全绿后人工审发上线 · 自动挂修复 MP3 回填 Lark 原表</text>
   <path d="M 496 32 L 152 32 Q 140 32 140 44 L 140 124" fill="none" stroke="#C27816" stroke-width="4" stroke-dasharray="8 5" marker-end="url(#e1v5Amber)"/>
 
   <!-- STEP 1 (x=0..280, y=132..516) -->

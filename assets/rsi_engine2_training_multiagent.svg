@@ -16,16 +16,16 @@
   <g filter="url(#e2v5Sh)"><rect x="0" y="38" width="356" height="322" rx="12" fill="#F6FCFA" stroke="#99CFC2" stroke-width="1.8"/></g>
   <rect x="0" y="38" width="356" height="44" rx="12" fill="#0D7265"/>
   <rect x="0" y="68" width="356" height="14" fill="#0D7265"/>
-  <text x="178" y="67" text-anchor="middle" font-size="17" font-weight="800" fill="#FFFFFF">角色 ① · 数据采集与清洗专家</text>
-  <text x="22" y="122" font-size="21" font-weight="800" fill="#0F172A">多源数据获取与严洗</text>
-  <text x="22" y="150" font-size="15.5" fill="#2A5C54">从源头拉高地道口音与音质上限</text>
+  <text x="178" y="67" text-anchor="middle" font-size="17" font-weight="800" fill="#FFFFFF">角色 ① · 数据抓取与清洗专家</text>
+  <text x="22" y="122" font-size="21" font-weight="800" fill="#0F172A">多数据源抓取与清洗</text>
+  <text x="22" y="150" font-size="15.5" fill="#2A5C54">从源头保证地道口音与音质</text>
   <line x1="22" y1="168" x2="334" y2="168" stroke="#CBE5DC" stroke-width="1.4"/>
   <circle cx="32" cy="204" r="5" fill="#0D7265"/>
-  <text x="48" y="210" font-size="16.5" font-weight="700" fill="#1E293B">多源本土真人原声采集</text>
+  <text x="48" y="210" font-size="16.5" font-weight="700" fill="#1E293B">多渠道抓取本土真人原声</text>
   <text x="48" y="236" font-size="14.8" fill="#475569">车商实录 260.6h + 41 新主播精剪</text>
   <circle cx="32" cy="282" r="5" fill="#0D7265"/>
-  <text x="48" y="288" font-size="16.5" font-weight="700" fill="#1E293B">五关降噪提纯 · 考题 0 重合</text>
-  <text x="48" y="314" font-size="14.8" fill="#475569">淘汰发闷旧包，严防训练泄题</text>
+  <text x="48" y="288" font-size="16.5" font-weight="700" fill="#1E293B">五道降噪质检 · 不泄题</text>
+  <text x="48" y="314" font-size="14.8" fill="#475569">淘汰发闷旧包，训练与测试隔离</text>
 
   <!-- UNOBSTRUCTED 84px Arrow: Role 1 -> Role 2 (Straight to card border!) -->
   <path d="M 358 198 L 438 198" fill="none" stroke="#0D7265" stroke-width="4" marker-end="url(#e2v5Teal)"/>
@@ -35,14 +35,14 @@
   <rect x="448" y="54" width="382" height="42" rx="11" fill="#1B5583"/>
   <rect x="448" y="82" width="382" height="14" fill="#1B5583"/>
   <text x="639" y="82" text-anchor="middle" font-size="17" font-weight="800" fill="#FFFFFF">角色 ② · 模型研发专家 Agent</text>
-  <text x="470" y="132" font-size="20" font-weight="800" fill="#0F172A">多方案定向训练与精准控音</text>
+  <text x="470" y="132" font-size="20" font-weight="800" fill="#0F172A">多方案训练 + 音标精准控音</text>
   <line x1="470" y1="148" x2="808" y2="148" stroke="#E2EAF2"/>
   <circle cx="480" cy="182" r="5" fill="#1B5583"/>
-  <text x="496" y="188" font-size="16.5" font-weight="700" fill="#1E293B">注入国际音标精准控音能力</text>
-  <text x="496" y="213" font-size="14.8" fill="#475569">一套音标全主播通用，告别谐音撞大运</text>
+  <text x="496" y="188" font-size="16.5" font-weight="700" fill="#1E293B">支持用国际音标直接指定读法</text>
+  <text x="496" y="213" font-size="14.8" fill="#475569">一套音标全主播通用，告别谐音碰运气</text>
   <circle cx="480" cy="252" r="5" fill="#0D7265"/>
-  <text x="496" y="258" font-size="16.5" font-weight="700" fill="#1E293B">多路线赛马特训本土口音</text>
-  <text x="496" y="283" font-size="14.8" fill="#475569">专攻混说与方言，支持 30 秒原子回退</text>
+  <text x="496" y="258" font-size="16.5" font-weight="700" fill="#1E293B">多方案对比训练地道本土口音</text>
+  <text x="496" y="283" font-size="14.8" fill="#475569">专攻混说与方言，支持 30 秒回滚</text>
 
   <!-- UNOBSTRUCTED 98px Arrow: Role 2 -> Role 3 (Label floats cleanly ABOVE shaft!) -->
   <rect x="848" y="148" width="76" height="32" rx="6" fill="#E6F5F1" stroke="#99CFC2"/>

@@ -109,8 +109,8 @@
   </g>
   <circle cx="448" cy="596" r="22" fill="#C27816"/>
   <g transform="translate(448,596) scale(1.55)"><circle cx="0" cy="-3.6" r="3.3" fill="#FFFFFF"/><path d="M -5.8 5.6 C -5.8 1.8 -3.1 0.3 0 0.3 C 3.1 0.3 5.8 1.8 5.8 5.6 Z" fill="#FFFFFF"/></g>
-  <text x="482" y="590" font-size="18" font-weight="800" fill="#784206">人工最终拍板（3 → 4）</text>
-  <text x="482" y="616" font-size="14" font-weight="600" fill="#8C5310">人耳听审选定 · 杜绝 AI 误放行</text>
+  <text x="482" y="590" font-size="18" font-weight="800" fill="#784206">人工最终拍板</text>
+  <text x="482" y="616" font-size="14" font-weight="600" fill="#8C5310">AI 听审达标后 · 人耳最终确认</text>
 
   <path d="M 406 596 L 354 596" fill="none" stroke="#C27816" stroke-width="3.8" marker-end="url(#v5Amber)"/>
 
@@ -131,8 +131,8 @@
   </g>
   <circle cx="66" cy="417" r="22" fill="#C27816"/>
   <g transform="translate(66,417) scale(1.55)"><circle cx="0" cy="-3.6" r="3.3" fill="#FFFFFF"/><path d="M -5.8 5.6 C -5.8 1.8 -3.1 0.3 0 0.3 C 3.1 0.3 5.8 1.8 5.8 5.6 Z" fill="#FFFFFF"/></g>
-  <text x="102" y="411" font-size="18.5" font-weight="800" fill="#784206">人工上线审核（4 → 1）</text>
-  <text x="102" y="437" font-size="14.5" font-weight="600" fill="#8C5310">审发合入生产 · 自动回填 Lark 音频</text>
+  <text x="102" y="411" font-size="18.5" font-weight="800" fill="#784206">人工上线审核</text>
+  <text x="102" y="437" font-size="14.5" font-weight="600" fill="#8C5310">回归全绿后审发 · 回填 Lark 音频</text>
   <path d="M 185 374 L 185 300" fill="none" stroke="#C27816" stroke-width="3.8" marker-end="url(#v5Amber)"/>
 
   <!-- EXPLICIT CONNECTION TO/FROM BOTTOM RULE LIBRARY BAR (y=720..836) -->
@@ -191,10 +191,10 @@
   </g>
   <rect x="1052" y="195" width="32" height="28" rx="6" fill="#0D7265"/>
   <text x="1068" y="215" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">1</text>
-  <text x="1096" y="215" font-size="19" font-weight="800" fill="#0F172A">多源数据获取与严洗</text>
-  <rect x="1052" y="230" width="192" height="24" rx="5" fill="#E6F5F1"/>
-  <text x="1148" y="247" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0D7265">角色 ① · 数据采集与清洗专家</text>
-  <text x="1052" y="280" font-size="15" fill="#334155">车商原声 + 棚录 + 41 新主播 · 0 泄题</text>
+  <text x="1096" y="215" font-size="19" font-weight="800" fill="#0F172A">多数据源抓取与清洗</text>
+  <rect x="1052" y="230" width="204" height="24" rx="5" fill="#E6F5F1"/>
+  <text x="1154" y="247" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0D7265">角色 ① · 数据抓取与清洗专家</text>
+  <text x="1052" y="280" font-size="15" fill="#334155">车商原声 + 棚录 + 41 新主播 · 不泄题</text>
 
   <!-- UNOBSTRUCTED 48px Arrow: Step 1 -> Step 2 -->
   <path d="M 1360 237 L 1406 237" fill="none" stroke="#0D7265" stroke-width="3.8" marker-end="url(#v5Teal)"/>
@@ -208,10 +208,10 @@
   </g>
   <rect x="1438" y="197" width="32" height="28" rx="6" fill="#1B5583"/>
   <text x="1454" y="217" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">2</text>
-  <text x="1482" y="217" font-size="19" font-weight="800" fill="#0F3557">多方案定向训练与控音</text>
+  <text x="1482" y="217" font-size="19" font-weight="800" fill="#0F3557">多方案训练 + 音标控音</text>
   <rect x="1438" y="232" width="160" height="24" rx="5" fill="#EBF3FA"/>
   <text x="1518" y="249" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1B5583">角色 ② · 模型研发专家</text>
-  <text x="1438" y="280" font-size="15" fill="#334155">赛马特训本土腔 + 国际音标精准控音</text>
+  <text x="1438" y="280" font-size="15" fill="#334155">训练地道本土口音 + 支持音标指定读法</text>
 
   <!-- UNOBSTRUCTED TWO-LANE ARROWS between STEP 2 (y=294) and STEP 3 (y=382) -->
   <path d="M 1486 296 L 1486 372" fill="none" stroke="#0D7265" stroke-width="3.8" marker-end="url(#v5Teal)"/>
