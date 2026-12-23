@@ -1,186 +1,122 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 540" width="100%" text-rendering="geometricPrecision" shape-rendering="geometricPrecision" style="display:block;font-family:'PingFang SC','Microsoft YaHei','HarmonyOS Sans SC',-apple-system,sans-serif;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1792 610" width="100%" text-rendering="geometricPrecision" shape-rendering="geometricPrecision" style="display:block;font-family:'PingFang SC','Microsoft YaHei','HarmonyOS Sans SC',-apple-system,sans-serif;">
   <defs>
-    <marker id="e2Teal" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 1 1 L 8.5 5 L 1 9 z" fill="#0E7466"/>
-    </marker>
-    <marker id="e2Terra" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 1 1 L 8.5 5 L 1 9 z" fill="#C23E2B"/>
-    </marker>
-    <marker id="e2Amber" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 1 1 L 8.5 5 L 1 9 z" fill="#B5721C"/>
-    </marker>
-    <filter id="e2Sh" x="-10%" y="-10%" width="120%" height="126%">
-      <feDropShadow dx="0" dy="3" stdDeviation="4.5" flood-color="#132230" flood-opacity="0.07"/>
-    </filter>
-    <linearGradient id="e2Arena" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#F6FCFA"/>
-      <stop offset="100%" stop-color="#E8F5F0"/>
-    </linearGradient>
-    <linearGradient id="e2AmberGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#FFFDF7"/>
-      <stop offset="100%" stop-color="#FBF0D9"/>
-    </linearGradient>
+    <marker id="e2v5Teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M 1 1 L 9 5 L 1 9 z" fill="#0D7265"/></marker>
+    <marker id="e2v5Red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M 1 1 L 9 5 L 1 9 z" fill="#C4382A"/></marker>
+    <marker id="e2v5Amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M 1 1 L 9 5 L 1 9 z" fill="#C27816"/></marker>
+    <filter id="e2v5Sh" x="-8%" y="-8%" width="116%" height="122%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.07"/></filter>
+    <linearGradient id="e2v5AmberBg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FFFDF6"/><stop offset="100%" stop-color="#FDECC8"/></linearGradient>
   </defs>
 
-  <rect x="0.5" y="0.5" width="1259" height="539" rx="10" fill="#FFFFFF" stroke="#D7E0EA" stroke-width="1.2"/>
+  <!-- 2 <-> 3 ADVERSARIAL ARENA SOFT TINT (x=426..1342, y=14..420) -->
+  <rect x="426" y="16" width="916" height="404" rx="14" fill="#F2FBF8" stroke="#0D7265" stroke-width="2" stroke-dasharray="8 5"/>
+  <rect x="614" y="0" width="540" height="36" rx="18" fill="#0D7265" filter="url(#e2v5Sh)"/>
+  <text x="884" y="24" text-anchor="middle" font-size="16.5" font-weight="800" fill="#FFFFFF">事前对抗内循环：研发专家 ⇄ 独立红队审计官（一票否决）</text>
 
-  <!-- Top Header -->
-  <text x="26" y="34" font-size="19.5" font-weight="700" fill="#0E7466">图 2 · RSI 自研训练原理图：五大 AI 专家角色分权制衡，确保高质量交付</text>
-  <text x="26" y="56" font-size="12.8" fill="#325F57">研发、红队审计、质量评测与根因复盘严格分权独立——事前一票否决防踩坑，事后自动复盘驱动持续进化</text>
+  <!-- ROLE 1: DATA AGENT (x=0..356, y=38..360) -->
+  <g filter="url(#e2v5Sh)"><rect x="0" y="38" width="356" height="322" rx="12" fill="#F6FCFA" stroke="#99CFC2" stroke-width="1.8"/></g>
+  <rect x="0" y="38" width="356" height="44" rx="12" fill="#0D7265"/>
+  <rect x="0" y="68" width="356" height="14" fill="#0D7265"/>
+  <text x="178" y="67" text-anchor="middle" font-size="17" font-weight="800" fill="#FFFFFF">角色 ① · 数据采集与清洗专家</text>
+  <text x="22" y="122" font-size="21" font-weight="800" fill="#0F172A">多源数据获取与严洗</text>
+  <text x="22" y="150" font-size="15.5" fill="#2A5C54">从源头拉高地道口音与音质上限</text>
+  <line x1="22" y1="168" x2="334" y2="168" stroke="#CBE5DC" stroke-width="1.4"/>
+  <circle cx="32" cy="204" r="5" fill="#0D7265"/>
+  <text x="48" y="210" font-size="16.5" font-weight="700" fill="#1E293B">多源本土真人原声采集</text>
+  <text x="48" y="236" font-size="14.8" fill="#475569">车商实录 260.6h + 41 新主播精剪</text>
+  <circle cx="32" cy="282" r="5" fill="#0D7265"/>
+  <text x="48" y="288" font-size="16.5" font-weight="700" fill="#1E293B">五关降噪提纯 · 考题 0 重合</text>
+  <text x="48" y="314" font-size="14.8" fill="#475569">淘汰发闷旧包，严防训练泄题</text>
 
-  <!-- Proof Chips -->
-  <rect x="768" y="18" width="180" height="28" rx="5" fill="#E9F6F2" stroke="#A7D4C9"/>
-  <text x="858" y="36.5" text-anchor="middle" font-size="11.8" font-weight="700" fill="#0E7466">马来 85% vs Gemini 67%</text>
-  <rect x="956" y="18" width="130" height="28" rx="5" fill="#E9F6F2" stroke="#A7D4C9"/>
-  <text x="1021" y="36.5" text-anchor="middle" font-size="11.8" font-weight="700" fill="#0E7466">马中直出 98.5%</text>
-  <rect x="1094" y="18" width="142" height="28" rx="5" fill="#FFF9EC" stroke="#D8AA5B"/>
-  <text x="1165" y="36.5" text-anchor="middle" font-size="11.8" font-weight="700" fill="#8A5612">5 类 AI 专家角色协同</text>
+  <!-- UNOBSTRUCTED 84px Arrow: Role 1 -> Role 2 (Straight to card border!) -->
+  <path d="M 358 198 L 438 198" fill="none" stroke="#0D7265" stroke-width="4" marker-end="url(#e2v5Teal)"/>
 
-  <line x1="24" y1="68" x2="1236" y2="68" stroke="#E2ECE7"/>
+  <!-- ROLE 2: R&D AGENT (x=448..830, y=54..310) -->
+  <g filter="url(#e2v5Sh)"><rect x="448" y="54" width="382" height="256" rx="11" fill="#FFFFFF" stroke="#A9C6DF" stroke-width="1.8"/></g>
+  <rect x="448" y="54" width="382" height="42" rx="11" fill="#1B5583"/>
+  <rect x="448" y="82" width="382" height="14" fill="#1B5583"/>
+  <text x="639" y="82" text-anchor="middle" font-size="17" font-weight="800" fill="#FFFFFF">角色 ② · 模型研发专家 Agent</text>
+  <text x="470" y="132" font-size="20" font-weight="800" fill="#0F172A">多方案定向训练与精准控音</text>
+  <line x1="470" y1="148" x2="808" y2="148" stroke="#E2EAF2"/>
+  <circle cx="480" cy="182" r="5" fill="#1B5583"/>
+  <text x="496" y="188" font-size="16.5" font-weight="700" fill="#1E293B">注入国际音标精准控音能力</text>
+  <text x="496" y="213" font-size="14.8" fill="#475569">一套音标全主播通用，告别谐音撞大运</text>
+  <circle cx="480" cy="252" r="5" fill="#0D7265"/>
+  <text x="496" y="258" font-size="16.5" font-weight="700" fill="#1E293B">多路线赛马特训本土口音</text>
+  <text x="496" y="283" font-size="14.8" fill="#475569">专攻混说与方言，支持 30 秒原子回退</text>
 
-  <!-- ==================== STEP 1: DATA & RESEARCH AGENT (x=24..242, w=218, y=104..390) ==================== -->
-  <g filter="url(#e2Sh)">
-    <rect x="24" y="104" width="218" height="286" rx="9" fill="#F6FCFA" stroke="#A7D4C9" stroke-width="1.4"/>
+  <!-- UNOBSTRUCTED 98px Arrow: Role 2 -> Role 3 (Label floats cleanly ABOVE shaft!) -->
+  <rect x="848" y="148" width="76" height="32" rx="6" fill="#E6F5F1" stroke="#99CFC2"/>
+  <text x="886" y="169.5" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0D7265">提审</text>
+  <path d="M 834 198 L 930 198" fill="none" stroke="#0D7265" stroke-width="4" marker-end="url(#e2v5Teal)"/>
+
+  <!-- ROLE 3: RED-TEAM AUDITOR AGENT (x=940..1322, y=54..310) -->
+  <g filter="url(#e2v5Sh)"><rect x="940" y="54" width="382" height="256" rx="11" fill="#FFFDFC" stroke="#E0AAA0" stroke-width="2"/></g>
+  <rect x="940" y="54" width="382" height="42" rx="11" fill="#C4382A"/>
+  <rect x="940" y="82" width="382" height="14" fill="#C4382A"/>
+  <text x="1131" y="82" text-anchor="middle" font-size="17" font-weight="800" fill="#FFFFFF">角色 ③ · 独立红队审计官 Agent</text>
+  <text x="962" y="132" font-size="20" font-weight="800" fill="#9B2318">事前对抗审查（一票否决权）</text>
+  <line x1="962" y1="148" x2="1300" y2="148" stroke="#F0DDDA"/>
+  <circle cx="972" cy="182" r="5" fill="#C4382A"/>
+  <text x="988" y="188" font-size="16.5" font-weight="700" fill="#7F1D1D">只读独立视角 · 绝不自审自批</text>
+  <text x="988" y="213" font-size="14.8" fill="#5A524A">严查数据泄题、刷假分与训练代码漏洞</text>
+  <rect x="962" y="232" width="338" height="60" rx="8" fill="#FCECE9" stroke="#E0AAA0" stroke-width="1.3"/>
+  <text x="1131" y="258" text-anchor="middle" font-size="16" font-weight="800" fill="#9B2318">实战战果：开训前拦下 7 个高危漏洞</text>
+  <text x="1131" y="281" text-anchor="middle" font-size="14" font-weight="600" fill="#7F1D1D">杜绝盲训烧卡与虚假涨分 · 零算力浪费</text>
+
+  <!-- EXPLICIT 2-SEGMENT RED VETO LOOP: Role 3 bottom -> DOWN -> PILL -> UP -> Role 2 bottom -->
+  <path d="M 1131 312 L 1131 344" fill="none" stroke="#C4382A" stroke-width="4" marker-end="url(#e2v5Red)"/>
+  <g filter="url(#e2v5Sh)">
+    <rect x="576" y="352" width="620" height="48" rx="24" fill="#C4382A"/>
   </g>
-  <!-- Explicit Role Header Strip -->
-  <rect x="24" y="104" width="218" height="30" rx="9" fill="#0E7466"/>
-  <rect x="24" y="124" width="218" height="10" fill="#0E7466"/>
-  <text x="133" y="123.5" text-anchor="middle" font-size="11.8" font-weight="700" fill="#FFFFFF">角色 ① · 数据采集与清洗专家</text>
+  <text x="886" y="382" text-anchor="middle" font-size="16.5" font-weight="800" fill="#FFFFFF">◀  发现高危隐患：一票否决打回重写（清零才放行烧卡训练）</text>
+  <path d="M 639 352 L 639 320" fill="none" stroke="#C4382A" stroke-width="4" marker-end="url(#e2v5Red)"/>
 
-  <rect x="38" y="146" width="58" height="21" rx="4" fill="#E3F2EC"/>
-  <text x="67" y="160.5" text-anchor="middle" font-size="11" font-weight="700" fill="#0E7466">STEP 1</text>
-  <text x="38" y="189" font-size="15.5" font-weight="700" fill="#111827">多源数据获取与严洗</text>
-  <text x="38" y="208" font-size="11.8" fill="#325F57">从源头拉高声音与口音上限</text>
-  <line x1="38" y1="220" x2="228" y2="220" stroke="#CBE5DC"/>
+  <!-- UNOBSTRUCTED 102px Arrow: Role 3 card border -> Role 4 card border! -->
+  <rect x="1340" y="148" width="76" height="32" rx="6" fill="#0D7265"/>
+  <text x="1378" y="169.5" text-anchor="middle" font-size="15.5" font-weight="700" fill="#FFFFFF">放行</text>
+  <path d="M 1324 198 L 1424 198" fill="none" stroke="#0D7265" stroke-width="4" marker-end="url(#e2v5Teal)"/>
 
-  <circle cx="45" cy="244" r="3.5" fill="#0E7466"/>
-  <text x="56" y="249" font-size="12.5" font-weight="700" fill="#1E293B">多源本土真人原声获取</text>
-  <text x="56" y="267" font-size="11.5" fill="#475569">车商实录 + 棚录 + 41 位新主播</text>
+  <!-- ROLE 4: BENCHMARK GATEKEEPER AGENT (x=1434..1792, y=38..360) -->
+  <g filter="url(#e2v5Sh)"><rect x="1434" y="38" width="358" height="322" rx="12" fill="#F3FBF9" stroke="#0D7265" stroke-width="2"/></g>
+  <rect x="1434" y="38" width="358" height="44" rx="12" fill="#0A4F46"/>
+  <rect x="1434" y="68" width="358" height="14" fill="#0A4F46"/>
+  <text x="1613" y="67" text-anchor="middle" font-size="17" font-weight="800" fill="#FFFFFF">角色 ④ · 质量评测门禁官 Agent</text>
+  <text x="1456" y="122" font-size="21" font-weight="800" fill="#094D44">统一 Benchmark 质量大考</text>
+  <text x="1456" y="150" font-size="15.5" fill="#2A5C54">跨市场一把硬标尺，不挑好听样例</text>
+  <line x1="1456" y1="168" x2="1770" y2="168" stroke="#C5E2DA" stroke-width="1.4"/>
+  <circle cx="1466" cy="202" r="5" fill="#0D7265"/>
+  <text x="1482" y="208" font-size="16.5" font-weight="700" fill="#0F172A">固定考卷 + 严苛五道红线</text>
+  <text x="1482" y="234" font-size="14.8" fill="#2A5C54">读准、声纹、停顿任一退步即拦截</text>
+  <rect x="1456" y="266" width="314" height="74" rx="9" fill="#0D7265"/>
+  <text x="1613" y="299" text-anchor="middle" font-size="17.5" font-weight="800" fill="#FFFFFF">✓ 全红线 + 盲听通过 → 交付</text>
+  <text x="1613" y="325" text-anchor="middle" font-size="14.5" fill="#CEF2E9">高表现高真人感本地金牌主播</text>
 
-  <circle cx="45" cy="300" r="3.5" fill="#0E7466"/>
-  <text x="56" y="305" font-size="12.5" font-weight="700" fill="#1E293B">五关严洗 · 零泄题隔离</text>
-  <text x="56" y="323" font-size="11.5" fill="#475569">淘汰发闷旧包、降噪去杂</text>
-  <text x="56" y="340" font-size="11.5" fill="#475569">确保训练语料与考题 0 重合</text>
+  <!-- EXPLICIT ROUTED ARROWS TO/FROM ROLE 5 POST-MORTEM EXPERT (y=486..604) -->
+  <!-- Role 4 bottom (x=1613, y=362) -> Role 5 top (y=478) -->
+  <path d="M 1613 362 L 1613 476" fill="none" stroke="#C27816" stroke-width="4" marker-end="url(#e2v5Amber)"/>
+  <rect x="1442" y="424" width="158" height="32" rx="6" fill="#FFF9EB" stroke="#D8AA5B"/>
+  <text x="1521" y="445.5" text-anchor="middle" font-size="14.5" font-weight="700" fill="#784206">每次出分必触发</text>
 
-  <!-- Arrow 1 -> Arena -->
-  <path d="M 244 238 L 266 238" fill="none" stroke="#0E7466" stroke-width="2.6" marker-end="url(#e2Teal)"/>
+  <!-- Role 5 top (x=178, y=484) -> Role 1 bottom (y=368) -->
+  <path d="M 178 484 L 178 370" fill="none" stroke="#C27816" stroke-width="4" marker-end="url(#e2v5Amber)"/>
+  <text x="196" y="446" font-size="15" font-weight="700" fill="#784206">补齐高难语料</text>
 
-  <!-- ==================== HERO ADVERSARIAL ARENA: 2 <-> 3 (x=272..940, w=668, y=94..390) ==================== -->
-  <rect x="272" y="94" width="668" height="296" rx="10" fill="url(#e2Arena)" stroke="#0E7466" stroke-width="1.8" stroke-dasharray="6 4"/>
-  <rect x="386" y="81" width="440" height="28" rx="14" fill="#0E7466" filter="url(#e2Sh)"/>
-  <text x="606" y="99.5" text-anchor="middle" font-size="12.8" font-weight="700" fill="#FFFFFF">事前对抗内循环：研发专家 ⇄ 独立红队审计官（一票否决）</text>
+  <!-- Role 5 top (x=510, y=484) -> Role 2 bottom (x=510, y=318) DIRECTLY TO CARD BORDER! -->
+  <path d="M 510 484 L 510 320" fill="none" stroke="#C27816" stroke-width="3.6" stroke-dasharray="6 4" marker-end="url(#e2v5Amber)"/>
+  <text x="528" y="446" font-size="15" font-weight="700" fill="#784206">记忆回流指导定向迭代</text>
 
-  <!-- STEP 2: MODEL R&D AGENT (x=288..564, w=276, y=122..314) -->
-  <g filter="url(#e2Sh)">
-    <rect x="288" y="122" width="276" height="192" rx="8" fill="#FFFFFF" stroke="#A7D4C9" stroke-width="1.5"/>
-  </g>
-  <rect x="288" y="122" width="276" height="28" rx="8" fill="#1D5F8A"/>
-  <rect x="288" y="140" width="276" height="10" fill="#1D5F8A"/>
-  <text x="426" y="140.5" text-anchor="middle" font-size="11.8" font-weight="700" fill="#FFFFFF">角色 ② · 模型研发专家 Agent</text>
+  <!-- ROLE 5 FULL-WIDTH GOLDEN POST-MORTEM EXPERT BAR -->
+  <g filter="url(#e2v5Sh)"><rect x="0" y="486" width="1792" height="118" rx="12" fill="url(#e2v5AmberBg)" stroke="#C27816" stroke-width="2"/></g>
+  <rect x="18" y="504" width="310" height="82" rx="10" fill="#C27816"/>
+  <text x="173" y="540" text-anchor="middle" font-size="19.5" font-weight="800" fill="#FFFFFF">角色 ⑤ · 独立根因复盘专家</text>
+  <text x="173" y="568" text-anchor="middle" font-size="15" font-weight="600" fill="#FFF2D6">独立视角 · 自动进化闭环</text>
 
-  <rect x="302" y="160" width="58" height="21" rx="4" fill="#EEF4FA"/>
-  <text x="331" y="174.5" text-anchor="middle" font-size="11" font-weight="700" fill="#1D5F8A">STEP 2</text>
-  <text x="368" y="175" font-size="14.5" font-weight="700" fill="#111827">多方案定向训练与控音</text>
-  <line x1="302" y1="190" x2="550" y2="190" stroke="#E2EAF2"/>
-
-  <circle cx="309" cy="214" r="3.5" fill="#1D5F8A"/>
-  <text x="320" y="219" font-size="12.5" font-weight="700" fill="#1E293B">注入国际音标精准控音能力</text>
-  <text x="320" y="237" font-size="11.5" fill="#475569">一套音标全主播通用，告别谐音撞大运</text>
-
-  <circle cx="309" cy="268" r="3.5" fill="#0E7466"/>
-  <text x="320" y="273" font-size="12.5" font-weight="700" fill="#1E293B">多路线同台赛马特训本土腔</text>
-  <text x="320" y="291" font-size="11.5" fill="#475569">专攻地道口音与混说，支持 30 秒原子回退</text>
-
-  <!-- STEP 3: INDEPENDENT RED-TEAM AUDITOR AGENT (x=646..924, w=278, y=122..314) -->
-  <g filter="url(#e2Sh)">
-    <rect x="646" y="122" width="278" height="192" rx="8" fill="#FFFDFC" stroke="#E4B3AA" stroke-width="1.6"/>
-  </g>
-  <rect x="646" y="122" width="278" height="28" rx="8" fill="#C23E2B"/>
-  <rect x="646" y="140" width="278" height="10" fill="#C23E2B"/>
-  <text x="785" y="140.5" text-anchor="middle" font-size="11.8" font-weight="700" fill="#FFFFFF">角色 ③ · 独立红队审计官 Agent</text>
-
-  <rect x="660" y="160" width="58" height="21" rx="4" fill="#FCECE9"/>
-  <text x="689" y="174.5" text-anchor="middle" font-size="11" font-weight="700" fill="#C23E2B">STEP 3</text>
-  <text x="726" y="175" font-size="14.5" font-weight="700" fill="#9E2D1C">事前对抗审查（一票否决）</text>
-  <line x1="660" y1="190" x2="910" y2="190" stroke="#F1DDD8"/>
-
-  <circle cx="667" cy="214" r="3.5" fill="#C23E2B"/>
-  <text x="678" y="219" font-size="12.5" font-weight="700" fill="#7F2315">只读独立视角 · 绝不自审自批</text>
-  <text x="678" y="237" font-size="11.5" fill="#5A524A">严查数据泄题、刷假分与训练代码漏洞</text>
-
-  <rect x="660" y="253" width="250" height="46" rx="6" fill="#FCECE9" stroke="#E4B3AA" stroke-width="1.1"/>
-  <text x="785" y="272" text-anchor="middle" font-size="12" font-weight="700" fill="#A62D1D">实战战果：开训前拦下 7 个高危漏洞</text>
-  <text x="785" y="290" text-anchor="middle" font-size="11.2" font-weight="600" fill="#7F2315">杜绝盲训烧卡与虚假涨分 · 零算力浪费</text>
-
-  <!-- Arrow 2 -> 3 -->
-  <path d="M 568 220 L 638 220" fill="none" stroke="#0E7466" stroke-width="2.6" marker-end="url(#e2Teal)"/>
-  <rect x="577" y="191" width="54" height="22" rx="4" fill="#FFFFFF" stroke="#A7D4C9"/>
-  <text x="604" y="206" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0E7466">提审</text>
-
-  <!-- Veto Return U-Arrow 3 -> 2 -->
-  <path d="M 785 316 L 785 346 Q 785 358 773 358 L 438 358 Q 426 358 426 346 L 426 322" fill="none" stroke="#C23E2B" stroke-width="2.8" marker-end="url(#e2Terra)"/>
-  <rect x="380" y="339" width="452" height="36" rx="7" fill="#FFFFFF" stroke="#D57363" stroke-width="1.5" filter="url(#e2Sh)"/>
-  <circle cx="401" cy="357" r="9.5" fill="#FCECE9"/>
-  <path d="M 397 353 L 405 361 M 405 353 L 397 361" stroke="#A62D1D" stroke-width="2" stroke-linecap="round"/>
-  <text x="616" y="361.5" text-anchor="middle" font-size="12.2" font-weight="700" fill="#A62D1D">发现高危隐患 → 一票否决打回重写（清零才放行烧卡训练）</text>
-
-  <!-- Pass Arrow Arena -> STEP 4 -->
-  <path d="M 942 238 L 976 238" fill="none" stroke="#0E7466" stroke-width="2.8" marker-end="url(#e2Teal)"/>
-  <rect x="941" y="209" width="38" height="21" rx="4" fill="#0E7466"/>
-  <text x="960" y="223.5" text-anchor="middle" font-size="10.8" font-weight="700" fill="#FFFFFF">放行</text>
-
-  <!-- ==================== STEP 4: BENCHMARK GATEKEEPER AGENT (x=982..1236, w=254, y=104..390) ==================== -->
-  <g filter="url(#e2Sh)">
-    <rect x="982" y="104" width="254" height="286" rx="9" fill="#F4FBF9" stroke="#0E7466" stroke-width="1.6"/>
-  </g>
-  <rect x="982" y="104" width="254" height="30" rx="9" fill="#0B5349"/>
-  <rect x="982" y="124" width="254" height="10" fill="#0B5349"/>
-  <text x="1109" y="123.5" text-anchor="middle" font-size="11.8" font-weight="700" fill="#FFFFFF">角色 ④ · 质量评测门禁官 Agent</text>
-
-  <rect x="996" y="146" width="58" height="21" rx="4" fill="#0E7466"/>
-  <text x="1025" y="160.5" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">STEP 4</text>
-  <text x="1062" y="161" font-size="14.5" font-weight="700" fill="#0A4E45">Benchmark 门禁</text>
-  <text x="996" y="184" font-size="11.8" fill="#325F57">一把硬标尺，跨海外市场统一验收</text>
-  <line x1="996" y1="196" x2="1222" y2="196" stroke="#C5E2DA"/>
-
-  <circle cx="1003" cy="220" r="3.5" fill="#0E7466"/>
-  <text x="1014" y="225" font-size="12.5" font-weight="700" fill="#111827">锁定统一客观考卷大考</text>
-  <text x="1014" y="243" font-size="11.5" fill="#325F57">覆盖常规、方言与生词，不挑好听</text>
-
-  <circle cx="1003" cy="274" r="3.5" fill="#0E7466"/>
-  <text x="1014" y="279" font-size="12.5" font-weight="700" fill="#111827">严苛五道红线 + 真人盲听</text>
-  <text x="1014" y="297" font-size="11.5" fill="#325F57">读准、声纹、停顿退步自动拦截</text>
-
-  <rect x="996" y="320" width="226" height="54" rx="7" fill="#0E7466"/>
-  <path d="M 1012 346 L 1017 351 L 1027 339" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="1038" y="343" font-size="13" font-weight="700" fill="#FFFFFF">全红线通过 → 高质量交付</text>
-  <text x="1038" y="362" font-size="11.4" fill="#D2F2EA">高表现高真人感本地金牌主播</text>
-
-  <!-- ==================== BOTTOM FULL-WIDTH ROLE 5: POST-MORTEM EXPERT AGENT (y=434..522) ==================== -->
-  <path d="M 1109 392 L 1109 426" fill="none" stroke="#B5721C" stroke-width="2.6" marker-end="url(#e2Amber)"/>
-  <rect x="960" y="399" width="138" height="22" rx="4" fill="#FFF9EC" stroke="#D8AA5B"/>
-  <text x="1029" y="414" text-anchor="middle" font-size="11.2" font-weight="700" fill="#78470A">每次出结果必触发</text>
-
-  <path d="M 133 432 L 133 398" fill="none" stroke="#B5721C" stroke-width="2.6" marker-end="url(#e2Amber)"/>
-  <path d="M 426 432 L 426 398" fill="none" stroke="#B5721C" stroke-width="2.6" marker-end="url(#e2Amber)"/>
-  <rect x="166" y="399" width="218" height="22" rx="4" fill="#FFF9EC" stroke="#D8AA5B"/>
-  <text x="275" y="414" text-anchor="middle" font-size="11.2" font-weight="700" fill="#78470A">记忆回流 → 指导数据与研发下轮升级</text>
-
-  <g filter="url(#e2Sh)">
-    <rect x="24" y="434" width="1212" height="88" rx="9" fill="url(#e2AmberGrad)" stroke="#C8872C" stroke-width="1.6"/>
-  </g>
-  <rect x="38" y="448" width="204" height="60" rx="7" fill="#B5721C"/>
-  <text x="140" y="472" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">角色 ⑤ · 独立根因复盘专家</text>
-  <text x="140" y="494" text-anchor="middle" font-size="11.8" font-weight="600" fill="#FFF2D6">独立视角 · 自动进化闭环</text>
-
-  <text x="266" y="471" font-size="13.8" font-weight="700" fill="#111827">① 自动查清真实根因</text>
-  <text x="266" y="494" font-size="12" fill="#5A4B33">秒分清语料、规则、打分还是模型上限</text>
-
-  <line x1="576" y1="452" x2="576" y2="504" stroke="#E2C792" stroke-width="1.3"/>
-  <text x="600" y="471" font-size="13.8" font-weight="700" fill="#111827">② 绝不报喜不报忧</text>
-  <text x="600" y="494" font-size="12" fill="#5A4B33">专抽最差音色反例，送人工亲耳复核</text>
-
-  <line x1="904" y1="452" x2="904" y2="504" stroke="#E2C792" stroke-width="1.3"/>
-  <text x="928" y="471" font-size="13.8" font-weight="700" fill="#111827">③ 避坑经验写入长期记忆</text>
-  <text x="928" y="494" font-size="12" fill="#5A4B33">沉淀组织级资产，下轮训练绝不重踩旧坑</text>
+  <text x="364" y="536" font-size="18.5" font-weight="800" fill="#0F172A">① 自动查清真实根因</text>
+  <text x="364" y="566" font-size="15.5" fill="#5A4B33">秒分清语料、规则、打分还是模型上限</text>
+  <line x1="824" y1="510" x2="824" y2="580" stroke="#E0BE84" stroke-width="1.6"/>
+  <text x="858" y="536" font-size="18.5" font-weight="800" fill="#0F172A">② 绝不报喜不报忧</text>
+  <text x="858" y="566" font-size="15.5" fill="#5A4B33">专抽最差音色反例，送人工亲耳复核</text>
+  <line x1="1310" y1="510" x2="1310" y2="580" stroke="#E0BE84" stroke-width="1.6"/>
+  <text x="1344" y="536" font-size="18.5" font-weight="800" fill="#0F172A">③ 避坑经验入长期记忆</text>
+  <text x="1344" y="566" font-size="15.5" fill="#5A4B33">沉淀组织资产，下轮训练绝不重踩旧坑</text>
 </svg>

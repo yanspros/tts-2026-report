@@ -1,187 +1,140 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 540" width="100%" text-rendering="geometricPrecision" shape-rendering="geometricPrecision" style="display:block;font-family:'PingFang SC','Microsoft YaHei','HarmonyOS Sans SC',-apple-system,sans-serif;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1792 740" width="100%" text-rendering="geometricPrecision" shape-rendering="geometricPrecision" style="display:block;font-family:'PingFang SC','Microsoft YaHei','HarmonyOS Sans SC',-apple-system,sans-serif;">
   <defs>
-    <marker id="e1Blue" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 1 1 L 8.5 5 L 1 9 z" fill="#1D5F8A"/>
-    </marker>
-    <marker id="e1Terra" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 1 1 L 8.5 5 L 1 9 z" fill="#C23E2B"/>
-    </marker>
-    <marker id="e1Teal" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 1 1 L 8.5 5 L 1 9 z" fill="#0E7466"/>
-    </marker>
-    <marker id="e1Amber" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 1 1 L 8.5 5 L 1 9 z" fill="#B5721C"/>
-    </marker>
-    <filter id="e1Sh" x="-10%" y="-10%" width="120%" height="126%">
-      <feDropShadow dx="0" dy="3" stdDeviation="4.5" flood-color="#132230" flood-opacity="0.07"/>
-    </filter>
-    <linearGradient id="e1Arena" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFFDFB"/>
-      <stop offset="100%" stop-color="#FDF2EF"/>
-    </linearGradient>
-    <linearGradient id="e1AmberGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#FFF9EC"/>
-      <stop offset="100%" stop-color="#FCEFD4"/>
-    </linearGradient>
+    <marker id="e1v5Blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M 1 1 L 9 5 L 1 9 z" fill="#1B5583"/></marker>
+    <marker id="e1v5Red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M 1 1 L 9 5 L 1 9 z" fill="#C4382A"/></marker>
+    <marker id="e1v5Teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M 1 1 L 9 5 L 1 9 z" fill="#0D7265"/></marker>
+    <marker id="e1v5Amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M 1 1 L 9 5 L 1 9 z" fill="#C27816"/></marker>
+    <filter id="e1v5Sh" x="-8%" y="-8%" width="116%" height="122%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.07"/></filter>
+    <linearGradient id="e1v5AmberBg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FFF9EB"/><stop offset="100%" stop-color="#FDECC8"/></linearGradient>
   </defs>
 
-  <rect x="0.5" y="0.5" width="1259" height="539" rx="10" fill="#FFFFFF" stroke="#D7E0EA" stroke-width="1.2"/>
-
-  <!-- Top Header -->
-  <text x="26" y="34" font-size="19.5" font-weight="700" fill="#1D5F8A">图 1 · RSI 自动修音原理图：2 ⇄ 3 多轮打磨 + 2 道人工把关 + 规则库复利</text>
-  <text x="26" y="56" font-size="12.8" fill="#475569">Lark 报错直通寻优，机器负责高强度 4×10 试读与多模态听审，关键节点保留人工拍板与上线审核</text>
-
-  <!-- Proof Chips -->
-  <rect x="820" y="18" width="144" height="28" rx="5" fill="#E9F6F2" stroke="#A7D4C9"/>
-  <text x="892" y="36.5" text-anchor="middle" font-size="11.8" font-weight="700" fill="#0E7466">西语 60.4% → 97.9%</text>
-  <rect x="972" y="18" width="148" height="28" rx="5" fill="#EEF4FA" stroke="#B7CFE3"/>
-  <text x="1046" y="36.5" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1D5F8A">马中可直发 21% → 91%</text>
-  <rect x="1128" y="18" width="108" height="28" rx="5" fill="#FFF9EC" stroke="#D8AA5B"/>
-  <text x="1182" y="36.5" text-anchor="middle" font-size="11.8" font-weight="700" fill="#8A5612">T+0.5 闭环</text>
-
-  <line x1="24" y1="68" x2="1236" y2="68" stroke="#E5ECF3"/>
-
-  <!-- ==================== TOP RETURN LOOP: 4 -> 1 WITH HUMAN GATE B (y=74..112) ==================== -->
-  <path d="M 1134 128 L 1134 94 Q 1134 86 1124 86 L 126 86 Q 116 86 116 94 L 116 122" fill="none" stroke="#B5721C" stroke-width="2.5" stroke-dasharray="6 3.5" marker-end="url(#e1Amber)"/>
-  <g filter="url(#e1Sh)">
-    <rect x="344" y="71" width="572" height="30" rx="15" fill="url(#e1AmberGrad)" stroke="#C8872C" stroke-width="1.5"/>
+  <!-- TOP RETURN LOOP: STEP 4 top -> HUMAN GATE B pill -> STEP 1 top (EXPLICIT 2 SEGMENTS!) -->
+  <path d="M 1640 132 L 1640 44 Q 1640 32 1628 32 L 1304 32" fill="none" stroke="#C27816" stroke-width="4" stroke-dasharray="8 5" marker-end="url(#e1v5Amber)"/>
+  <g filter="url(#e1v5Sh)">
+    <rect x="498" y="6" width="796" height="52" rx="26" fill="url(#e1v5AmberBg)" stroke="#C27816" stroke-width="2.2"/>
   </g>
-  <circle cx="366" cy="86" r="10.5" fill="#B5721C"/>
-  <g transform="translate(366,86) scale(0.78)"><circle cx="0" cy="-3.4" r="3.1" fill="#FFFFFF"/><path d="M -5.6 5.4 C -5.6 1.8 -3.0 0.4 0 0.4 C 3.0 0.4 5.6 1.8 5.6 5.4 Z" fill="#FFFFFF"/></g>
-  <text x="385" y="90.5" text-anchor="start" font-size="12" font-weight="700" fill="#78470A">人工卡点 B（4 → 1）：人工上线审核合入生产 · 自动挂修复音频回填 Lark 原表</text>
+  <circle cx="534" cy="32" r="17" fill="#C27816"/>
+  <g transform="translate(534,32) scale(1.2)"><circle cx="0" cy="-3.6" r="3.3" fill="#FFFFFF"/><path d="M -5.8 5.6 C -5.8 1.8 -3.1 0.3 0 0.3 C 3.1 0.3 5.8 1.8 5.8 5.6 Z" fill="#FFFFFF"/></g>
+  <text x="564" y="39" font-size="18" font-weight="800" fill="#784206">人工卡点 B（4 → 1）：人工上线审核合入生产 · 自动挂修复 MP3 回填 Lark 原表</text>
+  <path d="M 496 32 L 152 32 Q 140 32 140 44 L 140 124" fill="none" stroke="#C27816" stroke-width="4" stroke-dasharray="8 5" marker-end="url(#e1v5Amber)"/>
 
-  <!-- ==================== STEP 1 (x=24..210, w=186, y=130..390) ==================== -->
-  <g filter="url(#e1Sh)">
-    <rect x="24" y="130" width="186" height="260" rx="9" fill="#F7FAFD" stroke="#B7CFE3" stroke-width="1.4"/>
+  <!-- STEP 1 (x=0..280, y=132..516) -->
+  <g filter="url(#e1v5Sh)"><rect x="0" y="132" width="280" height="384" rx="12" fill="#F6FAFE" stroke="#A9C6DF" stroke-width="1.8"/></g>
+  <rect x="20" y="152" width="84" height="30" rx="6" fill="#1B5583"/>
+  <text x="62" y="173" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">STEP 1</text>
+  <text x="20" y="218" font-size="22" font-weight="800" fill="#0F172A">Lark 文档抓错</text>
+  <text x="20" y="248" font-size="18.5" font-weight="700" fill="#1B5583">定位错音根因</text>
+  <line x1="20" y1="268" x2="260" y2="268" stroke="#CFE0EE" stroke-width="1.4"/>
+  <circle cx="30" cy="304" r="5" fill="#1B5583"/>
+  <text x="46" y="310" font-size="17" font-weight="700" fill="#1E293B">直抓产品反馈原表</text>
+  <text x="46" y="336" font-size="15" fill="#475569">自动提取原句 + 真人原声</text>
+  <circle cx="30" cy="390" r="5" fill="#1B5583"/>
+  <text x="46" y="396" font-size="17" font-weight="700" fill="#1E293B">先查库 · 再定责</text>
+  <text x="46" y="422" font-size="15" fill="#475569">老词直接命中规则库</text>
+  <text x="46" y="446" font-size="15" fill="#475569">新错区分拼写与底模瓶颈</text>
+
+  <!-- UNOBSTRUCTED 60px Arrow: Step 1 -> Step 2 -->
+  <path d="M 282 292 L 348 292" fill="none" stroke="#1B5583" stroke-width="4" marker-end="url(#e1v5Blue)"/>
+
+  <!-- 2 <-> 3 ARENA (x=338..1190, y=108..516) -->
+  <rect x="338" y="108" width="852" height="408" rx="14" fill="#FFF8F7" stroke="#D97A6C" stroke-width="2" stroke-dasharray="8 5"/>
+  <rect x="524" y="88" width="480" height="38" rx="19" fill="#C4382A" filter="url(#e1v5Sh)"/>
+  <text x="764" y="113" text-anchor="middle" font-size="17.5" font-weight="800" fill="#FFFFFF">核心自动内循环：2 ⇄ 3 多轮打磨最优写法</text>
+
+  <!-- STEP 2 (x=358..710, y=148..388) -->
+  <g filter="url(#e1v5Sh)"><rect x="358" y="148" width="352" height="240" rx="11" fill="#FFFFFF" stroke="#E2ACA2" stroke-width="1.8"/></g>
+  <rect x="378" y="166" width="84" height="30" rx="6" fill="#FCECE9"/>
+  <text x="420" y="187" text-anchor="middle" font-size="15" font-weight="800" fill="#C4382A">STEP 2</text>
+  <text x="474" y="188" font-size="21" font-weight="800" fill="#0F172A">改写试读</text>
+  <text x="378" y="220" font-size="17" font-weight="700" fill="#C4382A">Top4 主力音色 × 10 连抽合成</text>
+  <line x1="378" y1="236" x2="690" y2="236" stroke="#F0DDDA"/>
+  <circle cx="388" cy="272" r="5" fill="#C4382A"/>
+  <text x="404" y="278" font-size="16.5" font-weight="700" fill="#1E293B">借鉴规则库生成多组候选</text>
+  <text x="404" y="304" font-size="14.8" fill="#475569">按语种拼读规律自动生成替换方案</text>
+  <circle cx="388" cy="342" r="5" fill="#C4382A"/>
+  <text x="404" y="348" font-size="16.5" font-weight="700" fill="#1E293B">4 音色 × 10 次高并发压测</text>
+  <text x="404" y="372" font-size="14.8" fill="#475569">覆盖句首 / 句中连读 / 句尾真实语境</text>
+
+  <!-- UNOBSTRUCTED 96px Arrow: Step 2 -> Step 3 (Label floats cleanly ABOVE shaft!) -->
+  <rect x="728" y="224" width="76" height="32" rx="6" fill="#EBF3FA" stroke="#A9C6DF"/>
+  <text x="766" y="245.5" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1B5583">送审</text>
+  <path d="M 714 274 L 810 274" fill="none" stroke="#1B5583" stroke-width="4" marker-end="url(#e1v5Blue)"/>
+
+  <!-- STEP 3 (x=820..1172, y=148..388) -->
+  <g filter="url(#e1v5Sh)"><rect x="820" y="148" width="352" height="240" rx="11" fill="#FFFFFF" stroke="#E2ACA2" stroke-width="1.8"/></g>
+  <rect x="840" y="166" width="84" height="30" rx="6" fill="#FCECE9"/>
+  <text x="882" y="187" text-anchor="middle" font-size="15" font-weight="800" fill="#C4382A">STEP 3</text>
+  <text x="936" y="188" font-size="21" font-weight="800" fill="#0F172A">顶级多模态 LLM 听审</text>
+  <text x="840" y="220" font-size="17" font-weight="700" fill="#0D7265">两级抗幻觉严判 · 逐条独立</text>
+  <line x1="840" y1="236" x2="1152" y2="236" stroke="#F0DDDA"/>
+  <circle cx="850" cy="272" r="5" fill="#1B5583"/>
+  <text x="866" y="278" font-size="16.5" font-weight="700" fill="#1E293B">第一关 · 极速盲转写初筛</text>
+  <text x="866" y="304" font-size="14.8" fill="#475569">秒拦漏字、截断与明显错词</text>
+  <circle cx="850" cy="342" r="5" fill="#0D7265"/>
+  <text x="866" y="348" font-size="16.5" font-weight="700" fill="#094D44">第二关 · 顶级 LLM 逐音节精判</text>
+  <text x="866" y="372" font-size="14.8" fill="#2A5C54">对照真人原声，高难集判准 92.9%</text>
+
+  <!-- EXPLICIT 2-SEGMENT RED RETURN LOOP: STEP 3 bottom -> DOWN ARROW -> PILL -> UP ARROW -> STEP 2 bottom -->
+  <path d="M 996 390 L 996 424" fill="none" stroke="#C4382A" stroke-width="4" marker-end="url(#e1v5Red)"/>
+  <g filter="url(#e1v5Sh)">
+    <rect x="498" y="432" width="560" height="54" rx="27" fill="#C4382A"/>
   </g>
-  <rect x="38" y="144" width="60" height="22" rx="4" fill="#1D5F8A"/>
-  <text x="68" y="159" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">STEP 1</text>
-  <text x="38" y="189" font-size="15" font-weight="700" fill="#111827">Lark 文档抓错</text>
-  <text x="38" y="209" font-size="13.5" font-weight="700" fill="#1D5F8A">定位错音根因</text>
-  <line x1="38" y1="222" x2="196" y2="222" stroke="#D8E5F0"/>
+  <text x="778" y="465.5" text-anchor="middle" font-size="17" font-weight="800" fill="#FFFFFF">◀  任一主播未达标：带具体错因自动打回重写（多轮收敛）</text>
+  <path d="M 534 432 L 534 398" fill="none" stroke="#C4382A" stroke-width="4" marker-end="url(#e1v5Red)"/>
 
-  <circle cx="45" cy="248" r="3.5" fill="#1D5F8A"/>
-  <text x="56" y="253" font-size="12.5" font-weight="700" fill="#1E293B">直抓产品反馈原表</text>
-  <text x="56" y="271" font-size="11.5" fill="#475569">自动拉取问题句与真人音</text>
-
-  <circle cx="45" cy="306" r="3.5" fill="#1D5F8A"/>
-  <text x="56" y="311" font-size="12.5" font-weight="700" fill="#1E293B">先查库 · 再定责</text>
-  <text x="56" y="329" font-size="11.5" fill="#475569">区分字面拼写与底模硬伤</text>
-  <text x="56" y="346" font-size="11.5" fill="#475569">老词直接命中规则库</text>
-
-  <!-- Arrow 1 -> Arena -->
-  <path d="M 212 248 L 234 248" fill="none" stroke="#1D5F8A" stroke-width="2.6" marker-end="url(#e1Blue)"/>
-
-  <!-- ==================== HERO ARENA: 2 <-> 3 (x=240..864, w=624, y=124..390) ==================== -->
-  <rect x="240" y="124" width="624" height="266" rx="10" fill="url(#e1Arena)" stroke="#D57363" stroke-width="1.8" stroke-dasharray="6 4"/>
-  <rect x="352" y="112" width="400" height="26" rx="13" fill="#C23E2B" filter="url(#e1Sh)"/>
-  <text x="552" y="129" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">核心自动内循环：2 ⇄ 3 多轮打磨直到收敛最优改写</text>
-
-  <!-- STEP 2 (x=256..514, w=258, y=150..314) -->
-  <g filter="url(#e1Sh)">
-    <rect x="256" y="150" width="258" height="164" rx="8" fill="#FFFFFF" stroke="#E4B8AE" stroke-width="1.4"/>
+  <!-- UNOBSTRUCTED 60px Arrow: Step 3 right -> Human Gate A (x=1254..1426, y=174..434) -> Step 4 -->
+  <path d="M 1176 292 L 1244 292" fill="none" stroke="#C27816" stroke-width="4" marker-end="url(#e1v5Amber)"/>
+  <g filter="url(#e1v5Sh)">
+    <rect x="1254" y="172" width="174" height="240" rx="14" fill="url(#e1v5AmberBg)" stroke="#C27816" stroke-width="2.2"/>
   </g>
-  <rect x="270" y="162" width="60" height="22" rx="4" fill="#FCECE9"/>
-  <text x="300" y="177" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C23E2B">STEP 2</text>
-  <text x="338" y="178" font-size="15" font-weight="700" fill="#111827">改写试读</text>
-  <text x="270" y="198" font-size="12" font-weight="700" fill="#C23E2B">Top4 主力音色 × 10 连抽合成</text>
-  <line x1="270" y1="208" x2="500" y2="208" stroke="#F1E1DC"/>
+  <circle cx="1341" cy="224" r="28" fill="#C27816"/>
+  <g transform="translate(1341,224) scale(1.9)"><circle cx="0" cy="-3.6" r="3.3" fill="#FFFFFF"/><path d="M -5.8 5.6 C -5.8 1.8 -3.1 0.3 0 0.3 C 3.1 0.3 5.8 1.8 5.8 5.6 Z" fill="#FFFFFF"/></g>
+  <text x="1341" y="278" text-anchor="middle" font-size="15.5" font-weight="700" fill="#9A5B0C">人工卡点 A</text>
+  <text x="1341" y="308" text-anchor="middle" font-size="20" font-weight="800" fill="#784206">人工最终拍板</text>
+  <line x1="1276" y1="324" x2="1406" y2="324" stroke="#E0BE84"/>
+  <text x="1341" y="352" text-anchor="middle" font-size="15" fill="#6E4912">人耳听审选定</text>
+  <text x="1341" y="378" text-anchor="middle" font-size="15" fill="#6E4912">防止 AI 误放行</text>
 
-  <circle cx="277" cy="230" r="3.5" fill="#C23E2B"/>
-  <text x="288" y="235" font-size="12.5" font-weight="700" fill="#1E293B">借鉴规则库生成多组候选</text>
-  <text x="288" y="253" font-size="11.5" fill="#475569">按语种拼读规律自动改写</text>
+  <path d="M 1430 292 L 1496 292" fill="none" stroke="#0D7265" stroke-width="4" marker-end="url(#e1v5Teal)"/>
 
-  <circle cx="277" cy="280" r="3.5" fill="#C23E2B"/>
-  <text x="288" y="285" font-size="12.5" font-weight="700" fill="#1E293B">4 音色 × 10 次高并发压测</text>
-  <text x="288" y="303" font-size="11.5" fill="#475569">覆盖开头 / 句中连读 / 结尾</text>
+  <!-- STEP 4 (x=1506..1792, y=132..516) -->
+  <g filter="url(#e1v5Sh)"><rect x="1506" y="132" width="286" height="384" rx="12" fill="#F3FBF9" stroke="#8AC5B8" stroke-width="1.8"/></g>
+  <rect x="1526" y="152" width="84" height="30" rx="6" fill="#0D7265"/>
+  <text x="1568" y="173" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">STEP 4</text>
+  <text x="1526" y="218" font-size="22" font-weight="800" fill="#094D44">黄金回归集回测</text>
+  <text x="1526" y="248" font-size="18.5" font-weight="700" fill="#0D7265">零误伤入库上线</text>
+  <line x1="1526" y1="268" x2="1772" y2="268" stroke="#C5E2DA" stroke-width="1.4"/>
+  <circle cx="1536" cy="304" r="5" fill="#0D7265"/>
+  <text x="1552" y="310" font-size="17" font-weight="700" fill="#0F172A">2,407 项测试全绿</text>
+  <text x="1552" y="336" font-size="15" fill="#2A5C54">含 1,600 黄金集 + 807 单测</text>
+  <text x="1552" y="360" font-size="15" fill="#2A5C54">杜绝修新词改坏老规则</text>
+  <circle cx="1536" cy="404" r="5" fill="#0D7265"/>
+  <text x="1552" y="410" font-size="17" font-weight="700" fill="#0F172A">线上探针 30/30 验真</text>
+  <text x="1552" y="436" font-size="15" fill="#2A5C54">UAT → Prod 分段晋级</text>
+  <text x="1552" y="460" font-size="15" fill="#2A5C54">异常自动回滚守护线上</text>
 
-  <!-- STEP 3 (x=590..848, w=258, y=150..314) -->
-  <g filter="url(#e1Sh)">
-    <rect x="590" y="150" width="258" height="164" rx="8" fill="#FFFFFF" stroke="#E4B8AE" stroke-width="1.4"/>
-  </g>
-  <rect x="604" y="162" width="60" height="22" rx="4" fill="#FCECE9"/>
-  <text x="634" y="177" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C23E2B">STEP 3</text>
-  <text x="672" y="178" font-size="15" font-weight="700" fill="#111827">顶级多模态 LLM 听审</text>
-  <text x="604" y="198" font-size="12" font-weight="700" fill="#0E7466">两级抗幻觉严判 · 逐条独立</text>
-  <line x1="604" y1="208" x2="834" y2="208" stroke="#F1E1DC"/>
+  <!-- BOTTOM EXPLICIT ARROWS INTO/FROM 7,691 RULE LIBRARY (y=600..734) -->
+  <path d="M 1640 518 L 1640 590" fill="none" stroke="#1B5583" stroke-width="4" marker-end="url(#e1v5Blue)"/>
+  <text x="1622" y="564" text-anchor="end" font-size="15.5" font-weight="700" fill="#1B5583">验收规则沉淀入库</text>
 
-  <circle cx="611" cy="230" r="3.5" fill="#1D5F8A"/>
-  <text x="622" y="235" font-size="12.5" font-weight="700" fill="#1E293B">第一关 · 极速盲转写初筛</text>
-  <text x="622" y="253" font-size="11.5" fill="#475569">秒抓漏词、吞尾与明显错读</text>
+  <path d="M 140 598 L 140 526" fill="none" stroke="#1B5583" stroke-width="4" marker-end="url(#e1v5Blue)"/>
+  <text x="158" y="564" font-size="15.5" font-weight="700" fill="#1B5583">老词秒命中</text>
 
-  <circle cx="611" cy="280" r="3.5" fill="#0E7466"/>
-  <text x="622" y="285" font-size="12.5" font-weight="700" fill="#0A4E45">第二关 · 顶级 LLM 逐音节精判</text>
-  <text x="622" y="303" font-size="11.5" fill="#325F57">对照真人参考音（高难判准 92.9%）</text>
+  <path d="M 430 598 L 430 398" fill="none" stroke="#1B5583" stroke-width="3.4" stroke-dasharray="6 4" marker-end="url(#e1v5Blue)"/>
+  <text x="446" y="564" font-size="15.5" font-weight="700" fill="#1B5583">历史规律指导新改写</text>
 
-  <!-- Arrow 2 -> 3 -->
-  <path d="M 518 232 L 582 232" fill="none" stroke="#1D5F8A" stroke-width="2.6" marker-end="url(#e1Blue)"/>
-  <rect x="525" y="204" width="52" height="21" rx="4" fill="#FFFFFF" stroke="#B7CFE3"/>
-  <text x="551" y="218.5" text-anchor="middle" font-size="11" font-weight="700" fill="#1D5F8A">送审</text>
+  <!-- BOTTOM FULL-WIDTH RULE LIBRARY PILLAR -->
+  <g filter="url(#e1v5Sh)"><rect x="0" y="600" width="1792" height="134" rx="12" fill="#EBF3FA" stroke="#1B5583" stroke-width="2"/></g>
+  <rect x="20" y="620" width="286" height="94" rx="10" fill="#144368"/>
+  <text x="163" y="660" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF">统一发音规则库</text>
+  <text x="163" y="692" text-anchor="middle" font-size="16.5" font-weight="700" fill="#CBE4F8">7 大市场 · 7,691 条</text>
 
-  <!-- Return Feedback Arrow 3 -> 2 -->
-  <path d="M 719 316 L 719 346 Q 719 358 707 358 L 397 358 Q 385 358 385 346 L 385 322" fill="none" stroke="#C23E2B" stroke-width="2.7" marker-end="url(#e1Terra)"/>
-  <rect x="348" y="339" width="408" height="36" rx="7" fill="#FFFFFF" stroke="#D57363" stroke-width="1.5" filter="url(#e1Sh)"/>
-  <text x="552" y="361.5" text-anchor="middle" font-size="12.2" font-weight="700" fill="#A62D1D">任一主播未达标 → 带具体错因自动打回重写（多轮磨到最优）</text>
-
-  <!-- ==================== HUMAN GATE A (3 -> 4): x=872..1016, y=170..336 ==================== -->
-  <path d="M 866 248 L 882 248" fill="none" stroke="#B5721C" stroke-width="2.6" marker-end="url(#e1Amber)"/>
-  <g filter="url(#e1Sh)">
-    <rect x="888" y="168" width="118" height="162" rx="10" fill="url(#e1AmberGrad)" stroke="#C8872C" stroke-width="1.8"/>
-  </g>
-  <circle cx="947" cy="204" r="20" fill="#B5721C"/>
-  <g transform="translate(947,204) scale(1.4)"><circle cx="0" cy="-3.4" r="3.1" fill="#FFFFFF"/><path d="M -5.6 5.4 C -5.6 1.8 -3.0 0.4 0 0.4 C 3.0 0.4 5.6 1.8 5.6 5.4 Z" fill="#FFFFFF"/></g>
-  <text x="947" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#9C6010">人工卡点 A</text>
-  <text x="947" y="263" text-anchor="middle" font-size="14" font-weight="700" fill="#78470A">人工最终拍板</text>
-  <line x1="904" y1="274" x2="990" y2="274" stroke="#E0BE84"/>
-  <text x="947" y="293" text-anchor="middle" font-size="11" fill="#6E4912">人耳听审确认</text>
-  <text x="947" y="310" text-anchor="middle" font-size="11" fill="#6E4912">防止 AI 误放行</text>
-  <path d="M 1008 248 L 1028 248" fill="none" stroke="#0E7466" stroke-width="2.6" marker-end="url(#e1Teal)"/>
-
-  <!-- ==================== STEP 4 (x=1034..1236, w=202, y=130..390) ==================== -->
-  <g filter="url(#e1Sh)">
-    <rect x="1034" y="130" width="202" height="260" rx="9" fill="#F4FBF9" stroke="#99C7BD" stroke-width="1.5"/>
-  </g>
-  <rect x="1048" y="144" width="60" height="22" rx="4" fill="#0E7466"/>
-  <text x="1078" y="159" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">STEP 4</text>
-  <text x="1048" y="189" font-size="15" font-weight="700" fill="#0A4E45">黄金回归集回测</text>
-  <text x="1048" y="209" font-size="13.5" font-weight="700" fill="#0E7466">零误伤入库上线</text>
-  <line x1="1048" y1="222" x2="1222" y2="222" stroke="#C5E2DA"/>
-
-  <circle cx="1055" cy="248" r="3.5" fill="#0E7466"/>
-  <text x="1066" y="253" font-size="12.5" font-weight="700" fill="#111827">1,600 项黄金集回测</text>
-  <text x="1066" y="271" font-size="11.5" fill="#325F57">自动校验全语种历史车名</text>
-  <text x="1066" y="288" font-size="11.5" fill="#325F57">杜绝修新词改坏旧规则</text>
-
-  <circle cx="1055" cy="324" r="3.5" fill="#0E7466"/>
-  <text x="1066" y="329" font-size="12.5" font-weight="700" fill="#111827">线上探针验收生效</text>
-  <text x="1066" y="347" font-size="11.5" fill="#325F57">UAT → Prod 分段晋级</text>
-  <text x="1066" y="364" font-size="11.5" fill="#325F57">异常自动回滚零风险</text>
-
-  <!-- ==================== BOTTOM FULL-WIDTH HERO: 7,691-RULE LIBRARY (y=434..522) ==================== -->
-  <path d="M 1134 392 L 1134 426" fill="none" stroke="#164666" stroke-width="2.6" marker-end="url(#e1Blue)"/>
-  <rect x="980" y="399" width="144" height="22" rx="4" fill="#EEF4FA" stroke="#B7CFE3"/>
-  <text x="1052" y="414" text-anchor="middle" font-size="11.2" font-weight="700" fill="#164666">验收规则自动沉淀入库</text>
-
-  <path d="M 116 432 L 116 398" fill="none" stroke="#164666" stroke-width="2.6" marker-end="url(#e1Blue)"/>
-  <path d="M 385 432 L 385 398" fill="none" stroke="#164666" stroke-width="2.6" marker-end="url(#e1Blue)"/>
-  <rect x="148" y="399" width="180" height="22" rx="4" fill="#EEF4FA" stroke="#B7CFE3"/>
-  <text x="238" y="414" text-anchor="middle" font-size="11.2" font-weight="700" fill="#164666">老词秒级复用 · 指导新改写</text>
-
-  <g filter="url(#e1Sh)">
-    <rect x="24" y="434" width="1212" height="88" rx="9" fill="#EEF4FA" stroke="#1D5F8A" stroke-width="1.6"/>
-  </g>
-  <rect x="38" y="448" width="204" height="60" rx="7" fill="#164666"/>
-  <text x="140" y="473" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">统一发音规则库</text>
-  <text x="140" y="495" text-anchor="middle" font-size="12" font-weight="600" fill="#CDE5F7">7 大市场 · 7,691 条资产</text>
-
-  <text x="266" y="471" font-size="13.8" font-weight="700" fill="#111827">① 老词秒级复用 · 越修越省力</text>
-  <text x="266" y="494" font-size="12" fill="#475569">已收录车型/数字/专名全渠道永久读准</text>
-
-  <line x1="576" y1="452" x2="576" y2="504" stroke="#B7CFE3" stroke-width="1.3"/>
-  <text x="600" y="471" font-size="13.8" font-weight="700" fill="#111827">② 黄金回归集守护 · 防修新伤旧</text>
-  <text x="600" y="494" font-size="12" fill="#475569">1,600 项历史黄金用例全量验证零冲突</text>
-
-  <line x1="904" y1="452" x2="904" y2="504" stroke="#B7CFE3" stroke-width="1.3"/>
-  <text x="928" y="471" font-size="13.8" font-weight="700" fill="#8A5612">③ 规则触顶 → 自动分流进图 2</text>
-  <text x="928" y="494" font-size="12" fill="#6E5938">遇方言/混说/三方硬伤，转自研训练根治</text>
+  <text x="342" y="655" font-size="19" font-weight="800" fill="#0F172A">① 老词秒级复用 · 越修越省力</text>
+  <text x="342" y="688" font-size="16" fill="#475569">已收录车名与数字全渠道永久读准</text>
+  <line x1="810" y1="628" x2="810" y2="706" stroke="#B4CEE4" stroke-width="1.6"/>
+  <text x="844" y="655" font-size="19" font-weight="800" fill="#0F172A">② 黄金回归集守护 · 防修新伤旧</text>
+  <text x="844" y="688" font-size="16" fill="#475569">1,600 项历史黄金用例全量验证零冲突</text>
+  <line x1="1310" y1="628" x2="1310" y2="706" stroke="#B4CEE4" stroke-width="1.6"/>
+  <text x="1344" y="655" font-size="19" font-weight="800" fill="#9A5B0C">③ 规则触顶 → 自动转自研</text>
+  <text x="1344" y="688" font-size="16" fill="#6E5938">遇方言/混说/三方硬伤，转第二引擎根治</text>
 </svg>
